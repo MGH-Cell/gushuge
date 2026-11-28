@@ -347,14 +347,14 @@
       if(!t)return;
       fetch('/api/track',{method:'POST',headers:{'Content-Type':'application/json'},
         body:JSON.stringify({token:t,ev:ev,k:PIECE,v:v||0,t:Date.now(),
-          blob:ev==='lit'?null:(function(){try{return JSON.parse(localStorage.getItem('gushi_v1'))}catch(e){return null}})()})});
+          blob:(function(){try{return JSON.parse(localStorage.getItem('gushi_v1'))}catch(e){return null}})()})});
     }catch(e){}
   }
   window.PROG={
     lit(id){ if(!id)return; const d=load(),o=mine(d); if(!o.lit.includes(id)){o.lit.push(id);save(d);trk('lit');} },
     examStart(){ wrongThisExam=0; const d=load(),o=mine(d); o.exam.attempts++; save(d); trk('examStart'); },
     wrong(k,q,you,right){ wrongThisExam++; const d=load(),o=mine(d); o.exam.wrong.push({k:k||'',q:q||'',you:you==null?'':String(you),right:right||'',ts:Date.now()}); if(o.exam.wrong.length>60)o.exam.wrong=o.exam.wrong.slice(-60); save(d); trk('wrong'); },
-    finish(){ const d=load(),o=mine(d); o.clear=true; o.ts=Date.now(); o.exam.perfect=(wrongThisExam===0); wrongThisExam=0; save(d); trk('finish'); }
+    finish(){ const d=load(),o=mine(d); o.clear=true; o.done=true; o.ts=Date.now(); o.exam.perfect=(wrongThisExam===0); wrongThisExam=0; save(d); trk('finish'); }
   };
   /* 真人感朗读引擎 v2：优选神经网络声线 · 古文句读停顿 · 标点语调 · 抗 cancel 吞音 */
   (function(){
@@ -1902,7 +1902,7 @@ function toWorld(e){
     y:(e.clientY-r.top)/r.height*H
   };
 }
-function inBox(p,b){ return p.x>b.x-b.w/2 && p.x<b.x+b.w/2 && p.y>b.y-b.h/2 && p.y<b.y+b.h/2; }
+function inBox(p,b){ return p.x>b.x && p.x<b.x+b.w && p.y>b.y && p.y<b.y+b.h; }  // 热点矩形=左上角约定（与 sparkBox 一致）
 
 function exitLocked(){
   if(scene===0) return !joyShown;
@@ -1986,7 +1986,7 @@ cv.addEventListener('click', e=>{
       if(!cutBamboo[i] && Math.abs(p.x-h.x)<15 && Math.abs(p.y-h.y)<16){
         player.tx=h.x+(player.x<h.x?-20:20); player.ty=h.y+8;
         player.dir=player.x<h.x?'r':'l';
-        player.pendingHot=()=>doCutBamboo(i); player.pendingNPC=null;
+        player.pendingNPC=null; doCutBamboo(i);
         return;
       }
     }
@@ -1996,7 +1996,7 @@ cv.addEventListener('click', e=>{
     for(const s of STONES){
       if(Math.abs(p.x-s.x)<13 && Math.abs(p.y-s.y)<11){
         player.tx=s.gx; player.ty=s.gy;
-        player.pendingHot=()=>doExamineStone(s); player.pendingNPC=null;
+        player.pendingNPC=null; doExamineStone(s);
         return;
       }
     }
@@ -2005,26 +2005,26 @@ cv.addEventListener('click', e=>{
   if(scene===3 && inBox(p,WALL_HOT)){
     if(!satDown){ doInscribe(); return; }
     player.tx=300; player.ty=240; player.dir='r';
-    player.pendingHot=doInscribe; player.pendingNPC=null;
+    player.pendingNPC=null; doInscribe();
     return;
   }
   // 幕3：平石静坐
   if(scene===3 && inBox(p,SIT_HOT)){
     player.tx=224; player.ty=250;
-    player.pendingHot=doSit; player.pendingNPC=null;
+    player.pendingNPC=null; doSit();
     return;
   }
   // 幕3：望溪源
   if(scene===3 && inBox(p,SRC_HOT)){
     player.tx=296; player.ty=182; player.dir='u';
-    player.pendingHot=doLookSource; player.pendingNPC=null;
+    player.pendingNPC=null; doLookSource();
     return;
   }
   // 返回出口（可随时返回上一幕）
   const bx=BACK_EXITS[scene];
   if(bx && p.x<bx.w+42 && p.y>bx.y && p.y<bx.y+bx.h){
     player.tx=8; player.ty=clamp(p.y,180,250); pendingBack=bx;
-    player.pendingHot=null; player.pendingNPC=null; return;
+    player.pendingNPC=null; null(); return;
   }
   // 普通出口
   const ex=EXITS[scene];

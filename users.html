@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>阁员名册 · 用户数据库</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    min-height:100%; background:#f2ead7; color:#2e2820;
+    font-family:"KaiTi","STKaiti","楷体",serif; user-select:none;
+    padding:0 14px 60px;
+  }
+  a { color:#7a5230; text-decoration:none; }
+  #topbar { max-width:1080px; margin:0 auto; display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding:20px 2px 6px; }
+  .back { display:inline-flex; align-items:center; gap:6px; padding:7px 14px; border-radius:8px;
+    background:linear-gradient(180deg,#8a5a32,#6e4413); color:#fbeeda; font-size:.95rem; letter-spacing:.1rem;
+    border:1.5px solid #caa24e; box-shadow:0 2px 6px rgba(94,60,25,.3); }
+  .back:hover { background:linear-gradient(180deg,#9a6a42,#7e5220); }
+  h1 { font-size:1.5rem; font-weight:normal; letter-spacing:.34rem; color:#432810; }
+  h1 .seal { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px;
+    margin-left:10px; vertical-align:-6px; border-radius:6px; background:#a8412e; color:#fbeeda;
+    font-size:1rem; transform:rotate(-4deg); box-shadow:inset 0 0 0 1.5px rgba(251,238,218,.45); }
+  .subtitle { font-size:.8rem; letter-spacing:.24rem; color:#8c7d63; margin-top:2px; }
+  #dbtag { font-size:.8rem; color:#5a3c20; background:rgba(252,247,233,.94); border:1px solid rgba(94,72,42,.35);
+    border-radius:17px; padding:6px 14px; letter-spacing:.06rem; }
+  #dbtag b { color:#a8412e; }
+  .tools { margin-left:auto; display:flex; gap:8px; }
+  .btn { border:1.5px solid #9c3222; border-radius:8px; background:linear-gradient(180deg,#c44936,#9c3222);
+    color:#fdeed6; font-size:.88rem; letter-spacing:.12rem; padding:6px 15px; cursor:pointer;
+    box-shadow:0 2px 6px rgba(120,40,25,.28); font-family:inherit; }
+  .btn:hover { background:linear-gradient(180deg,#d25744,#a83c2c); }
+  .btn.plain { border-color:rgba(94,72,42,.45); background:#f8f0dc; color:#5a3c20; box-shadow:none; }
+  .btn.plain:hover { background:#fffdf2; }
+  #main { max-width:1080px; margin:16px auto 0; }
+  .sec-h { font-size:1.05rem; letter-spacing:.22rem; color:#9c3222; margin:18px 2px 10px; }
+  .sec-h::before { content:'◆'; color:#caa24e; font-size:.72rem; margin-right:8px; vertical-align:2px; }
+  .sec-h small { font-size:.76rem; color:#8c7d63; letter-spacing:.08rem; margin-left:10px; }
+  .tblwrap { overflow-x:auto; background:linear-gradient(180deg,#fbf3dc,#f2e5c8);
+    border:1px solid #a5793f; border-radius:10px; box-shadow:0 3px 10px rgba(90,60,25,.13); }
+  table { width:100%; border-collapse:collapse; min-width:860px; }
+  th { background:rgba(138,90,50,.14); color:#5a3c20; font-size:.82rem; letter-spacing:.1rem;
+    padding:9px 10px; text-align:left; white-space:nowrap; border-bottom:1.5px solid rgba(138,90,50,.4); }
+  td { font-size:.88rem; padding:8px 10px; border-bottom:1px dashed rgba(138,90,50,.22);
+    white-space:nowrap; color:#432810; }
+  tr:last-child td { border-bottom:0; }
+  tr:hover td { background:rgba(255,251,240,.75); }
+  td.num { font-family:Consolas,monospace; }
+  .ok-badge, .ban-badge { font-size:.74rem; border-radius:8px; padding:1px 9px; letter-spacing:.08rem; }
+  .ok-badge { color:#2e5c2e; background:rgba(80,150,80,.15); border:1px solid rgba(80,150,80,.5); }
+  .ban-badge { color:#fdeed6; background:linear-gradient(160deg,#c44936,#9c3222); border:1px solid #caa24e; }
+  .pw-cell { color:#9a8468; font-size:.78rem; letter-spacing:.03rem; }
+  .uid { color:#a8412e; font-weight:bold; }
+  .muted { color:#9a8468; }
+  .fail-row td { color:#8c5040; }
+  #err { display:none; max-width:1080px; margin:14px auto 0; padding:10px 16px; border-radius:8px;
+    color:#7c1f12; background:rgba(156,50,34,.08); border:1px dashed rgba(156,50,34,.4);
+    font-size:.9rem; letter-spacing:.06rem; }
+  #err.show { display:block; }
+  .empty { text-align:center; padding:30px; color:#8c7d63; letter-spacing:.14rem; font-size:.95rem; }
+  footer { max-width:1080px; margin:26px auto 0; text-align:center; font-size:.76rem;
+    color:#a89678; letter-spacing:.2rem; }
+</style>
+</head>
+<body>
+<div id="topbar">
+  <a class="back" href="index.html">← 回书阁</a>
+  <div>
+    <h1>阁员名册<span class="seal">册</span></h1>
+    <div class="subtitle">注册登录用户信息 · 直读 student 库</div>
+  </div>
+  <div id="dbtag">数据库 <b>student</b> @ 127.0.0.1:3306</div>
+  <div class="tools">
+    <button class="btn plain" id="autoBtn">自动刷新：开</button>
+    <button class="btn" id="refreshBtn">立即刷新</button>
+  </div>
+</div>
+
+<div id="err"></div>
+<div id="main">
+  <div class="sec-h">注册用户 <small>users 表 · 密码以 PBKDF2-SHA256 加密存储，永不展示明文</small></div>
+  <div class="tblwrap">
+    <table>
+      <thead><tr>
+        <th>用户ID</th><th>用户名</th><th>昵称</th><th>邮箱</th><th>密码</th>
+        <th>状态</th><th>注册时间</th><th>最近登录</th><th>登录次数</th><th>答题数</th><th>有效凭证</th>
+      </tr></thead>
+      <tbody id="ubody"><tr><td colspan="11" class="empty">读取中…</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="sec-h">登录日志 <small>login_logs 表 · 最近 30 条，成功与失败均有记录</small></div>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>日志ID</th><th>用户名</th><th>来源IP</th><th>结果</th><th>说明</th><th>时间</th></tr></thead>
+      <tbody id="lbody"><tr><td colspan="6" class="empty">读取中…</td></tr></tbody>
+    </table>
+  </div>
+</div>
+<footer>古书阁 · 阁员名册 — 数据实时取自 MySQL student 库</footer>
+
+<script>
+'use strict';
+var auto = true, timer = null;
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+function render(d){
+  var ub = $('ubody');
+  if (!d.rows || !d.rows.length) {
+    ub.innerHTML = '<tr><td colspan="11" class="empty">阁中尚无登记书生 —— 快去首页卷轴处注册吧</td></tr>';
+  } else {
+    ub.innerHTML = d.rows.map(function(r){
+      return '<tr>'
+        + '<td class="num uid">#' + r.id + '</td>'
+        + '<td>' + esc(r.username) + '</td>'
+        + '<td>' + (r.nickname ? esc(r.nickname) : '<span class="muted">—</span>') + '</td>'
+        + '<td>' + (r.email ? esc(r.email) : '<span class="muted">—</span>') + '</td>'
+        + '<td class="pw-cell">' + esc(r.password) + '</td>'
+        + '<td>' + (r.status === '正常' ? '<span class="ok-badge">正常</span>' : '<span class="ban-badge">禁用</span>') + '</td>'
+        + '<td class="num">' + esc(r.created_at) + '</td>'
+        + '<td class="num">' + esc(r.last_login_at) + '</td>'
+        + '<td class="num">' + r.login_cnt + '</td>'
+        + '<td class="num">' + r.quiz_cnt + '</td>'
+        + '<td class="num">' + r.active_sessions + '</td>'
+        + '</tr>';
+    }).join('');
+  }
+  var lb = $('lbody');
+  if (!d.logs || !d.logs.length) {
+    lb.innerHTML = '<tr><td colspan="6" class="empty">暂无登录记录</td></tr>';
+  } else {
+    lb.innerHTML = d.logs.map(function(g){
+      return '<tr' + (g.result === '失败' ? ' class="fail-row"' : '') + '>'
+        + '<td class="num">' + g.id + '</td>'
+        + '<td>' + esc(g.username) + '</td>'
+        + '<td class="num">' + esc(g.ip || '—') + '</td>'
+        + '<td>' + (g.result === '成功'
+            ? '<span class="ok-badge">成功</span>' : '<span class="ban-badge">失败</span>') + '</td>'
+        + '<td>' + esc(g.msg) + '</td>'
+        + '<td class="num">' + esc(g.at) + '</td>'
+        + '</tr>';
+    }).join('');
+  }
+}
+
+function load(){
+  var token = '';
+  try { token = localStorage.getItem('gushi_token') || ''; } catch(e) {}
+  if (!token){ err('请先在首页以师者账号登录，再查看阁员名册'); return; }
+  fetch('/api/db/users', {headers:{'Authorization':'Bearer ' + token}})
+    .then(function(r){ return r.json(); }).then(function(d){
+      $('err').classList.remove('show');
+      if (d.ok) render(d);
+      else err(d.err || '读取失败');
+    }).catch(function(e){ err('无法连接服务（127.0.0.1:5500）——请先启动 server.py'); });
+}
+function err(msg){ var e = $('err'); e.innerHTML = '⚠ ' + esc(msg) + ' · <a href="index.html">回首页登录师者账号</a>'; e.classList.add('show'); }
+
+function setAuto(on){
+  auto = on;
+  $('autoBtn').textContent = '自动刷新：' + (on ? '开' : '关');
+  if (timer) { clearInterval(timer); timer = null; }
+  if (on) timer = setInterval(load, 5000);
+}
+$('refreshBtn').addEventListener('click', load);
+$('autoBtn').addEventListener('click', function(){ setAuto(!auto); });
+load();
+setAuto(true);
+</script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+﻿﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -360,14 +360,14 @@
       if(!t)return;
       fetch('/api/track',{method:'POST',headers:{'Content-Type':'application/json'},
         body:JSON.stringify({token:t,ev:ev,k:PIECE,v:v||0,t:Date.now(),
-          blob:ev==='lit'?null:(function(){try{return JSON.parse(localStorage.getItem('gushi_v1'))}catch(e){return null}})()})});
+          blob:(function(){try{return JSON.parse(localStorage.getItem('gushi_v1'))}catch(e){return null}})()})});
     }catch(e){}
   }
   window.PROG={
     lit(id){ if(!id)return; const d=load(),o=mine(d); if(!o.lit.includes(id)){o.lit.push(id);save(d);trk('lit');} },
     examStart(){ wrongThisExam=0; const d=load(),o=mine(d); o.exam.attempts++; save(d); trk('examStart'); },
     wrong(k,q,you,right){ wrongThisExam++; const d=load(),o=mine(d); o.exam.wrong.push({k:k||'',q:q||'',you:you==null?'':String(you),right:right||'',ts:Date.now()}); if(o.exam.wrong.length>60)o.exam.wrong=o.exam.wrong.slice(-60); save(d); trk('wrong'); },
-    finish(){ const d=load(),o=mine(d); o.clear=true; o.ts=Date.now(); o.exam.perfect=(wrongThisExam===0); wrongThisExam=0; save(d); trk('finish'); }
+    finish(){ const d=load(),o=mine(d); o.clear=true; o.done=true; o.ts=Date.now(); o.exam.perfect=(wrongThisExam===0); wrongThisExam=0; save(d); trk('finish'); }
   };
   /* 真人感朗读引擎 v2：优选神经网络声线 · 古文句读停顿 · 标点语调 · 抗 cancel 吞音 */
   (function(){
@@ -1022,19 +1022,19 @@ const EXITS=[
 ];const BACK_EXITS=EXITS.map(function(e,i){ if(i===0) return null; var ref=e||EXITS[i-1]||{y:150,w:14,h:120}; return {x:0,y:ref.y,w:ref.w,h:ref.h}; });
 
 const WALKY=[{a:206,b:258},{a:196,b:258},{a:200,b:258},{a:214,b:258},{a:196,b:258}];
-/* 互动热点坐标 */
-const LSHAN_BOX={x:10,y:96,w:220,h:50};    // 幕0 左岸连山（略无阙处）
-const RSHAN_BOX={x:270,y:78,w:200,h:68};    // 幕0 右岸重岩叠嶂（隐天蔽日）
+/* 互动热点坐标（全部为左上角约定：x/y 为矩形左上角，w/h 为宽高） */
+const LSHAN_BOX={x:10,y:96,w:220,h:50};       // 幕0 左岸连山（略无阙处）→ 山群 x0-254 y92-170
+const RSHAN_BOX={x:270,y:78,w:200,h:68};      // 幕0 右岸重岩叠嶂（隐天蔽日）→ 山群 x246-480 y76-172
 const JIANG_BOX={x:120,y:120,w:340,h:115};    // 幕1 汹涌江水（沿溯阻绝）
-const ZHOU_BOX={x:35,y:120,w:70,h:40};        // 幕1 白帝城·顺流飞舟
-const TUAN_BOX={x:86,y:55,w:60,h:115};      // 幕2 素湍（回清）
-const TAN_BOX={x:230,y:190,w:245,h:50};       // 幕2 绿潭（倒影）
-const QUAN_BOX={x:92,y:35,w:60,h:130};      // 幕3 悬泉瀑布（清·水）
-const GUAI_BOX={x:300,y:52,w:56,h:56};        // 幕3 绝巘怪柏（荣·树）
-const YAN_BOX={x:130,y:34,w:110,h:44};        // 幕3 绝巘峰顶（峻·山）
-const CAO_BOX={x:250,y:170,w:84,h:52};        // 幕3 崖间茂草（茂·草）
-const HANLIN_BOX={x:130,y:160,w:160,h:84};    // 幕4 寒林（林寒涧肃）
-const APE_BOX={x:330,y:88,w:56,h:44};         // 幕4 高猿（空谷传响）
+const ZHOU_BOX={x:35,y:100,w:70,h:62};        // 幕1 白帝城·顺流飞舟 → 舟 x50-78 y130-152、城 x26-54 y74-112
+const TUAN_BOX={x:86,y:55,w:60,h:132};        // 幕2 素湍（回清）→ 白带 x91-117 y56-188
+const TAN_BOX={x:190,y:172,w:224,h:70};       // 幕2 绿潭（倒影）→ 潭面 x180-430 y168-248
+const QUAN_BOX={x:92,y:35,w:60,h:172};        // 幕3 悬泉瀑布（清·水）→ 飞瀑 x104-120 y40-206
+const GUAI_BOX={x:300,y:52,w:56,h:56};        // 幕3 绝巘怪柏（荣·树）→ 柏 x312-342 y62-99
+const YAN_BOX={x:126,y:8,w:118,h:70};         // 幕3 绝巘峰顶（峻·山）→ 崖顶 x40-440 峰尖 y6-30
+const CAO_BOX={x:216,y:150,w:88,h:56};        // 幕3 崖间茂草（茂·草）→ 草丛 x224-294 y153-200
+const HANLIN_BOX={x:66,y:158,w:174,h:64};     // 幕4 寒林（林寒涧肃）→ 四树 x73-231 y173-206
+const APE_BOX={x:296,y:60,w:72,h:74};         // 幕4 高猿（空谷传响）→ 猿 x323-338 y78-93、崖顶 x292-366
 let tFrame=0;
 
 /* —— 静态背景（离屏缓存） —— */
@@ -2315,7 +2315,7 @@ function toWorld(e){
     y:(e.clientY-r.top)/r.height*H
   };
 }
-function inBox(p,b){ return p.x>b.x-b.w/2 && p.x<b.x+b.w/2 && p.y>b.y-b.h/2 && p.y<b.y+b.h/2; }
+function inBox(p,b){ return p.x>b.x && p.x<b.x+b.w && p.y>b.y && p.y<b.y+b.h; }  // 热点矩形=左上角约定（与绘制/sparkBox 一致）
 function exitLocked(){
   if(scene===0) return !(sawLian&&sawDie);
   if(scene===1) return !(sawJiang&&sawZhou);
@@ -2450,37 +2450,37 @@ cv.addEventListener('click', e=>{
       return;
     }
   }
-  // 幕0：左岸连山 / 右岸叠嶂
+  // 幕0：左岸连山 / 右岸叠嶂（点击即触发，行走仅为演出）
   if(scene===0){
-    if(inBox(p,LSHAN_BOX)){ player.tx=110; player.ty=214; player.dir='u'; player.pendingHot=doLian; player.pendingNPC=null; return; }
-    if(inBox(p,RSHAN_BOX)){ player.tx=370; player.ty=216; player.dir='u'; player.pendingHot=doDie; player.pendingNPC=null; return; }
+    if(inBox(p,LSHAN_BOX)){ player.tx=110; player.ty=214; player.dir='u'; player.pendingNPC=null; doLian(); return; }
+    if(inBox(p,RSHAN_BOX)){ player.tx=370; player.ty=216; player.dir='u'; player.pendingNPC=null; doDie(); return; }
   }
-  // 幕1：江水 / 飞舟
+  // 幕1：江水 / 飞舟（点击即触发）
   if(scene===1){
-    if(inBox(p,JIANG_BOX)){ player.tx=250; player.ty=230; player.pendingHot=doJiang; player.pendingNPC=null; return; }
-    if(inBox(p,ZHOU_BOX)){ player.tx=110; player.ty=228; player.dir='u'; player.pendingHot=doZhou; player.pendingNPC=null; return; }
+    if(inBox(p,JIANG_BOX)){ player.tx=250; player.ty=230; player.pendingNPC=null; doJiang(); return; }
+    if(inBox(p,ZHOU_BOX)){ player.tx=110; player.ty=228; player.dir='u'; player.pendingNPC=null; doZhou(); return; }
   }
-  // 幕2：素湍 / 绿潭
+  // 幕2：素湍 / 绿潭（点击即触发）
   if(scene===2){
-    if(inBox(p,TUAN_BOX)){ player.tx=150; player.ty=232; player.dir='u'; player.pendingHot=doTuan; player.pendingNPC=null; return; }
-    if(inBox(p,TAN_BOX)){ player.tx=300; player.ty=236; player.pendingHot=doTan; player.pendingNPC=null; return; }
+    if(inBox(p,TUAN_BOX)){ player.tx=150; player.ty=232; player.dir='u'; player.pendingNPC=null; doTuan(); return; }
+    if(inBox(p,TAN_BOX)){ player.tx=300; player.ty=236; player.pendingNPC=null; doTan(); return; }
   }
   // 幕3：四景收集（点击即触发，人物向崖下挪步助兴）
   if(scene===3 && cntQRJM()<4){
     const boxes=[[QUAN_BOX,'qing'],[GUAI_BOX,'rong'],[YAN_BOX,'jun'],[CAO_BOX,'mao']];
     for(let i=0;i<4;i++){
       if(inBox(p,boxes[i][0])){
-        player.tx=clamp(boxes[i][0].x,20,460); player.ty=244;
+        player.tx=clamp(boxes[i][0].x+boxes[i][0].w/2,20,460); player.ty=244;
         player.pendingHot=null; player.pendingNPC=null;
         doQRJM(boxes[i][1]);
         return;
       }
     }
   }
-  // 幕4：寒林 / 高猿
+  // 幕4：寒林 / 高猿（点击即触发）
   if(scene===4){
-    if(inBox(p,HANLIN_BOX)){ player.tx=130; player.ty=222; player.dir='u'; player.pendingHot=doLin; player.pendingNPC=null; return; }
-    if(inBox(p,APE_BOX)){ player.tx=330; player.ty=224; player.dir='u'; player.pendingHot=doYuan; player.pendingNPC=null; return; }
+    if(inBox(p,HANLIN_BOX)){ player.tx=130; player.ty=222; player.dir='u'; player.pendingNPC=null; doLin(); return; }
+    if(inBox(p,APE_BOX)){ player.tx=330; player.ty=224; player.dir='u'; player.pendingNPC=null; doYuan(); return; }
   }
   // 返回出口（可随时返回上一幕）
   const bx=BACK_EXITS[scene];

@@ -360,14 +360,14 @@
       if(!t)return;
       fetch('/api/track',{method:'POST',headers:{'Content-Type':'application/json'},
         body:JSON.stringify({token:t,ev:ev,k:PIECE,v:v||0,t:Date.now(),
-          blob:ev==='lit'?null:(function(){try{return JSON.parse(localStorage.getItem('gushi_v1'))}catch(e){return null}})()})});
+          blob:(function(){try{return JSON.parse(localStorage.getItem('gushi_v1'))}catch(e){return null}})()})});
     }catch(e){}
   }
   window.PROG={
     lit(id){ if(!id)return; const d=load(),o=mine(d); if(!o.lit.includes(id)){o.lit.push(id);save(d);trk('lit');} },
     examStart(){ wrongThisExam=0; const d=load(),o=mine(d); o.exam.attempts++; save(d); trk('examStart'); },
     wrong(k,q,you,right){ wrongThisExam++; const d=load(),o=mine(d); o.exam.wrong.push({k:k||'',q:q||'',you:you==null?'':String(you),right:right||'',ts:Date.now()}); if(o.exam.wrong.length>60)o.exam.wrong=o.exam.wrong.slice(-60); save(d); trk('wrong'); },
-    finish(){ const d=load(),o=mine(d); o.clear=true; o.ts=Date.now(); o.exam.perfect=(wrongThisExam===0); wrongThisExam=0; save(d); trk('finish'); }
+    finish(){ const d=load(),o=mine(d); o.clear=true; o.done=true; o.ts=Date.now(); o.exam.perfect=(wrongThisExam===0); wrongThisExam=0; save(d); trk('finish'); }
   };
   /* 真人感朗读引擎 v2：优选神经网络声线 · 古文句读停顿 · 标点语调 · 抗 cancel 吞音 */
   (function(){
@@ -1842,7 +1842,7 @@ function goScene(idx, enterLines, fromRight){
     if(idx===3){ player.x=90; player.y=220; }
     if(idx===4){ player.x=200; player.y=236; }
     player.tx=player.x; player.ty=player.y; player.dir='d';
-    player.pendingHot=null; player.pendingNPC=null;
+    player.pendingNPC=null; null();
     setHudByScene();
     if(fromRight){ player.x=W-40; player.tx=player.x; player.dir='l'; }
     fadeIn();
@@ -2159,7 +2159,7 @@ function toWorld(e){
     y:(e.clientY-r.top)/r.height*H
   };
 }
-function inBox(p,b){ return p.x>b.x-b.w/2 && p.x<b.x+b.w/2 && p.y>b.y-b.h/2 && p.y<b.y+b.h/2; }
+function inBox(p,b){ return p.x>b.x && p.x<b.x+b.w && p.y>b.y && p.y<b.y+b.h; }  // 热点矩形=左上角约定（与 sparkBox 一致）
 function exitLocked(){
   if(scene===0) return !(sawPeak&&sawFlow);
   if(scene===1) return !(sawRock&&sawBamboo);
@@ -2248,13 +2248,13 @@ cv.addEventListener('click', e=>{
   }
   // 幕0：高峰 / 清流
   if(scene===0){
-    if(inBox(p,PEAK_HOT)){ player.tx=120; player.ty=214; player.dir='u'; player.pendingHot=doPeak; player.pendingNPC=null; return; }
-    if(inBox(p,FLOW_HOT)){ player.tx=318; player.ty=180; player.pendingHot=doFlow; player.pendingNPC=null; return; }
+    if(inBox(p,PEAK_HOT)){ player.tx=120; player.ty=214; player.dir='u'; player.pendingNPC=null; doPeak(); return; }
+    if(inBox(p,FLOW_HOT)){ player.tx=318; player.ty=180; player.pendingNPC=null; doFlow(); return; }
   }
   // 幕1：石壁 / 青林翠竹
   if(scene===1){
-    if(inBox(p,ROCK_HOT)){ player.tx=240; player.ty=200; player.dir='u'; player.pendingHot=doRock; player.pendingNPC=null; return; }
-    if(inBox(p,BAMBOO_HOT)){ player.tx=300; player.ty=214; player.pendingHot=doBamboo; player.pendingNPC=null; return; }
+    if(inBox(p,ROCK_HOT)){ player.tx=240; player.ty=200; player.dir='u'; player.pendingNPC=null; doRock(); return; }
+    if(inBox(p,BAMBOO_HOT)){ player.tx=300; player.ty=214; player.pendingNPC=null; doBamboo(); return; }
   }
   // 幕2：晓雾 / 猿鸟（倒序：猿鸟盒在晓雾盒内部，先命中内层）
   if(scene===2){
@@ -2263,7 +2263,7 @@ cv.addEventListener('click', e=>{
       if(inBox(p,boxes[i])){
         const fn=i===0?doMist:doApe;
         player.tx=clamp(boxes[i].x,20,460); player.ty=238;
-        player.pendingHot=null; player.pendingNPC=null;
+        player.pendingNPC=null; null();
         fn();
         return;
       }
@@ -2276,7 +2276,7 @@ cv.addEventListener('click', e=>{
       if(inBox(p,boxes[i])){
         const fn=i===0?doSun:doFish;
         player.tx=clamp(boxes[i].x,20,460); player.ty=238;
-        player.pendingHot=null; player.pendingNPC=null;
+        player.pendingNPC=null; null();
         fn();
         return;
       }
@@ -2286,7 +2286,7 @@ cv.addEventListener('click', e=>{
   const bx=BACK_EXITS[scene];
   if(bx && p.x<bx.w+42 && p.y>bx.y && p.y<bx.y+bx.h){
     player.tx=8; player.ty=clamp(p.y,180,250); pendingBack=bx;
-    player.pendingHot=null; player.pendingNPC=null; return;
+    player.pendingNPC=null; null(); return;
   }
   // 出口
   const ex=EXITS[scene];

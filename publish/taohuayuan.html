@@ -345,14 +345,14 @@
       if(!t)return;
       fetch('/api/track',{method:'POST',headers:{'Content-Type':'application/json'},
         body:JSON.stringify({token:t,ev:ev,k:PIECE,v:v||0,t:Date.now(),
-          blob:ev==='lit'?null:(function(){try{return JSON.parse(localStorage.getItem('gushi_v1'))}catch(e){return null}})()})});
+          blob:(function(){try{return JSON.parse(localStorage.getItem('gushi_v1'))}catch(e){return null}})()})});
     }catch(e){}
   }
   window.PROG={
     lit(id){ if(!id)return; const d=load(),o=mine(d); if(!o.lit.includes(id)){o.lit.push(id);save(d);trk('lit');} },
     examStart(){ wrongThisExam=0; const d=load(),o=mine(d); o.exam.attempts++; save(d); trk('examStart'); },
     wrong(k,q,you,right){ wrongThisExam++; const d=load(),o=mine(d); o.exam.wrong.push({k:k||'',q:q||'',you:you==null?'':String(you),right:right||'',ts:Date.now()}); if(o.exam.wrong.length>60)o.exam.wrong=o.exam.wrong.slice(-60); save(d); trk('wrong'); },
-    finish(){ const d=load(),o=mine(d); o.clear=true; o.ts=Date.now(); o.exam.perfect=(wrongThisExam===0); wrongThisExam=0; save(d); trk('finish'); }
+    finish(){ const d=load(),o=mine(d); o.clear=true; o.done=true; o.ts=Date.now(); o.exam.perfect=(wrongThisExam===0); wrongThisExam=0; save(d); trk('finish'); }
   };
   /* 真人感朗读引擎 v2：优选神经网络声线 · 古文句读停顿 · 标点语调 · 抗 cancel 吞音 */
   (function(){
@@ -2061,7 +2061,7 @@ function goScene(idx, enterLines, fromRight){
     if(idx===3){ player.x=40; player.y=230; }
     if(idx===4){ player.x=240; player.y=230; }
     player.tx=player.x; player.ty=player.y; player.dir='d';
-    player.pendingHot=null; player.pendingNPC=null;
+    player.pendingNPC=null; null();
     setHudByScene();
     if(fromRight){ player.x=W-40; player.tx=player.x; player.dir='l'; }
     fadeIn();
@@ -2384,7 +2384,7 @@ cv.addEventListener('click', e=>{
       const h=PETAL_HOT[i];
       if(!gotPetals.has(i) && Math.abs(p.x-h.x)<13 && Math.abs(p.y-h.y)<13){
         player.tx=h.x+(player.x<h.x?16:-16); player.ty=h.y+10;
-        player.pendingHot=()=>doPickPetal(i); player.pendingNPC=null;
+        player.pendingNPC=null; doPickPetal(i);
         return;
       }
     }
@@ -2393,7 +2393,7 @@ cv.addEventListener('click', e=>{
   if(scene===2 && inBox(p,CAVE_MOUTH)){
     if(caveStage===0){
       player.tx=232; player.ty=160; player.dir='u';
-      player.pendingHot=doEnterCave; player.pendingNPC=null;
+      player.pendingNPC=null; doEnterCave();
     } else if(caveStage===2){
       goScene(3,[
         {who:'旁白',type:'narrator',orig:'复行数十步，豁然开朗。',text:'又摸索着走了数十步，眼前忽然开阔明亮起来——'},
@@ -2408,21 +2408,21 @@ cv.addEventListener('click', e=>{
   if(scene===3){
     if(inBox(p,{x:FIELD_HOT.x,y:FIELD_HOT.y,w:54,h:26})){
       player.tx=FIELD_HOT.gx; player.ty=FIELD_HOT.gy;
-      player.pendingHot=()=>doExamine('field'); player.pendingNPC=null; return;
+      player.pendingNPC=null; doExamine('field'); return;
     }
     if(inBox(p,{x:POND_HOT.x,y:POND_HOT.y,w:60,h:34})){
       player.tx=POND_HOT.gx; player.ty=POND_HOT.gy;
-      player.pendingHot=()=>doExamine('pond'); player.pendingNPC=null; return;
+      player.pendingNPC=null; doExamine('pond'); return;
     }
     if(inBox(p,{x:MUL_HOT.x,y:MUL_HOT.y,w:34,h:40})){
       player.tx=MUL_HOT.gx; player.ty=MUL_HOT.gy; player.dir='u';
-      player.pendingHot=()=>doExamine('mul'); player.pendingNPC=null; return;
+      player.pendingNPC=null; doExamine('mul'); return;
     }
     // 鸡犬
     for(const c of chickens){
       if(Math.abs(p.x-c.x)<12 && Math.abs(p.y-c.y)<12){
         player.tx=clamp(c.x+(player.x<c.x?18:-18),20,460); player.ty=clamp(c.y+6,200,256);
-        player.pendingHot=()=>doExamine('chicken'); player.pendingNPC=null; return;
+        player.pendingNPC=null; doExamine('chicken'); return;
       }
     }
   }
@@ -2432,27 +2432,27 @@ cv.addEventListener('click', e=>{
       const h=MARK_HOT[i];
       if(!marks[i] && Math.abs(p.x-h.x)<13 && Math.abs(p.y-h.y)<14){
         player.tx=h.x; player.ty=h.y+12;
-        player.pendingHot=()=>doMark(i); player.pendingNPC=null; return;
+        player.pendingNPC=null; doMark(i); return;
       }
     }
     if(inBox(p,{x:BOAT_HOT.x,y:BOAT_HOT.y,w:64,h:40})){
       player.tx=BOAT_HOT.gx; player.ty=BOAT_HOT.gy; player.dir='l';
-      player.pendingHot=doBoat; player.pendingNPC=null; return;
+      player.pendingNPC=null; doBoat(); return;
     }
     if(inBox(p,{x:STELE_HOT.x,y:STELE_HOT.y,w:30,h:40})){
       player.tx=STELE_HOT.gx; player.ty=STELE_HOT.gy; player.dir='u';
-      player.pendingHot=doStele; player.pendingNPC=null; return;
+      player.pendingNPC=null; doStele(); return;
     }
     if(steleVisited && Math.abs(p.x-LIU.x)<15 && p.y<LIU.y+4 && p.y>LIU.y-40){
       player.tx=LIU.gx; player.ty=LIU.gy; player.dir='u';
-      player.pendingHot=doLiu; player.pendingNPC=null; return;
+      player.pendingNPC=null; doLiu(); return;
     }
   }
   // 返回出口（可随时返回上一幕）
   const bx=BACK_EXITS[scene];
   if(bx && p.x<bx.w+42 && p.y>bx.y && p.y<bx.y+bx.h){
     player.tx=8; player.ty=clamp(p.y,180,250); pendingBack=bx;
-    player.pendingHot=null; player.pendingNPC=null; return;
+    player.pendingNPC=null; null(); return;
   }
   // 普通出口
   const ex=EXITS[scene];

@@ -369,14 +369,14 @@
       if(!t)return;
       fetch('/api/track',{method:'POST',headers:{'Content-Type':'application/json'},
         body:JSON.stringify({token:t,ev:ev,k:PIECE,v:v||0,t:Date.now(),
-          blob:ev==='lit'?null:(function(){try{return JSON.parse(localStorage.getItem('gushi_v1'))}catch(e){return null}})()})});
+          blob:(function(){try{return JSON.parse(localStorage.getItem('gushi_v1'))}catch(e){return null}})()})});
     }catch(e){}
   }
   window.PROG={
     lit(id){ if(!id)return; const d=load(),o=mine(d); if(!o.lit.includes(id)){o.lit.push(id);save(d);trk('lit');} },
     examStart(){ wrongThisExam=0; const d=load(),o=mine(d); o.exam.attempts++; save(d); trk('examStart'); },
     wrong(k,q,you,right){ wrongThisExam++; const d=load(),o=mine(d); o.exam.wrong.push({k:k||'',q:q||'',you:you==null?'':String(you),right:right||'',ts:Date.now()}); if(o.exam.wrong.length>60)o.exam.wrong=o.exam.wrong.slice(-60); save(d); trk('wrong'); },
-    finish(){ const d=load(),o=mine(d); o.clear=true; o.ts=Date.now(); o.exam.perfect=(wrongThisExam===0); wrongThisExam=0; save(d); trk('finish'); }
+    finish(){ const d=load(),o=mine(d); o.clear=true; o.done=true; o.ts=Date.now(); o.exam.perfect=(wrongThisExam===0); wrongThisExam=0; save(d); trk('finish'); }
   };
   /* 真人感朗读引擎 v2：优选神经网络声线 · 古文句读停顿 · 标点语调 · 抗 cancel 吞音 */
   (function(){
@@ -1483,19 +1483,19 @@ const EXITS=[
 ];const BACK_EXITS=EXITS.map(function(e,i){ if(i===0) return null; var ref=e||EXITS[i-1]||{y:150,w:14,h:120}; return {x:0,y:ref.y,w:ref.w,h:ref.h}; });
 
 /* 互动热点坐标 */
-const IMMORTAL={x:120,y:72,w:40,h:34};              // 幕0 仙山
-const DRAGON={x:360,y:182,w:86,h:30};               // 幕0 龙湫
-const HUT_HOT={x:212,y:200,w:60,h:66};              // 幕1 陋室柴门
-const ORCHID_HOT={x:338,y:236,w:30,h:30};           // 幕1 德馨兰草
+const IMMORTAL={x:96,y:48,w:48,h:38};               // 幕0 仙山（对齐仙云簇中心 120,67）
+const DRAGON={x:312,y:166,w:96,h:34};                // 幕0 龙湫（对齐潭石中心 360,183）
+const HUT_HOT={x:182,y:190,w:60,h:56};              // 幕1 陋室柴门（对齐茅屋中心 212,218）
+const ORCHID_HOT={x:322,y:216,w:32,h:32};           // 幕1 德馨兰草（对齐兰丛中心 338,232）
 const MOSS_HOT={x:196,y:210,w:46,h:30};             // 幕2 苔痕
 const CURTAIN_HOT={x:310,y:26,w:66,h:90};          // 幕2 草色入帘
-const QIN_HOT={x:80,y:196,w:48,h:34};               // 幕3 素琴
-const SUTRA_HOT={x:400,y:196,w:48,h:34};            // 幕3 金经
+const QIN_HOT={x:52,y:190,w:48,h:34};               // 幕3 素琴（对齐琴案中心 76,207）
+const SUTRA_HOT={x:376,y:190,w:48,h:34};            // 幕3 金经（对齐经案中心 400,207）
 const MUSIC_HOT={x:45,y:180,w:52,h:48};             // 幕4 丝竹
 const DOCS_HOT={x:378,y:186,w:50,h:30};             // 幕4 案牍
 const ZHUGE_HOT={x:113,y:50,w:52,h:72};            // 幕4 诸葛庐挂轴
 const ZIYUN_HOT={x:315,y:50,w:52,h:72};            // 幕4 子云亭挂轴
-const CONFU_HOT={x:215,y:124,w:74,h:56};            // 幕4 孔子牌位
+const CONFU_HOT={x:212,y:118,w:56,h:50};            // 幕4 孔子牌位（对齐朱牌中心 240,143）
 let tFrame=0;
 
 function grassTex(y0,y1,n,dark,light){
@@ -2356,7 +2356,7 @@ function toWorld(e){
     y:(e.clientY-r.top)/r.height*H
   };
 }
-function inBox(p,b){ return p.x>b.x-b.w/2 && p.x<b.x+b.w/2 && p.y>b.y-b.h/2 && p.y<b.y+b.h/2; }
+function inBox(p,b){ return p.x>b.x && p.x<b.x+b.w && p.y>b.y && p.y<b.y+b.h; }  // 热点矩形=左上角约定（与绘制/闪光/出口一致）
 function exitLocked(){
   if(scene===0) return !(sawImmortal&&sawDragon);
   if(scene===1) return !(sawHut&&sawOrchid);
@@ -2483,33 +2483,33 @@ cv.addEventListener('click', e=>{
       return;
     }
   }
-  // 幕0：仙山 / 灵水
+  // 幕0：仙山 / 灵水（点击即触发，行走仅为演出）
   if(scene===0){
-    if(inBox(p,IMMORTAL)){ player.tx=118; player.ty=205; player.dir='u'; player.pendingHot=doImmortal; player.pendingNPC=null; return; }
-    if(inBox(p,DRAGON)){ player.tx=360; player.ty=212; player.pendingHot=doDragon; player.pendingNPC=null; return; }
+    if(inBox(p,IMMORTAL)){ player.tx=118; player.ty=205; player.dir='u'; player.pendingNPC=null; doImmortal(); return; }
+    if(inBox(p,DRAGON)){ player.tx=360; player.ty=212; player.pendingNPC=null; doDragon(); return; }
   }
   // 幕1：柴门 / 兰草
   if(scene===1){
-    if(inBox(p,HUT_HOT)){ player.tx=214; player.ty=252; player.dir='u'; player.pendingHot=doHut; player.pendingNPC=null; return; }
-    if(inBox(p,ORCHID_HOT)){ player.tx=322; player.ty=254; player.pendingHot=doOrchid; player.pendingNPC=null; return; }
+    if(inBox(p,HUT_HOT)){ player.tx=214; player.ty=252; player.dir='u'; player.pendingNPC=null; doHut(); return; }
+    if(inBox(p,ORCHID_HOT)){ player.tx=322; player.ty=254; player.pendingNPC=null; doOrchid(); return; }
   }
   // 幕2：苔痕 / 草色
   if(scene===2){
-    if(inBox(p,MOSS_HOT)){ player.tx=168; player.ty=250; player.pendingHot=doMoss; player.pendingNPC=null; return; }
-    if(inBox(p,CURTAIN_HOT)){ player.tx=300; player.ty=162; player.dir='u'; player.pendingHot=doGrass; player.pendingNPC=null; return; }
+    if(inBox(p,MOSS_HOT)){ player.tx=168; player.ty=250; player.pendingNPC=null; doMoss(); return; }
+    if(inBox(p,CURTAIN_HOT)){ player.tx=300; player.ty=162; player.dir='u'; player.pendingNPC=null; doGrass(); return; }
   }
   // 幕3：素琴 / 金经
   if(scene===3){
-    if(inBox(p,QIN_HOT)){ player.tx=92; player.ty=236; player.pendingHot=doQin; player.pendingNPC=null; return; }
-    if(inBox(p,SUTRA_HOT)){ player.tx=390; player.ty=236; player.pendingHot=doSutra; player.pendingNPC=null; return; }
+    if(inBox(p,QIN_HOT)){ player.tx=92; player.ty=236; player.pendingNPC=null; doQin(); return; }
+    if(inBox(p,SUTRA_HOT)){ player.tx=390; player.ty=236; player.pendingNPC=null; doSutra(); return; }
   }
   // 幕4：丝竹 / 案牍 / 二挂轴 / 孔子牌位
   if(scene===4){
-    if(inBox(p,MUSIC_HOT)){ player.tx=112; player.ty=226; player.pendingHot=doMusic; player.pendingNPC=null; return; }
-    if(inBox(p,DOCS_HOT)){ player.tx=374; player.ty=228; player.pendingHot=doDocs; player.pendingNPC=null; return; }
-    if(inBox(p,ZHUGE_HOT)){ player.tx=140; player.ty=174; player.dir='u'; player.pendingHot=doScrollLu; player.pendingNPC=null; return; }
-    if(inBox(p,ZIYUN_HOT)){ player.tx=340; player.ty=174; player.dir='u'; player.pendingHot=doScrollYun; player.pendingNPC=null; return; }
-    if(inBox(p,CONFU_HOT)){ player.tx=240; player.ty=205; player.dir='u'; player.pendingHot=doConfucius; player.pendingNPC=null; return; }
+    if(inBox(p,MUSIC_HOT)){ player.tx=112; player.ty=226; player.pendingNPC=null; doMusic(); return; }
+    if(inBox(p,DOCS_HOT)){ player.tx=374; player.ty=228; player.pendingNPC=null; doDocs(); return; }
+    if(inBox(p,ZHUGE_HOT)){ player.tx=140; player.ty=174; player.dir='u'; player.pendingNPC=null; doScrollLu(); return; }
+    if(inBox(p,ZIYUN_HOT)){ player.tx=340; player.ty=174; player.dir='u'; player.pendingNPC=null; doScrollYun(); return; }
+    if(inBox(p,CONFU_HOT)){ player.tx=240; player.ty=205; player.dir='u'; player.pendingNPC=null; doConfucius(); return; }
   }
   // 返回出口（可随时返回上一幕）
   const bx=BACK_EXITS[scene];

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>书阁设置 · 账户与分类管理</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { min-height:100%; background:#f2ead7; color:#2e2820;
+    font-family:"KaiTi","STKaiti","楷体",serif; user-select:none; padding:0 14px 60px; }
+  a { color:#7a5230; text-decoration:none; }
+  button { cursor:pointer; font-family:inherit; }
+  #topbar { max-width:1080px; margin:0 auto; display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding:20px 2px 6px; }
+  .back { display:inline-flex; align-items:center; gap:6px; padding:7px 14px; border-radius:8px;
+    background:linear-gradient(180deg,#8a5a32,#6e4413); color:#fbeeda; font-size:.95rem; letter-spacing:.1rem;
+    border:1.5px solid #caa24e; box-shadow:0 2px 6px rgba(94,60,25,.3); }
+  .back:hover { background:linear-gradient(180deg,#9a6a42,#7e5220); }
+  h1 { font-size:1.5rem; font-weight:normal; letter-spacing:.34rem; color:#432810; }
+  h1 .seal { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px;
+    margin-left:10px; vertical-align:-6px; border-radius:6px; background:#a8412e; color:#fbeeda;
+    font-size:1rem; transform:rotate(-4deg); box-shadow:inset 0 0 0 1.5px rgba(251,238,218,.45); }
+  .subtitle { font-size:.8rem; letter-spacing:.24rem; color:#8c7d63; margin-top:2px; }
+  #dbtag { margin-left:auto; font-size:.8rem; color:#5a3c20; background:rgba(252,247,233,.94);
+    border:1px solid rgba(94,72,42,.35); border-radius:17px; padding:6px 14px; }
+  #dbtag b { color:#a8412e; }
+  #main { max-width:1080px; margin:16px auto 0; }
+  .sec-h { font-size:1.05rem; letter-spacing:.22rem; color:#9c3222; margin:20px 2px 10px; }
+  .sec-h::before { content:'◆'; color:#caa24e; font-size:.72rem; margin-right:8px; vertical-align:2px; }
+  .sec-h small { font-size:.76rem; color:#8c7d63; letter-spacing:.08rem; margin-left:10px; }
+  .panel { background:linear-gradient(180deg,#fbf3dc,#f2e5c8); border:1px solid #a5793f; border-radius:10px;
+    box-shadow:0 3px 10px rgba(90,60,25,.13), inset 0 0 0 1px rgba(255,250,230,.5); padding:14px 16px; }
+  .frow { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px; }
+  .frow input { font-family:inherit; font-size:.92rem; padding:7px 11px; border-radius:8px;
+    border:1px solid rgba(94,72,42,.45); background:#fffdf2; color:#432810; outline:none; }
+  .frow input:focus { border-color:#9c3222; }
+  .btn { border:1.5px solid #9c3222; border-radius:8px; background:linear-gradient(180deg,#c44936,#9c3222);
+    color:#fdeed6; font-size:.88rem; letter-spacing:.1rem; padding:6px 15px;
+    box-shadow:0 2px 6px rgba(120,40,25,.28); }
+  .btn:hover { background:linear-gradient(180deg,#d25744,#a83c2c); }
+  .btn.gold { border-color:#caa24e; background:linear-gradient(180deg,#e3b64d,#c4912e); color:#4a2e10; }
+  .btn.plain { border-color:rgba(94,72,42,.45); background:#f8f0dc; color:#5a3c20; box-shadow:none; }
+  .btn.plain:hover { background:#fffdf2; }
+  .btn.mini { font-size:.78rem; padding:3px 10px; border-radius:6px; letter-spacing:.05rem; }
+  .btn.danger { border-color:#7c1f12; background:linear-gradient(180deg,#a8412e,#7c1f12); }
+  .tblwrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; min-width:820px; }
+  th { background:rgba(138,90,50,.14); color:#5a3c20; font-size:.8rem; letter-spacing:.08rem;
+    padding:8px 9px; text-align:left; white-space:nowrap; border-bottom:1.5px solid rgba(138,90,50,.4); }
+  td { font-size:.88rem; padding:7px 9px; border-bottom:1px dashed rgba(138,90,50,.22); color:#432810; white-space:nowrap; }
+  tr:last-child td { border-bottom:0; }
+  tr:hover td { background:rgba(255,251,240,.75); }
+  td.num { font-family:Consolas,monospace; }
+  .uid { color:#a8412e; font-weight:bold; }
+  .muted { color:#9a8468; }
+  .ok-badge, .ban-badge { font-size:.72rem; border-radius:8px; padding:1px 9px; letter-spacing:.06rem; }
+  .ok-badge { color:#2e5c2e; background:rgba(80,150,80,.15); border:1px solid rgba(80,150,80,.5); }
+  .ban-badge { color:#fdeed6; background:linear-gradient(160deg,#c44936,#9c3222); border:1px solid #caa24e; }
+  .avatar-cell { width:40px; height:40px; border-radius:8px; border:1px solid rgba(138,90,50,.5);
+    background:#f1e8d3; object-fit:cover; display:block; }
+  .ava-ph { width:40px; height:40px; border-radius:8px; border:1px dashed rgba(138,90,50,.5);
+    color:#a89678; font-size:.72rem; display:flex; align-items:center; justify-content:center; }
+  td input.edit { font-family:inherit; font-size:.84rem; padding:4px 8px; border-radius:6px;
+    border:1px solid rgba(94,72,42,.4); background:#fffdf2; color:#432810; outline:none; width:130px; }
+  td select.edit { font-family:inherit; font-size:.84rem; padding:4px 6px; border-radius:6px;
+    border:1px solid rgba(94,72,42,.4); background:#fffdf2; color:#432810; }
+  .ops { display:flex; gap:6px; flex-wrap:wrap; }
+  #toast { position:fixed; top:18px; left:50%; transform:translateX(-50%); z-index:99;
+    background:rgba(62,48,30,.92); color:#f6ecd4; font-size:.9rem; letter-spacing:.08rem;
+    padding:9px 22px; border-radius:20px; opacity:0; pointer-events:none; transition:opacity .25s; }
+  #toast.show { opacity:1; }
+  #toast.bad { background:rgba(124,31,18,.94); }
+  .empty { text-align:center; padding:26px; color:#8c7d63; letter-spacing:.14rem; font-size:.92rem; }
+  footer { max-width:1080px; margin:26px auto 0; text-align:center; font-size:.76rem; color:#a89678; letter-spacing:.2rem; }
+</style>
+</head>
+<body>
+<div id="topbar">
+  <a class="back" href="index.html">← 回书阁</a>
+  <div>
+    <h1>书阁设置<span class="seal">设</span></h1>
+    <div class="subtitle">账户管理 · 分类管理 · 头像上传（直存 student 库）</div>
+  </div>
+  <div id="dbtag">数据库 <b>student</b> @ 127.0.0.1:3306</div>
+</div>
+
+<div id="main">
+  <div class="sec-h">账户管理 <small>users 表 · 添加 / 修改 / 删除 · 密码 PBKDF2 加密存储</small></div>
+  <div class="panel">
+    <div class="frow">
+      <input id="au" placeholder="用户名（2-50字）" size="14">
+      <input id="ap" placeholder="密码（4-64位）" size="12" type="password">
+      <input id="an" placeholder="昵称（可空）" size="10">
+      <input id="ae" placeholder="邮箱（可空）" size="16">
+      <button class="btn" id="addUser">添 加</button>
+    </div>
+    <div class="tblwrap">
+      <table>
+        <thead><tr>
+          <th>头像</th><th>ID</th><th>用户名</th><th>昵称</th><th>邮箱</th><th>状态</th>
+          <th>注册时间</th><th style="min-width:210px">操作（改昵称/邮箱/状态后点「保存」）</th>
+        </tr></thead>
+        <tbody id="ubody"><tr><td colspan="8" class="empty">读取中…</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="sec-h">分类管理 <small>categories 表 · 添加 / 修改 / 删除</small></div>
+  <div class="panel">
+    <div class="frow">
+      <input id="cn" placeholder="分类名（2-60字）" size="16">
+      <input id="cd" placeholder="分类说明（可空）" size="26">
+      <button class="btn" id="addCat">添 加</button>
+    </div>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>ID</th><th>分类名</th><th>说明</th><th>创建时间</th><th style="min-width:190px">操作</th></tr></thead>
+        <tbody id="cbody"><tr><td colspan="5" class="empty">读取中…</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<footer>古书阁 · 书阁设置 — 数据实时读写 MySQL student 库（users / categories）</footer>
+<div id="toast"></div>
+<input type="file" id="avaFile" accept="image/png,image/jpeg,image/gif,image/webp" style="display:none">
+
+<script>
+'use strict';
+var $ = function(id){ return document.getElementById(id); };
+var editingUser = null, uploadUid = 0;
+var AVA_URL = 'data:image/svg+xml,' + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="8" fill="#e8dcc0"/><text x="20" y="27" font-size="18" text-anchor="middle" fill="#a89678" font-family="serif">阁</text></svg>');
+
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function toast(msg, bad){
+  var t = $('toast'); t.textContent = msg; t.classList.toggle('bad', !!bad);
+  t.classList.add('show'); clearTimeout(toast._h);
+  toast._h = setTimeout(function(){ t.classList.remove('show'); }, 2200);
+}
+function getToken(){ try{ return localStorage.getItem('gushi_token') || ''; }catch(e){ return ''; } }
+function api(url, body){
+  var headers = {'Authorization': 'Bearer ' + getToken()};
+  var opt = {headers: headers};
+  if (body){
+    opt.method = 'POST';
+    headers['Content-Type'] = 'application/json';
+    opt.body = JSON.stringify(body);
+  }
+  return fetch(url, opt).then(function(r){ return r.json(); });
+}
+
+/* ================= 账户管理 ================= */
+function renderUsers(rows){
+  var tb = $('ubody');
+  if (!rows.length){ tb.innerHTML = '<tr><td colspan="8" class="empty">阁中尚无登记书生</td></tr>'; return; }
+  tb.innerHTML = rows.map(function(r){
+    return '<tr>'
+      + '<td>' + (r.has_avatar
+          ? '<img class="avatar-cell" src="/api/avatar?uid=' + r.id + '&v=' + Date.now() + '" onerror="this.outerHTML=\'<div class=ava-ph>无</div>\'">'
+          : '<div class="ava-ph">无</div>') + '</td>'
+      + '<td class="num uid">#' + r.id + '</td>'
+      + '<td>' + esc(r.username) + '</td>'
+      + '<td><input class="edit" id="un_' + r.id + '" value="' + esc(r.nickname || '') + '" placeholder="昵称"></td>'
+      + '<td><input class="edit" id="ue_' + r.id + '" value="' + esc(r.email || '') + '" placeholder="邮箱" style="width:170px"></td>'
+      + '<td><select class="edit" id="us_' + r.id + '">'
+      +   '<option value="1"' + (r.status === 1 ? ' selected' : '') + '>正常</option>'
+      +   '<option value="0"' + (r.status === 1 ? '' : ' selected') + '>禁用</option></select></td>'
+      + '<td class="num muted">' + esc(r.created_at) + '</td>'
+      + '<td><div class="ops">'
+      +   '<button class="btn gold mini" onclick="saveUser(' + r.id + ')">保 存</button>'
+      +   '<button class="btn plain mini" onclick="resetPwd(' + r.id + ')">改 密</button>'
+      +   '<button class="btn plain mini" onclick="pickAvatar(' + r.id + ')">传头像</button>'
+      +   '<button class="btn danger mini" onclick="delUser(' + r.id + ',\'' + esc(r.username) + '\')">删 除</button>'
+      + '</div></td></tr>';
+  }).join('');
+}
+function loadUsers(){
+  api('/api/db/users').then(function(d){
+    if (!d.ok) return toast(d.err || '读取失败', true);
+    renderUsers(d.rows);
+  }).catch(function(){ toast('无法连接服务（127.0.0.1:5500）', true); });
+}
+function saveUser(uid){
+  api('/api/admin/user/update', {uid:uid,
+    nickname:$('un_'+uid).value, email:$('ue_'+uid).value, status:+$('us_'+uid).value})
+    .then(function(d){
+      if (d.ok){ toast('账户已保存'); loadUsers(); }
+      else toast(d.err || '保存失败', true);
+    });
+}
+function resetPwd(uid){
+  var p = prompt('为 #' + uid + ' 设置新密码（4-64 位）：');
+  if (p === null) return;
+  if (p.length < 4) return toast('密码需 4-64 位', true);
+  api('/api/admin/user/update', {uid:uid, password:p})
+    .then(function(d){ d.ok ? toast('密码已重置（加密存储）') : toast(d.err, true); });
+}
+function delUser(uid, name){
+  if (!confirm('确定删除账户「' + name + '」(#' + uid + ')？\n其答题记录与会话将一并清除，不可恢复。')) return;
+  api('/api/admin/user/delete', {uid:uid}).then(function(d){
+    if (d.ok){ toast('账户已删除'); loadUsers(); } else toast(d.err, true);
+  });
+}
+$('addUser').addEventListener('click', function(){
+  api('/api/admin/user/add', {u:$('au').value, p:$('ap').value,
+      nickname:$('an').value, email:$('ae').value})
+    .then(function(d){
+      if (d.ok){ toast('账户已添加'); $('au').value = $('ap').value = $('an').value = $('ae').value = ''; loadUsers(); }
+      else toast(d.err || '添加失败', true);
+    });
+});
+
+/* ================= 头像上传（FileReader → dataURL → 服务端存 BLOB） ================= */
+function pickAvatar(uid){ uploadUid = uid; $('avaFile').value = ''; $('avaFile').click(); }
+$('avaFile').addEventListener('change', function(){
+  var f = this.files[0];
+  if (!f) return;
+  if (f.size > 2 * 1024 * 1024) return toast('图片需小于 2MB', true);
+  var fr = new FileReader();
+  fr.onload = function(){
+    api('/api/avatar/upload', {uid:uploadUid, img:fr.result}).then(function(d){
+      if (d.ok){ toast('头像已存入数据库（' + d.bytes + ' 字节）'); loadUsers(); }
+      else toast(d.err || '上传失败', true);
+    });
+  };
+  fr.readAsDataURL(f);
+});
+
+/* ================= 分类管理 ================= */
+function renderCats(rows){
+  var tb = $('cbody');
+  if (!rows.length){ tb.innerHTML = '<tr><td colspan="5" class="empty">暂无分类 —— 添加一个吧</td></tr>'; return; }
+  tb.innerHTML = rows.map(function(r){
+    return '<tr>'
+      + '<td class="num uid">#' + r.id + '</td>'
+      + '<td><input class="edit" id="cn_' + r.id + '" value="' + esc(r.name) + '"></td>'
+      + '<td><input class="edit" id="cd_' + r.id + '" value="' + esc(r.descr || '') + '" style="width:240px"></td>'
+      + '<td class="num muted">' + esc(r.created_at) + '</td>'
+      + '<td><div class="ops">'
+      +   '<button class="btn gold mini" onclick="saveCat(' + r.id + ')">保 存</button>'
+      +   '<button class="btn danger mini" onclick="delCat(' + r.id + ')">删 除</button>'
+      + '</div></td></tr>';
+  }).join('');
+}
+function loadCats(){
+  api('/api/admin/categories').then(function(d){
+    if (!d.ok) return toast(d.err || '读取失败', true);
+    renderCats(d.rows);
+  });
+}
+function saveCat(cid){
+  api('/api/admin/categories', {act:'update', id:cid,
+      name:$('cn_'+cid).value, descr:$('cd_'+cid).value})
+    .then(function(d){ d.ok ? toast('分类已保存') : toast(d.err, true); loadCats(); });
+}
+function delCat(cid){
+  if (!confirm('确定删除分类 #' + cid + '？')) return;
+  api('/api/admin/categories', {act:'delete', id:cid}).then(function(d){
+    d.ok ? toast('分类已删除') : toast(d.err, true); loadCats();
+  });
+}
+$('addCat').addEventListener('click', function(){
+  api('/api/admin/categories', {act:'add', name:$('cn').value, descr:$('cd').value})
+    .then(function(d){
+      if (d.ok){ toast('分类已添加'); $('cn').value = $('cd').value = ''; loadCats(); }
+      else toast(d.err || '添加失败', true);
+    });
+});
+
+loadUsers();
+loadCats();
+</script>
+</body>
+</html>

@@ -385,7 +385,7 @@ function compute(blob){
   const rows=PIECES.map(meta=>{
     const o=p[meta.pid]||{};
     const litN=nUnique(o.lit);
-    const isDone=!!o.done, isPerfect=!!(isDone&&o.exam&&o.exam.perfect);
+    const isDone=!!(o.done||o.clear), isPerfect=!!(isDone&&o.exam&&o.exam.perfect);
     if(isDone)done++;
     if(isPerfect)perfect++;
     lit+=litN;
@@ -418,7 +418,14 @@ function renderIdCard(st, u, score, online){
         '<a class="btn" href="bang.html">去看金榜</a>'+
         '<a class="btn btn-ghost" id="logoutBtn" href="javascript:void(0)">退出落款</a>'+
       '</div>';
-    document.getElementById('logoutBtn').onclick=()=>{
+    document.getElementById('logoutBtn').onclick=async()=>{
+      const t=getToken();
+      if(t){
+        try{
+          await fetch('/api/logout',{method:'POST',headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({token:t}),keepalive:true});
+        }catch(e){}
+      }
       try{ switchSlot(''); localStorage.removeItem('gushi_token'); localStorage.removeItem('gushi_local_user'); }catch(e){}
       location.reload();
     };
@@ -719,8 +726,9 @@ async function loadHistory(u){
     }
   }catch(e){
     STATIC=true; document.body.classList.add('no-api');
-    renderIdCard(st,null,null,false);
-    loadHistory(null,null);
+    let cached=null; try{ cached=localStorage.getItem('gushi_owner')||null; }catch(e){}
+    if(cached){ renderIdCard(st,cached,null,true); loadHistory(cached); }
+    else { renderIdCard(st,null,null,false); loadHistory(null,null); }
   }
 })();
 </script>
