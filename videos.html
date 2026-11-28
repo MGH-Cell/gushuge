@@ -110,6 +110,7 @@ button{font-family:inherit}
 
 /* ===== 账号栏（与全站一致） ===== */
 .v-user{display:flex;align-items:center;gap:9px;font-size:.7rem;color:var(--ink-2);white-space:nowrap;flex:none}
+.site-head .v-user{margin-left:auto}
 .v-user .ub-avatar{width:29px;height:29px;flex:none;display:grid;place-items:center;border-radius:3px;background:var(--verm);
   color:#fbeeda;font-family:var(--kai);font-size:.95rem;box-shadow:inset 0 0 0 2px rgba(251,238,218,.3)}
 .v-user .ub-avatar.guest{background:#8a8070}
@@ -162,27 +163,40 @@ button{font-family:inherit}
   .v-footer{padding:16px 16px 26px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== 统一页眉（与山河诗路一致） ===== */
+.site-head{max-width:1180px;margin:auto;padding:24px 28px 0;display:flex;align-items:center;gap:16px}
+.site-head .back{flex:none;font-size:.8rem;letter-spacing:.14em;color:#8a7a60;padding:4px 0;border-bottom:1px solid transparent;text-decoration:none;background:none;border-radius:0;box-shadow:none;display:inline-block}
+.site-head .back:hover{border-bottom-color:#b08d57;color:#9c3222;background:none}
+.site-head .brand{display:flex;align-items:center;gap:15px;margin-left:6px}
+.site-head .seal{width:42px;height:42px;flex:none;display:grid;place-items:center;text-align:center;line-height:1.02;
+  background:linear-gradient(150deg,#a94735,#892e22);color:#f8ecd6;font-family:"KaiTi","STKaiti","楷体",serif;font-size:.8rem;letter-spacing:.02em;
+  border-radius:3px;transform:rotate(-3deg);
+  box-shadow:inset 0 0 0 2px rgba(248,236,214,.28),inset 0 0 12px rgba(60,15,10,.34),0 4px 12px rgba(70,30,20,.16)}
+.site-head .title{font-size:1.9rem;letter-spacing:.3em;font-weight:400;color:#2b241d;line-height:1.05;margin:0}
+.site-head .subtitle{color:#8a7a60;font-size:.7rem;letter-spacing:.22em;margin-top:6px}
+.site-head .head-line{flex:1;height:1px;margin-left:14px;background:linear-gradient(90deg,transparent,#d6c5a3 25%,#d6c5a3 75%,transparent)}
+.site-head .head-right{flex:none;margin-left:auto}
+@media(max-width:640px){
+  .site-head{flex-wrap:wrap;padding:20px 18px 0;gap:12px}
+  .site-head .title{font-size:1.5rem;letter-spacing:.22em}
+  .site-head .subtitle{letter-spacing:.16em}
+  .site-head .head-line{display:none}
+}
+
 </style>
 </head>
 <body>
-<header id="vtop">
-  <div class="vtop-inner">
-    <a class="v-brand" href="index.html" aria-label="回古书阁首页">
-      <span class="v-seal" aria-hidden="true">课</span>
-      <span><b>古书阁</b><small>诗文视频课</small></span>
-    </a>
-    <div class="v-user" id="userbar"></div>
-    <nav class="v-nav" aria-label="页内导航">
-      <a class="back" href="index.html">回首页</a>
-      <a href="wanjuan.html">万卷楼</a>
-      <a href="shilu.html">山河诗路</a>
-      <a href="baitifang.html">百题坊</a>
-      <a href="wenjian.html">文鉴堂</a>
-      <a href="wenmai.html">文脉图鉴</a>
-      <a href="shequ.html">论学社</a>
-    </nav>
+<header class="site-head">
+  <a class="back" href="index.html">← 返回书阁</a>
+  <div class="brand">
+    <span class="seal" aria-hidden="true">视<br>频</span>
+    <div><div class="title">视频课</div><div class="subtitle">名师讲解 · 边看边学</div></div>
   </div>
+  <div class="head-right v-user" id="userbar"></div>
+  <span class="head-line" aria-hidden="true"></span>
 </header>
+
 
 <section class="v-hero rise" style="--d:.02s">
   <div class="v-eyebrow">视频课程 · 名家讲解</div>

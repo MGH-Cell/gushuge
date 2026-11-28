@@ -439,17 +439,41 @@
   .wg-chip.rd::after { content:' 读'; font-size:.68rem; color:#a8412e; }
   .wg-chip.yd::after { content:' 阅'; font-size:.68rem; color:#9a7c52; }
 
+
+/* ===== 统一页眉（与山河诗路一致） ===== */
+.site-head{max-width:1180px;margin:auto;padding:24px 28px 0;display:flex;align-items:center;gap:16px}
+.site-head .back{flex:none;font-size:.8rem;letter-spacing:.14em;color:#8a7a60;padding:4px 0;border-bottom:1px solid transparent;text-decoration:none;background:none;border-radius:0;box-shadow:none;display:inline-block}
+.site-head .back:hover{border-bottom-color:#b08d57;color:#9c3222;background:none}
+.site-head .brand{display:flex;align-items:center;gap:15px;margin-left:6px}
+.site-head .seal{width:42px;height:42px;flex:none;display:grid;place-items:center;text-align:center;line-height:1.02;
+  background:linear-gradient(150deg,#a94735,#892e22);color:#f8ecd6;font-family:"KaiTi","STKaiti","楷体",serif;font-size:.8rem;letter-spacing:.02em;
+  border-radius:3px;transform:rotate(-3deg);
+  box-shadow:inset 0 0 0 2px rgba(248,236,214,.28),inset 0 0 12px rgba(60,15,10,.34),0 4px 12px rgba(70,30,20,.16)}
+.site-head .title{font-size:1.9rem;letter-spacing:.3em;font-weight:400;color:#2b241d;line-height:1.05;margin:0}
+.site-head .subtitle{color:#8a7a60;font-size:.7rem;letter-spacing:.22em;margin-top:6px}
+.site-head .head-line{flex:1;height:1px;margin-left:14px;background:linear-gradient(90deg,transparent,#d6c5a3 25%,#d6c5a3 75%,transparent)}
+.site-head .head-right{flex:none;margin-left:auto}
+@media(max-width:640px){
+  .site-head{flex-wrap:wrap;padding:20px 18px 0;gap:12px}
+  .site-head .title{font-size:1.5rem;letter-spacing:.22em}
+  .site-head .subtitle{letter-spacing:.16em}
+  .site-head .head-line{display:none}
+}
+
 </style>
 </head>
 <body>
+<header class="site-head">
+  <a class="back" href="index.html">← 返回书阁</a>
+  <div class="brand">
+    <span class="seal" aria-hidden="true">文<br>脉</span>
+    <div><div class="title">文脉图鉴</div><div class="subtitle">七篇一卷 · 千年文脉</div></div>
+  </div>
+  <span class="head-line" aria-hidden="true"></span>
+</header>
 <div id="app">
-  <div class="topbar">
-    <a class="back-shelf" href="index.html">← 书阁</a>
-    <a class="back-btf" href="baitifang.html">← 百题坊</a>
-    <div class="title-wrap">
-      <h1>文 脉 图 鉴<span class="seal">鉴</span></h1>
-      <div class="subtitle">七篇一卷 · 千年文脉</div>
-    </div>
+  
+
   </div>
 
   <div class="stats">
