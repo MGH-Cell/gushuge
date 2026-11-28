@@ -339,7 +339,7 @@ const WJ_TAGSEQ={
 const PIECE_NAME={}; PIECES.forEach(p=>PIECE_NAME[p.pid]=p.name);
 const EV_TXT={
   'lit':'点亮了一句原文','examStart':'开始了一场闯关','wrong':'答错一题','finish':'完成了一篇全文闯关',
-  'btf-answered':'百题坊作答','btf-mastered':'攻克了一道错题'
+  'btf-answered':'百题坊作答','btf-mastered':'攻克了一道错题','video':'观看了一段视频课'
 };
 
 function esc(s){ return String(s).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c])); }
@@ -683,6 +683,7 @@ async function loadHistory(u){
       let txt=EV_TXT[r.ev]||r.ev;
       if(r.ev==='lit'&&r.v) txt='点亮原文（第 '+r.v+' 句）';
       if(r.ev==='btf-answered') txt+=r.v?' · 答对':' · 答错';
+      if(r.ev==='video'&&r.v) txt+=' · 《'+r.v+'》';
       html+='<div class="tl-item '+cls+'">'+
         '<div class="tl-head">'+
           '<span class="tl-txt"><b>'+esc(data.u)+'</b> '+esc(txt)+'</span>'+

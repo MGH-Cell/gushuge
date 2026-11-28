@@ -107,9 +107,50 @@ button{font-family:inherit}
 .v-footer p{margin:0;max-width:34em;line-height:1.8}
 .v-footer a{color:var(--verm)}
 
+
+/* ===== 账号栏（与全站一致） ===== */
+.v-user{display:flex;align-items:center;gap:9px;font-size:.7rem;color:var(--ink-2);white-space:nowrap;flex:none}
+.v-user .ub-avatar{width:29px;height:29px;flex:none;display:grid;place-items:center;border-radius:3px;background:var(--verm);
+  color:#fbeeda;font-family:var(--kai);font-size:.95rem;box-shadow:inset 0 0 0 2px rgba(251,238,218,.3)}
+.v-user .ub-avatar.guest{background:#8a8070}
+.v-user .ub-name{color:var(--ink);font-size:.74rem;max-width:86px;overflow:hidden;text-overflow:ellipsis}
+.v-user .ub-meta{color:var(--muted);font-size:.68rem}
+.v-user .ub-meta b{color:var(--verm);font-weight:400;font-size:.78rem}
+.v-user .ub-link{padding:5px 4px;font-size:.68rem;color:var(--ink-2);border-bottom:1px solid transparent;cursor:pointer}
+.v-user .ub-link:hover{color:var(--verm);border-bottom-color:var(--gold)}
+.v-user .ub-login{background:var(--verm);color:#fbeeda;padding:7px 11px;border-radius:2px;font-size:.68rem;letter-spacing:.04em;cursor:pointer;border:0}
+.v-user .ub-login:hover{background:var(--verm-2)}
+
+/* ===== 登录浮层 ===== */
+#auth{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(48,38,26,.45);backdrop-filter:blur(3px)}
+#auth.show{display:flex}
+#auth-card{width:min(340px,90vw);background:var(--paper-2);border:1px solid var(--line);border-radius:4px;padding:26px 28px 22px;
+  box-shadow:0 24px 60px rgba(40,28,16,.35);text-align:center}
+.a-seal{width:42px;height:42px;margin:0 auto 10px;display:grid;place-items:center;border-radius:4px;background:var(--verm);color:#fbeeda;
+  font-family:var(--kai);font-size:1.3rem;transform:rotate(-4deg);box-shadow:inset 0 0 0 2px rgba(251,238,218,.3)}
+#auth-card h1{font-weight:400;font-size:1.1rem;letter-spacing:.14em;margin:0 0 6px;color:#2b241d}
+.a-sub{font-family:var(--kai);font-size:.7rem;color:var(--muted);margin:0 0 16px;line-height:1.7}
+.a-tabs{display:flex;border:1px solid var(--line);border-radius:2px;overflow:hidden;margin-bottom:14px}
+.a-tabs button{flex:1;border:0;background:var(--paper-3);padding:8px 0;font-family:var(--serif);font-size:.74rem;letter-spacing:.12em;
+  color:var(--muted);cursor:pointer}
+.a-tabs button.on{background:var(--verm);color:#fbeeda}
+.a-field{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:2px;padding:9px 12px;margin-bottom:10px;background:#fffdf6}
+.a-field span{flex:none;font-size:.68rem;letter-spacing:.1em;color:var(--muted)}
+.a-field input{flex:1;min-width:0;border:0;outline:0;background:none;font-family:inherit;font-size:.82rem;color:var(--ink)}
+#a-err{min-height:16px;text-align:left;font-size:.68rem;color:var(--verm);margin:2px 0 6px}
+#a-go{width:100%;height:40px;border:0;border-radius:2px;background:var(--verm);color:#fbeeda;font-family:var(--serif);font-size:.8rem;letter-spacing:.14em;cursor:pointer}
+#a-go:hover{background:var(--verm-2)}
+#a-go:disabled{opacity:.6}
+#a-skip{display:block;margin:12px auto 0;background:none;border:0;font-family:inherit;font-size:.66rem;color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#toast{position:fixed;left:50%;bottom:32px;z-index:120;max-width:90vw;padding:10px 16px;border-radius:2px;
+  background:rgba(48,38,26,.93);color:#f8ecd6;font-size:.76rem;letter-spacing:.03em;
+  opacity:0;pointer-events:none;transform:translate(-50%,10px);transition:opacity .2s,transform .2s}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
 @media(max-width:960px){
   .v-grid{grid-template-columns:1fr}
   #vSearch{min-width:150px}
+  .v-user .ub-name{display:none}
 }
 @media(max-width:640px){
   .vtop-inner{flex-wrap:wrap;gap:8px;padding:10px 16px}
@@ -130,11 +171,15 @@ button{font-family:inherit}
       <span class="v-seal" aria-hidden="true">课</span>
       <span><b>古书阁</b><small>诗文视频课</small></span>
     </a>
+    <div class="v-user" id="userbar"></div>
     <nav class="v-nav" aria-label="页内导航">
       <a class="back" href="index.html">回首页</a>
       <a href="wanjuan.html">万卷楼</a>
       <a href="shilu.html">山河诗路</a>
       <a href="baitifang.html">百题坊</a>
+      <a href="wenjian.html">文鉴堂</a>
+      <a href="wenmai.html">文脉图鉴</a>
+      <a href="shequ.html">论学社</a>
     </nav>
   </div>
 </header>
@@ -387,6 +432,7 @@ const CATS = {
   s: '诗词名篇'
 };
 
+
 /* ================= 渲染 ================= */
 const grid = document.getElementById('vGrid');
 const empty = document.getElementById('vEmpty');
@@ -413,6 +459,7 @@ function playVideo(v) {
   setTimeout(function () {
     try { stage.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
   }, 60);
+  try { window.trk('video', v.p); } catch (e) {}
 }
 
 document.getElementById('pClose').addEventListener('click', function () {
@@ -490,6 +537,246 @@ document.getElementById('vInput').addEventListener('input', function (e) {
 document.getElementById('vNum').textContent = VIDEOS.filter(function (v) { return !!v.bvid; }).length;
 document.getElementById('pNum').textContent = new Set(VIDEOS.map(function (v) { return v.p; })).size;
 render();
+</script>
+
+<div id="auth">
+  <div id="auth-card">
+    <div class="a-seal">阁</div>
+    <h1>登录古书阁</h1>
+    <p class="a-sub">同步学习进度与学分，观看记录也会写入学习足迹。</p>
+    <div class="a-tabs">
+      <button id="tab-in" class="on" type="button">登录</button>
+      <button id="tab-up" type="button">注册</button>
+    </div>
+    <label class="a-field"><span>用户名</span><input id="a-u" maxlength="12" placeholder="2–12 个字符" autocomplete="username"></label>
+    <label class="a-field"><span>密码</span><input id="a-p" type="password" maxlength="32" placeholder="至少 4 位" autocomplete="current-password"></label>
+    <div id="a-err"></div>
+    <button id="a-go" type="button">登 录</button>
+    <button id="a-skip" type="button">暂不登录，先体验</button>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+/* ================= 平台账号（与首页同一套 token / 分档 / 同步规则） ================= */
+(function(){
+  const TKEY='gushi_token';
+  const OKEY='gushi_owner';
+  const READ_PIDS=[['xst','小石潭记'],['thy','桃花源记'],['lsm','陋室铭'],['als','爱莲说'],['cts','记承天寺夜游'],['sx','三峡'],['dxx','答谢中书书']];
+  function slotKey(o){ return o?('gushi_v1@u:'+o):'gushi_v1@guest'; }
+  function readLS(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
+  function switchSlot(owner){
+    try{
+      const prev=localStorage.getItem(OKEY)||'';
+      const cur=readLS('gushi_v1');
+      if(cur&&cur.v===1&&cur.p) localStorage.setItem(slotKey(prev),JSON.stringify(cur));
+      const nxt=readLS(slotKey(owner));
+      localStorage.setItem('gushi_v1',JSON.stringify(nxt&&nxt.v===1&&nxt.p?nxt:{v:1,p:{}}));
+      localStorage.setItem(OKEY,owner||'');
+    }catch(e){}
+  }
+  function local(){ try{ const d=JSON.parse(localStorage.getItem('gushi_v1')); return (d&&d.v===1&&d.p)?d:{v:1,p:{}}; }catch(e){ return {v:1,p:{}}; } }
+  const arr=a=>Array.isArray(a)?a:[];
+  function hasProgress(d){
+    try{
+      if(!d||d.v!==1)return false;
+      if(d.p&&Object.keys(d.p).length)return true;
+      if(d.btf&&((d.btf.answered||[]).length||(d.btf.mastered||[]).length||(d.btf.wrong||[]).length))return true;
+      for(const k of ['wj','yin','srs']){ if(d[k]&&typeof d[k]==='object'&&Object.keys(d[k]).length)return true; }
+    }catch(e){}
+    return false;
+  }
+  function mergeBlob(remote){
+    try{
+      if(!remote||remote.v!==1||!remote.p) return false;
+      const d=local();
+      if(!d.btf||typeof d.btf!=='object') d.btf={answered:[],wrong:[],mastered:[]};
+      const rb=(remote.btf&&typeof remote.btf==='object')?remote.btf:{};
+      const uni=(a,b)=>{ const s=new Set(arr(a).concat(arr(b))); return [...s]; };
+      d.btf.answered=uni(d.btf.answered,rb.answered);
+      d.btf.mastered=uni(d.btf.mastered,rb.mastered);
+      const wm={};
+      arr(d.btf.wrong).concat(arr(rb.wrong)).forEach(w=>{ if(w&&w.qid){ const o=wm[w.qid]; if(!o||(w.ts||0)>=(o.ts||0)) wm[w.qid]=w; } });
+      d.btf.wrong=Object.keys(wm).map(k=>wm[k]);
+      const srsA=(d.btf.srs&&typeof d.btf.srs==='object')?d.btf.srs:{};
+      const srsB=(rb.srs&&typeof rb.srs==='object')?rb.srs:{};
+      for(const qid in srsB){ const a=srsA[qid],b=srsB[qid];
+        if(!a){srsA[qid]=b;continue;}
+        const al=Number(a.last||0),bl=Number(b.last||0);
+        if(bl>al||(bl===al&&(Number(b.n)||0)>(Number(a.n)||0)))srsA[qid]=b; }
+      d.btf.srs=srsA;
+      const wjOut=Object.assign({},(d.wj&&typeof d.wj==='object')?d.wj:{});
+      const wjIn=(remote.wj&&typeof remote.wj==='object')?remote.wj:{};
+      for(const pid in wjIn){ const a=Array.isArray(wjOut[pid])?wjOut[pid]:[]; const b=Array.isArray(wjIn[pid])?wjIn[pid]:[]; wjOut[pid]=Array.from(new Set(a.concat(b))); }
+      d.wj=wjOut;
+      const yinOut=Object.assign({},(d.yin&&typeof d.yin==='object')?d.yin:{});
+      const yinIn=(remote.yin&&typeof remote.yin==='object')?remote.yin:{};
+      for(const k in yinIn){ const av=Number(yinOut[k]||0),bv=Number(yinIn[k]||0); yinOut[k]=av&&bv?Math.min(av,bv):(av||bv); }
+      d.yin=yinOut;
+      for(const pid in remote.p){
+        const r=remote.p[pid]||{};
+        const o=d.p[pid]||(d.p[pid]={lit:[],done:false,clear:false,ts:0,exam:{attempts:0,wrong:[],perfect:false}});
+        o.lit=uni(o.lit,r.lit);
+        o.done=!!(o.done||r.done||o.clear||r.clear);
+        o.clear=!!(o.clear||r.clear);
+        o.ts=Math.max(o.ts||0,r.ts||0);
+        o.exam=o.exam||{attempts:0,wrong:[],perfect:false};
+        const re=(r.exam&&typeof r.exam==='object')?r.exam:{};
+        o.exam.attempts=Math.max(o.exam.attempts||0,re.attempts||0);
+        o.exam.perfect=!!(o.exam.perfect||re.perfect);
+        const em={};
+        arr(o.exam.wrong).concat(arr(re.wrong)).forEach(w=>{ const key=(w.k||'')+'|'+(w.q||''); const old=em[key]; if(!old||(w.ts||0)>=(old.ts||0)) em[key]=w; });
+        o.exam.wrong=Object.keys(em).map(k=>em[k]).slice(-60);
+      }
+      localStorage.setItem('gushi_v1',JSON.stringify(d));
+      return true;
+    }catch(e){ return false; }
+  }
+  function esc(s){ return String(s).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c])); }
+  function curNum(){
+    const d=local(); let n=0;
+    READ_PIDS.forEach(([pid])=>{ const o=d.p[pid]; if(o&&(o.done||o.clear))n++; });
+    return n;
+  }
+  function toast(msg){ const el=document.getElementById('toast'); if(!el)return; el.textContent=msg; el.classList.add('show'); clearTimeout(toast._h); toast._h=setTimeout(()=>el.classList.remove('show'),2400); }
+
+  function renderBar(u,score){
+    const bar=document.getElementById('userbar');
+    if(!bar)return;
+    const n=curNum();
+    if(u){
+      bar.innerHTML=
+        '<span class="ub-avatar" aria-hidden="true">'+esc(String(u).charAt(0))+'</span>'+
+        '<span class="ub-name" title="'+esc(u)+'">'+esc(u)+'</span>'+
+        '<span class="ub-meta" title="已读篇目 / 学分">已读 <b>'+n+'</b> 篇'+(score==null?'':' · '+score+' 学分')+'</span>'+
+        '<a class="ub-link" id="ub-mine">学习记录</a>'+
+        '<a class="ub-link" id="ub-out">退出</a>';
+      document.getElementById('ub-mine').onclick=()=>{ location.href='mine.html'; };
+      document.getElementById('ub-out').onclick=async()=>{
+        const t=localStorage.getItem(TKEY);
+        if(t){ try{ await fetch('/api/logout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:t}),keepalive:true}); }catch(e){} }
+        try{ switchSlot(''); localStorage.removeItem(TKEY); localStorage.removeItem('gushi_local_user'); }catch(e){}
+        location.reload();
+      };
+    }else{
+      bar.innerHTML=
+        '<span class="ub-avatar guest" aria-hidden="true">客</span>'+
+        '<span class="ub-meta">已读 <b>'+n+'</b> 篇</span>'+
+        '<button class="ub-login" id="ub-in" type="button">登录 · 注册</button>';
+      document.getElementById('ub-in').onclick=()=>{ openAuth(); };
+    }
+  }
+
+  /* 登录浮层 */
+  let mode='in';
+  const authEl=document.getElementById('auth');
+  function openAuth(){ setMode('in'); authEl.classList.add('show'); setTimeout(()=>document.getElementById('a-u').focus(),60); }
+  function closeAuth(){ authEl.classList.remove('show'); }
+  function setMode(m){
+    mode=m;
+    document.getElementById('tab-in').classList.toggle('on',m==='in');
+    document.getElementById('tab-up').classList.toggle('on',m==='up');
+    document.getElementById('a-go').textContent=m==='in'?'登 录':'注 册';
+    document.getElementById('a-p').setAttribute('autocomplete',m==='in'?'current-password':'new-password');
+    document.getElementById('a-err').textContent='';
+  }
+  document.getElementById('tab-in').onclick=()=>setMode('in');
+  document.getElementById('tab-up').onclick=()=>setMode('up');
+  document.getElementById('a-skip').onclick=closeAuth;
+  authEl.addEventListener('click',e=>{ if(e.target===authEl)closeAuth(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&authEl.classList.contains('show'))closeAuth(); });
+  document.getElementById('a-p').addEventListener('keydown',e=>{ if(e.key==='Enter')submit(); });
+  document.getElementById('a-u').addEventListener('keydown',e=>{ if(e.key==='Enter')document.getElementById('a-p').focus(); });
+  document.getElementById('a-go').onclick=submit;
+  function err(msg){ document.getElementById('a-err').textContent=msg; }
+
+  async function submit(){
+    const u=document.getElementById('a-u').value.trim();
+    const p=document.getElementById('a-p').value;
+    if(!u||!p) return err('请填写用户名与密码');
+    if(!/^[A-Za-z0-9_\u4e00-\u9fff-]{2,12}$/.test(u)) return err('用户名需 2~12 字（中文/字母/数字）');
+    if(p.length<4) return err('密码至少 4 位');
+    const before=local();
+    const prevOwner=localStorage.getItem(OKEY)||'';
+    const btn=document.getElementById('a-go'); btn.disabled=true;
+    try{
+      let res;
+      try{
+        res=await fetch('/api/'+(mode==='in'?'login':'register'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({u:u,p:p})});
+      }catch(e){
+        try{ localStorage.setItem('gushi_local_user',JSON.stringify({u:u,ts:Date.now()})); }catch(e2){}
+        try{ localStorage.removeItem(TKEY); }catch(e2){}
+        switchSlot(u);
+        if(!prevOwner&&hasProgress(before)) mergeBlob(before);
+        closeAuth(); renderBar(u,null); toast('离线模式：学习进度保存在本机'); return;
+      }
+      if(res.status===404||res.status===405){
+        try{ localStorage.setItem('gushi_local_user',JSON.stringify({u:u,ts:Date.now()})); }catch(e2){}
+        try{ localStorage.removeItem(TKEY); }catch(e2){}
+        switchSlot(u);
+        if(!prevOwner&&hasProgress(before)) mergeBlob(before);
+        closeAuth(); renderBar(u,null); toast('离线模式：学习进度保存在本机'); return;
+      }
+      let data=null; try{ data=await res.json(); }catch(e){ err('服务响应异常，请稍后再试'); return; }
+      if(!res.ok||!data.ok){ err((data&&data.err)||'登录失败，请稍后再试'); return; }
+      try{ localStorage.setItem(TKEY,data.token); }catch(e2){}
+      switchSlot(data.u);
+      if(!prevOwner&&hasProgress(before)) mergeBlob(before);
+      try{ localStorage.removeItem('gushi_local_user'); }catch(e2){}
+      closeAuth(); renderBar(data.u,null);
+      try{
+        const t=localStorage.getItem(TKEY);
+        const sync=await fetch('/api/sync?token='+encodeURIComponent(t),{cache:'no-store'});
+        const sd=await sync.json();
+        if(sd.ok&&sd.blob)mergeBlob(sd.blob);
+        const me=await fetch('/api/me?token='+encodeURIComponent(t));
+        const md=await me.json();
+        if(md.ok)renderBar(data.u,md.score);
+        toast('已登录，进度已同步');
+      }catch(e){ toast('已登录，进度将在下次同步'); }
+    }finally{ btn.disabled=false; }
+  }
+
+  /* 观看足迹：与精读页同一 track 通道 */
+  window.trk=function(ev,v){
+    try{
+      const t=localStorage.getItem(TKEY);
+      if(!t)return;
+      fetch('/api/track',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({token:t,ev:ev,k:'',v:v||0,t:Date.now(),blob:null})});
+    }catch(e){}
+  };
+
+  /* 启动：恢复会话，不打断浏览 */
+  (async function boot(){
+    let t=null; try{ t=localStorage.getItem(TKEY); }catch(e){}
+    if(t){
+      try{
+        const me=await fetch('/api/me?token='+encodeURIComponent(t));
+        const data=await me.json();
+        if(data.ok){
+          const owner=localStorage.getItem(OKEY)||'';
+          const before=local();
+          if(owner!==data.u){
+            switchSlot(data.u);
+            if(!owner&&hasProgress(before)) mergeBlob(before);
+          }else{ try{ localStorage.setItem(OKEY,data.u); }catch(e){} }
+          const sync=await fetch('/api/sync?token='+encodeURIComponent(t),{cache:'no-store'});
+          const sd=await sync.json();
+          if(sd.ok&&sd.blob)mergeBlob(sd.blob);
+          renderBar(data.u,data.score);
+          return;
+        }
+        try{ localStorage.removeItem(TKEY); }catch(e){}
+      }catch(e){
+        const cached=localStorage.getItem(OKEY)||'';
+        if(cached){ renderBar(cached,null); return; }
+      }
+    }
+    let lu=null; try{ lu=JSON.parse(localStorage.getItem('gushi_local_user')); }catch(e){}
+    if(lu&&lu.u){ try{ localStorage.setItem(OKEY,lu.u); }catch(e){} renderBar(lu.u,null); return; }
+    renderBar(null);
+  })();
+})();
 </script>
 </body>
 </html>
