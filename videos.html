@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>视频课 · 古书阁古诗文学习平台</title>
+<meta name="description" content="古书阁视频课：按篇目精选的公开古诗文讲解视频，名师精讲、动画趣解、朗读赏析，边看边学。">
+<meta name="theme-color" content="#f4eddd">
+<style>
+:root{
+  --paper:#f4eddd;--paper-2:#fbf6e9;--paper-3:#efe5d0;
+  --ink:#2f2922;--ink-2:#5f5343;--muted:#8a7a60;
+  --line:#d6c5a3;--line-soft:#e5d8be;
+  --verm:#9c3222;--verm-2:#7d2a1d;--gold:#b08d57;--gold-2:#caa24e;
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","SimSun","STSong",serif;
+  --kai:"KaiTi","STKaiti","楷体",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font-family:var(--serif);
+  background-image:radial-gradient(ellipse at 50% -12%,#fdf8ec 0,transparent 62%),linear-gradient(180deg,#f7f0e2 0%,#f2e9d6 58%,#ece2cc 100%)}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.rise{opacity:0;transform:translateY(12px);animation:rise .7s cubic-bezier(.22,.8,.3,1) forwards;animation-delay:var(--d,0s)}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* ===== 顶栏 ===== */
+#vtop{position:sticky;top:0;z-index:40;background:rgba(247,240,226,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line-soft);box-shadow:0 1px 0 rgba(255,255,255,.4)}
+.vtop-inner{max-width:1180px;margin:auto;display:flex;align-items:center;gap:22px;padding:12px 28px}
+.v-brand{display:flex;align-items:center;gap:11px;flex:none}
+.v-seal{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:3px;background:var(--verm);
+  color:#fbeeda;font-family:var(--kai);font-size:1.05rem;transform:rotate(-3deg);
+  box-shadow:inset 0 0 0 2px rgba(251,238,218,.3)}
+.v-brand b{font-size:1.02rem;font-weight:400;letter-spacing:.1em;color:#2b241d}
+.v-brand small{display:block;font-size:.6rem;letter-spacing:.18em;color:var(--muted);margin-top:1px}
+.v-nav{margin-left:auto;display:flex;gap:4px;font-size:.72rem}
+.v-nav a{padding:7px 10px;color:var(--ink-2);border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.v-nav a:hover{color:var(--verm);border-bottom-color:var(--gold)}
+.v-nav a.back{color:var(--verm)}
+
+/* ===== 导语 ===== */
+.v-hero{max-width:1180px;margin:auto;padding:38px 28px 20px}
+.v-eyebrow{font-size:.6rem;letter-spacing:.28em;color:var(--gold);margin-bottom:10px}
+.v-hero h1{font-weight:400;font-size:clamp(1.6rem,3vw,2.3rem);letter-spacing:.08em;margin:0 0 10px;color:#2b241d}
+.v-hero p{font-family:var(--kai);font-size:.9rem;line-height:1.9;color:var(--ink-2);max-width:44em;margin:0 0 14px}
+.v-stats{display:flex;gap:30px;font-size:.66rem;letter-spacing:.1em;color:var(--muted)}
+.v-stats b{font-size:1.25rem;font-weight:400;color:var(--verm);margin-right:4px}
+
+/* ===== 播放台 ===== */
+#stage{max-width:1180px;margin:6px auto 0;padding:0 28px}
+.stage-card{background:var(--paper-2);border:1px solid var(--line);border-radius:3px;padding:14px 16px 16px;
+  box-shadow:0 18px 44px rgba(70,50,25,.13)}
+.stage-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:11px;margin-bottom:12px;border-bottom:1px solid var(--line-soft)}
+.stage-badge{flex:none;padding:2px 8px;border-radius:1px;background:var(--verm);color:#fbeeda;font-size:.62rem;letter-spacing:.08em}
+.stage-head b{font-weight:400;font-size:.94rem;letter-spacing:.04em;color:#2b241d;flex:1;min-width:200px}
+.stage-head small{font-size:.68rem;color:var(--muted)}
+.stage-links{margin-left:auto;display:flex;gap:12px;font-size:.68rem}
+.stage-links a{color:var(--verm);border-bottom:1px solid transparent}
+.stage-links a:hover{border-bottom-color:var(--gold)}
+.stage-links button{background:none;border:0;color:var(--muted);font-size:.68rem;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.stage-frame{position:relative;width:100%;padding-top:56.25%;background:#1c1712;border-radius:2px;overflow:hidden}
+.stage-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.stage-note{margin:10px 0 0;font-size:.64rem;line-height:1.8;color:var(--muted)}
+
+/* ===== 工具栏 ===== */
+.v-body{max-width:1180px;margin:auto;padding:18px 28px 30px}
+.v-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0 16px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.v-chips{display:flex;gap:8px;flex-wrap:wrap}
+.v-chip{padding:6px 13px;border-radius:2px;border:1px solid var(--line);background:var(--paper-2);color:var(--ink-2);
+  font-size:.72rem;letter-spacing:.06em;cursor:pointer;transition:all .2s}
+.v-chip.on{background:var(--verm);border-color:var(--verm);color:#fbeeda}
+.v-chip:hover{border-color:var(--gold)}
+#vSearch{margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--paper-2);border:1px solid var(--line);
+  border-radius:2px;padding:6px 10px;min-width:210px}
+#vSearch input{border:0;outline:0;background:none;font-family:inherit;font-size:.74rem;color:var(--ink);width:100%}
+#vSearch .s-seal{color:var(--gold);font-family:var(--kai);font-size:.78rem;flex:none}
+
+/* ===== 视频卡片 ===== */
+.v-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.v-card{display:flex;gap:13px;align-items:flex-start;background:var(--paper-2);border:1px solid var(--line);border-radius:3px;
+  padding:14px 15px 13px;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
+.v-card:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 10px 24px rgba(70,50,25,.1)}
+.v-card .v-cover{width:52px;height:52px;flex:none;display:grid;place-items:center;border-radius:2px;background:var(--verm);
+  color:#fbeeda;font-family:var(--kai);font-size:1.45rem;transform:rotate(-3deg);
+  box-shadow:inset 0 0 0 2px rgba(251,238,218,.24)}
+.v-card .v-cover.off{background:#8a8070}
+.v-main{flex:1;min-width:0}
+.v-piece{font-size:.62rem;letter-spacing:.08em;color:var(--gold);margin-bottom:3px}
+.v-piece b{color:var(--verm);font-weight:400;font-size:.7rem}
+.v-title{font-size:.88rem;letter-spacing:.02em;line-height:1.5;color:#2b241d;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.v-meta{margin-top:5px;font-size:.64rem;color:var(--muted);line-height:1.6;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.v-foot{margin-top:8px;display:flex;align-items:center;gap:10px;font-size:.64rem}
+.v-play{color:var(--verm);letter-spacing:.05em}
+.v-text{margin-left:auto;color:var(--gold);border-bottom:1px solid transparent}
+.v-card:hover .v-text{border-bottom-color:var(--gold)}
+.v-card.off{cursor:default;opacity:.72}
+.v-card.off:hover{transform:none;border-color:var(--line);box-shadow:none}
+
+#vEmpty{display:none;padding:44px 0;text-align:center;font-family:var(--kai);color:var(--muted);font-size:.9rem;letter-spacing:.08em}
+
+/* ===== 页脚 ===== */
+.v-footer{max-width:1180px;margin:10px auto 0;padding:18px 28px 30px;border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-size:.66rem;color:var(--muted)}
+.v-footer .v-brand{display:flex;align-items:center;gap:8px;font-size:.74rem;color:var(--ink-2)}
+.v-footer .v-seal{width:22px;height:22px;font-size:.78rem}
+.v-footer p{margin:0;max-width:34em;line-height:1.8}
+.v-footer a{color:var(--verm)}
+
+@media(max-width:960px){
+  .v-grid{grid-template-columns:1fr}
+  #vSearch{min-width:150px}
+}
+@media(max-width:640px){
+  .vtop-inner{flex-wrap:wrap;gap:8px;padding:10px 16px}
+  .v-nav{margin-left:0;flex-basis:100%}
+  .v-hero{padding:28px 16px 14px}
+  #stage{padding:0 16px}
+  .v-body{padding:14px 16px 22px}
+  #vSearch{min-width:120px;margin-left:0}
+  .v-footer{padding:16px 16px 26px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header id="vtop">
+  <div class="vtop-inner">
+    <a class="v-brand" href="index.html" aria-label="回古书阁首页">
+      <span class="v-seal" aria-hidden="true">课</span>
+      <span><b>古书阁</b><small>诗文视频课</small></span>
+    </a>
+    <nav class="v-nav" aria-label="页内导航">
+      <a class="back" href="index.html">回首页</a>
+      <a href="wanjuan.html">万卷楼</a>
+      <a href="shilu.html">山河诗路</a>
+      <a href="baitifang.html">百题坊</a>
+    </nav>
+  </div>
+</header>
+
+<section class="v-hero rise" style="--d:.02s">
+  <div class="v-eyebrow">视频课程 · 名家讲解</div>
+  <h1>看视频，读懂古诗文。</h1>
+  <p>按篇目精选的公开讲解视频：名师逐句精讲、动画趣解、朗读赏析。点击卡片在本页播放，也可跳转 B 站观看完整内容。</p>
+  <div class="v-stats">
+    <span><b id="vNum">0</b>个讲解视频</span>
+    <span><b id="pNum">0</b>个诗文篇目</span>
+    <span>全部免费公开 · 边看边学</span>
+  </div>
+</section>
+
+<section id="stage" hidden>
+  <div class="stage-card rise">
+    <div class="stage-head">
+      <span class="stage-badge" id="pPiece">篇目</span>
+      <b id="pTitle">视频标题</b>
+      <small id="pUp">UP主</small>
+      <span class="stage-links">
+        <a id="pBili" href="#" target="_blank" rel="noopener">在 B 站观看 ↗</a>
+        <button id="pClose" type="button">收起播放台</button>
+      </span>
+    </div>
+    <div class="stage-frame">
+      <iframe id="player" title="视频播放器" allowfullscreen
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    <p class="stage-note">播放器由哔哩哔哩官方嵌入提供，视频版权归原作者与哔哩哔哩平台所有。本站仅提供学习导航，不存储任何视频内容。</p>
+  </div>
+</section>
+
+<section class="v-body rise" style="--d:.1s">
+  <div class="v-toolbar">
+    <div class="v-chips" id="vChips" role="tablist" aria-label="分类筛选">
+      <button class="v-chip on" data-cat="all" type="button">全部</button>
+      <button class="v-chip" data-cat="j" type="button">精读七篇</button>
+      <button class="v-chip" data-cat="w" type="button">文言名篇</button>
+      <button class="v-chip" data-cat="s" type="button">诗词名篇</button>
+    </div>
+    <label id="vSearch">
+      <span class="s-seal" aria-hidden="true">索</span>
+      <input id="vInput" type="text" placeholder="搜篇名、作者或视频标题" autocomplete="off" aria-label="搜索视频">
+    </label>
+  </div>
+  <div class="v-grid" id="vGrid"></div>
+  <div id="vEmpty">没有找到相关视频</div>
+</section>
+
+<footer class="v-footer">
+  <div class="v-brand"><span class="v-seal" aria-hidden="true">阁</span>古书阁 · 古诗文学习平台</div>
+  <p>视频内容来源于哔哩哔哩公开搜索与官方嵌入播放器，版权归原作者及平台所有；本页仅作学习导航与索引，不下载、不存储、不商用。</p>
+  <a href="index.html">回首页</a>
+</footer>
+
+<script>
+'use strict';
+
+/* ================= 视频数据（爬取整理：B站公开讲解视频，官方嵌入播放） ================= */
+const VIDEOS = [
+  {
+    "p": "小石潭记",
+    "who": "唐·柳宗元",
+    "cat": "j",
+    "id": "xst",
+    "title": "柳宗元《小石潭记》教学视频-第二届“中语杯”课堂教学大赛-向浩",
+    "bvid": "BV1x54y147NR",
+    "up": "陈毋单",
+    "note": "第二届“中语杯”课堂教学大赛实录，向浩老师公开课"
+  },
+  {
+    "p": "桃花源记",
+    "who": "东晋·陶渊明",
+    "cat": "j",
+    "id": "tyh",
+    "title": "《桃花源记》陶渊明 名师讲解央视出品",
+    "bvid": "BV1Mc411H7ft",
+    "up": "噼哩啪啦咚嘎啪",
+    "note": "央视出品名师讲解，22分钟逐段赏析"
+  },
+  {
+    "p": "陋室铭",
+    "who": "唐·刘禹锡",
+    "cat": "j",
+    "id": "lsm",
+    "title": "《陋室铭》刘禹锡 名师讲解央视出品",
+    "bvid": "BV1Bk4y1e7nF",
+    "up": "噼哩啪啦咚嘎啪",
+    "note": "央视出品名师讲解，约23分钟"
+  },
+  {
+    "p": "爱莲说",
+    "who": "北宋·周敦颐",
+    "cat": "j",
+    "id": "als",
+    "title": "《爱莲说》周敦颐 名师讲解央视出品",
+    "bvid": "BV1Vo4y1b7db",
+    "up": "噼哩啪啦咚嘎啪",
+    "note": "央视出品名师讲解，约22分钟，7.8万播放"
+  },
+  {
+    "p": "记承天寺夜游",
+    "who": "北宋·苏轼",
+    "cat": "j",
+    "id": "jcts",
+    "title": "26(高清)王崧舟《记承天寺夜游(上)》名师优质公开课 教学实录",
+    "bvid": "BV16z4y1q7HU",
+    "up": "语文新课标公开课",
+    "note": "特级教师王崧舟名师公开课实录"
+  },
+  {
+    "p": "三峡",
+    "who": "北魏·郦道元",
+    "cat": "j",
+    "id": "sx",
+    "title": "【螺蛳语文】三峡-八年级上册-第9课",
+    "bvid": "BV19b411T7Mv",
+    "up": "螺蛳教育",
+    "note": "螺蛳教育动画讲解，课内同步精讲"
+  },
+  {
+    "p": "答谢中书书",
+    "who": "南朝·陶弘景",
+    "cat": "j",
+    "id": "dxszs",
+    "title": "【知识串讲】《古文-答谢中书书-陶弘景》部编人教版八年级语文上册 CETV",
+    "bvid": "BV1zf4y1W7mk",
+    "up": "语文学科",
+    "note": "中国教育电视台（CETV）教材同步知识串讲"
+  },
+  {
+    "p": "岳阳楼记",
+    "who": "北宋·范仲淹",
+    "cat": "w",
+    "id": "yylj",
+    "title": "《岳阳楼记》范仲淹 名师讲解央视出品",
+    "bvid": "BV15a4y1P7SN",
+    "up": "噼哩啪啦咚嘎啪",
+    "note": "央视出品名师讲解，30分钟，11万播放"
+  },
+  {
+    "p": "醉翁亭记",
+    "who": "北宋·欧阳修",
+    "cat": "w",
+    "id": "zwtj",
+    "title": "《醉翁亭记》欧阳修 名师讲解央视出品",
+    "bvid": "BV1WV4y1o7Bt",
+    "up": "噼哩啪啦咚嘎啪",
+    "note": "央视出品名师讲解，约23分钟"
+  },
+  {
+    "p": "赤壁赋",
+    "who": "北宋·苏轼",
+    "cat": "w",
+    "id": "cbf",
+    "title": "“在无尽的宇宙中，我们如何安放短暂的生命？”｜苏轼《赤壁赋》课堂实录",
+    "bvid": "BV1jMnqzNEfv",
+    "up": "教语文的萱萱萱ww",
+    "note": "121万播放课堂实录，哲理思辨式解读"
+  },
+  {
+    "p": "出师表",
+    "who": "三国·诸葛亮",
+    "cat": "w",
+    "id": "csb",
+    "title": "人教版九年级下册第六单元《出师表》诸葛亮",
+    "bvid": "BV1rg411z7CS",
+    "up": "郝武英老师",
+    "note": "20多年教龄一线教师课内精讲"
+  },
+  {
+    "p": "将进酒",
+    "who": "唐·李白",
+    "cat": "s",
+    "id": "qjj",
+    "title": "【骆玉明公开课】5.2 李白《将进酒》｜古典诗词鉴赏",
+    "bvid": "BV1eS4y1b7GW",
+    "up": "骆玉明",
+    "note": "复旦大学骆玉明教授古典诗词公开课"
+  },
+  {
+    "p": "蜀道难",
+    "who": "唐·李白",
+    "cat": "s",
+    "id": "sdn",
+    "title": "《蜀道难》李白 名师讲解央视出品",
+    "bvid": "BV1Yc411H7rH",
+    "up": "噼哩啪啦咚嘎啪",
+    "note": "央视出品名师讲解，约30分钟"
+  },
+  {
+    "p": "琵琶行",
+    "who": "唐·白居易",
+    "cat": "s",
+    "id": "ppx",
+    "title": "蒋勋谈琵琶行（一 & 二）",
+    "bvid": "BV1vffSYXErm",
+    "up": "勋说",
+    "note": "蒋勋先生讲解合集（上、下）"
+  },
+  {
+    "p": "春江花月夜",
+    "who": "唐·张若虚",
+    "cat": "s",
+    "id": "cjhy",
+    "title": "【骆玉明公开课】5.1 张若虚《春江花月夜》｜古典诗词鉴赏",
+    "bvid": "BV1yS4y1h7Nr",
+    "up": "骆玉明",
+    "note": "复旦大学骆玉明教授公开课，60万播放"
+  },
+  {
+    "p": "送东阳马生序",
+    "who": "明·宋濂",
+    "cat": "w",
+    "id": "sdmys",
+    "title": "初三下语文 送东阳马生序2 宋濂",
+    "bvid": "BV15A411Y7ye",
+    "up": "初中名师大讲堂",
+    "note": "名师讲堂课内精讲（第2课时）"
+  },
+  {
+    "p": "观沧海",
+    "who": "东汉末·曹操",
+    "cat": "s",
+    "id": "gch",
+    "title": "《观沧海》曹操 名师讲解央视出品",
+    "bvid": "BV1VL411e7SC",
+    "up": "噼哩啪啦咚嘎啪",
+    "note": "央视出品名师讲解，约23分钟，10万播放"
+  },
+  {
+    "p": "望岳",
+    "who": "唐·杜甫",
+    "cat": "s",
+    "id": "wy",
+    "title": "02杜甫《望岳》（康震老师讲古诗词）",
+    "bvid": "BV13741177PL",
+    "up": "娜不奕样",
+    "note": "康震老师讲古诗词，配笔记讲解，6.6万播放"
+  }
+];
+
+const CATS = {
+  all: '全部',
+  j: '精读七篇',
+  w: '文言名篇',
+  s: '诗词名篇'
+};
+
+/* ================= 渲染 ================= */
+const grid = document.getElementById('vGrid');
+const empty = document.getElementById('vEmpty');
+let curCat = 'all';
+let curKw = '';
+
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+  return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+function playVideo(v) {
+  if (!v.bvid) return;
+  const stage = document.getElementById('stage');
+  stage.hidden = false;
+  document.getElementById('pPiece').textContent = '《' + v.p + '》';
+  document.getElementById('pTitle').textContent = v.title;
+  document.getElementById('pUp').textContent = 'UP主 · ' + v.up;
+  document.getElementById('pBili').href = 'https://www.bilibili.com/video/' + v.bvid;
+  const f = document.getElementById('player');
+  if (f.dataset.bv !== v.bvid) {
+    f.src = 'https://player.bilibili.com/player.html?bvid=' + v.bvid +
+      '&page=1&high_quality=1&danmaku=0&autoplay=0';
+    f.dataset.bv = v.bvid;
+  }
+  setTimeout(function () {
+    try { stage.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+  }, 60);
+}
+
+document.getElementById('pClose').addEventListener('click', function () {
+  document.getElementById('stage').hidden = true;
+  const f = document.getElementById('player');
+  f.removeAttribute('src');
+  f.dataset.bv = '';
+});
+
+function openText(id) {
+  if (!id) return;
+  try { localStorage.setItem('gushi_wj_target', id); } catch (e) {}
+  location.href = 'wanjuan.html';
+}
+
+function render() {
+  const kw = curKw.trim();
+  const list = VIDEOS.filter(function (v) {
+    if (curCat !== 'all' && v.cat !== curCat) return false;
+    if (!kw) return true;
+    return (v.p + v.who + v.title + v.up + v.note).indexOf(kw) >= 0;
+  });
+  grid.innerHTML = '';
+  list.forEach(function (v, i) {
+    const card = document.createElement('article');
+    card.className = 'v-card rise' + (v.bvid ? '' : ' off');
+    card.style.setProperty('--d', (0.05 * Math.min(i, 8)) + 's');
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('aria-label', v.bvid ? ('播放《' + v.p + '》讲解视频') : ('《' + v.p + '》视频整理中'));
+    card.innerHTML =
+      '<div class="v-cover' + (v.bvid ? '' : ' off') + '" aria-hidden="true">' + esc(v.p.charAt(0)) + '</div>' +
+      '<div class="v-main">' +
+        '<div class="v-piece">' + esc(v.p) + ' · <b>' + esc(v.who) + '</b></div>' +
+        '<div class="v-title">' + esc(v.title) + '</div>' +
+        '<div class="v-meta">' + esc(v.up) + (v.note ? ' · ' + esc(v.note) : '') + '</div>' +
+        '<div class="v-foot">' +
+          (v.bvid
+            ? '<span class="v-play">▶ 播放</span>'
+            : '<span class="v-play" style="color:var(--muted)">视频整理中</span>') +
+          (v.id ? '<span class="v-text" role="button" tabindex="0" aria-label="阅读《' + esc(v.p) + '》原文">原文 · 万卷楼</span>' : '') +
+        '</div>' +
+      '</div>';
+    card.addEventListener('click', function (e) {
+      if (e.target && e.target.classList && e.target.classList.contains('v-text')) { openText(v.id); return; }
+      playVideo(v);
+    });
+    card.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); playVideo(v); }
+    });
+    const textLink = card.querySelector('.v-text');
+    if (textLink) {
+      textLink.addEventListener('click', function (e) { e.stopPropagation(); openText(v.id); });
+      textLink.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); openText(v.id); }
+      });
+    }
+    grid.appendChild(card);
+  });
+  empty.style.display = list.length ? 'none' : 'block';
+}
+
+document.getElementById('vChips').addEventListener('click', function (e) {
+  const btn = e.target.closest('.v-chip');
+  if (!btn) return;
+  curCat = btn.dataset.cat;
+  document.querySelectorAll('.v-chip').forEach(function (c) { c.classList.toggle('on', c === btn); });
+  render();
+});
+document.getElementById('vInput').addEventListener('input', function (e) {
+  curKw = e.target.value;
+  render();
+});
+
+document.getElementById('vNum').textContent = VIDEOS.filter(function (v) { return !!v.bvid; }).length;
+document.getElementById('pNum').textContent = new Set(VIDEOS.map(function (v) { return v.p; })).size;
+render();
+</script>
+</body>
+</html>

@@ -155,6 +155,7 @@ img{max-width:100%}
 .module-body b{font-weight:400;font-size:.96rem;letter-spacing:.07em;color:#2b241d}
 .module-body small{font-family:var(--kai);font-size:.72rem;line-height:1.7;color:var(--muted)}
 .module-arrow{align-self:center;color:var(--gold);transition:transform .2s,color .2s}
+.module-card.wide{grid-column:span 2}
 .module-card:hover .module-arrow{transform:translateX(3px);color:var(--verm)}
 
 /* ===== 页脚 ===== */
@@ -219,6 +220,7 @@ img{max-width:100%}
   .hero-stats{gap:20px}
   .hero-art img{height:220px}
   .course-grid,.sealed-grid,.module-grid{grid-template-columns:1fr}
+  .module-card.wide{grid-column:auto}
   .sealed-row{flex-direction:column;gap:10px}
   .sealed-grid{width:100%}
   .sealed-more{grid-column:auto;padding:18px 0}
@@ -243,6 +245,7 @@ img{max-width:100%}
       <a href="wenjian.html">文鉴</a>
       <a href="wanjuan.html">万卷楼</a>
       <a href="shilu.html">山河诗路</a>
+      <a href="videos.html">视频课</a>
       <a href="shequ.html">论学社</a>
     </nav>
     <div class="top-actions">
@@ -303,7 +306,7 @@ img{max-width:100%}
   <div class="foot-brand"><span class="foot-seal">阁</span><b>古书阁</b><span>古诗文学习平台</span></div>
   <p>学习进度保存在本设备；登录后可同步到云端。</p>
   <nav class="foot-nav" aria-label="页脚导航">
-    <a href="wanjuan.html">万卷楼</a><a href="shilu.html">山河诗路</a><a href="shequ.html">论学社</a><a href="settings.html">设置</a>
+    <a href="wanjuan.html">万卷楼</a><a href="shilu.html">山河诗路</a><a href="videos.html">视频课</a><a href="shequ.html">论学社</a><a href="settings.html">设置</a>
   </nav>
 </footer>
 
@@ -433,11 +436,12 @@ const WALLS=[
   {ch:'坊',tag:'练习',name:'百题坊',desc:'词义、翻译、句读与听辨练习，错题可重练。',url:'baitifang.html'},
   {ch:'图',tag:'地图',name:'山河诗路',desc:'在三维地图上探索诗文地点与朝代疆域。',url:'shilu.html'},
   {ch:'鉴',tag:'拓展',name:'文脉图鉴',desc:'按时代与主题梳理古诗文知识脉络。',url:'wenmai.html'},
+  {ch:'课',tag:'视频',name:'视频课',desc:'按篇目精选的名师讲解视频，页内播放，边看边学。',url:'videos.html',wide:true},
   {ch:'社',tag:'社区',name:'论学社',desc:'提问、讨论与同伴互助的学习社区。',url:'shequ.html'}
 ];
 const moduleGrid=document.getElementById('moduleGrid');
 WALLS.forEach(p=>{
-  const a=document.createElement('a');a.className='module-card';a.href=p.url;
+  const a=document.createElement('a');a.className='module-card'+(p.wide?' wide':'');a.href=p.url;
   a.innerHTML='<span class="module-seal">'+p.ch+'</span>'+
     '<span class="module-body"><span class="module-tag">'+p.tag+'</span><b>'+p.name+'</b><small>'+p.desc+'</small></span>'+
     '<span class="module-arrow" aria-hidden="true">→</span>';

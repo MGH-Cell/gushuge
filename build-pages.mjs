@@ -12,7 +12,7 @@ const OUT = path.join(ROOT, 'dist');
 const PAGES = [
   'index', 'xiaoshitan', 'taohuayuan', 'loushiming', 'ailianshuo', 'chengtiansi',
   'sanxia', 'dazhongshushu', 'baitifang', 'wenjian', 'wenmai', 'wanjuan',
-  'shequ', 'mine', 'bang', 'shilu',
+  'shequ', 'mine', 'bang', 'shilu', 'videos',
 ];
 
 fs.rmSync(OUT, { recursive: true, force: true });

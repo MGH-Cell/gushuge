@@ -7,7 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
-const PAGES = ['index','xiaoshitan','taohuayuan','loushiming','ailianshuo','chengtiansi','sanxia','dazhongshushu','baitifang','wenjian','wenmai','wanjuan','shequ','mine','bang','users','settings','shilu'];
+const PAGES = ['index','xiaoshitan','taohuayuan','loushiming','ailianshuo','chengtiansi','sanxia','dazhongshushu','baitifang','wenjian','wenmai','wanjuan','videos','shequ','mine','bang','users','settings','shilu'];
 
 // 注入到每个页面 <head> 最前面（早于页面自身所有脚本执行）
 const BOOT = `<script>
