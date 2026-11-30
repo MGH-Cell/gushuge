@@ -86,6 +86,25 @@
   .stat .val { font-size:1.5rem; color:#9c3222; line-height:1.35; }
   .stat .val.gold { color:#9a7420; }
 
+
+  /* ===== 题库进度 ===== */
+  .pp-panel { margin:20px 0 0; padding:14px 16px 16px; background:rgba(255,251,242,.72);
+    border:1px solid var(--line); border-radius:3px; }
+  .pp-head { display:flex; align-items:baseline; justify-content:space-between; gap:10px;
+    border-bottom:1px solid var(--line-soft); padding-bottom:9px; }
+  .pp-head h3 { font-weight:400; font-size:1rem; letter-spacing:.14em; margin:0; color:var(--ink); }
+  .pp-head span { font-size:.68rem; color:var(--muted); letter-spacing:.04em; }
+  .pp-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-top:12px; }
+  .pp-item { padding:10px 11px 9px; border:1px solid var(--line-soft); border-radius:2px; background:var(--paper-2); }
+  .pp-top { display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+  .pp-top b { font-weight:400; font-size:.8rem; color:var(--ink); letter-spacing:.04em; }
+  .pp-top i { font-style:normal; font-size:.66rem; color:var(--verm); }
+  .pp-bar { height:4px; margin:8px 0 6px; background:rgba(176,141,84,.2); border-radius:2px; overflow:hidden; }
+  .pp-bar em { display:block; height:100%; width:0; background:var(--verm); border-radius:2px; transition:width .4s ease; }
+  .pp-meta { display:flex; justify-content:space-between; gap:5px; font-size:.64rem; color:var(--muted); }
+  @media(max-width:760px){ .pp-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media(max-width:420px){ .pp-grid { grid-template-columns:1fr; } }
+
   /* ===== 视图 ===== */
   .view { display:none; margin-top:20px; }
   .view.show { display:block; }
@@ -355,6 +374,11 @@
   .feedback .fb-bad { color:#9c3222; }
   .feedback .fb-right { color:#5a3a18; }
   .feedback .fb-right b { color:#9c3222; font-size:1.18rem; }
+.feedback .fb-you { color:#8a7a60; font-size:.9rem; margin-top:2px; }
+.feedback .fb-why { max-width:680px; margin:8px auto 0; padding-top:8px; border-top:1px dashed var(--line);
+  text-align:left; color:var(--ink-2); font-size:.9rem; line-height:1.8; letter-spacing:.02em; }
+.feedback .fb-why b { color:var(--verm); font-weight:400; margin-right:6px; }
+.feedback .fb-next { margin-top:12px; }
   .q-paper.good, .fix-card.good { animation:goldGlow .9s ease; }
   .q-paper.bad, .fix-card.bad { animation:redShake .42s ease; }
   .fix-card.good, .fix-card.bad { animation-duration:.6s; }
@@ -541,27 +565,33 @@ h1,.section-head h2,.p-title,.c-title,.pc-name,.id-name,.b-name{color:var(--ink)
 
   <div class="stats">
     <div class="stat"><div class="lab">已练习题数</div><div class="val" id="stat-done">0</div></div>
-<div class="stat"><div class="lab">待订正错题</div><div class="val" id="stat-wrong">0</div></div>
+    <div class="stat"><div class="lab">题库正确率</div><div class="val" id="stat-rate">0%</div></div>
+    <div class="stat"><div class="lab">待订正错题</div><div class="val" id="stat-wrong">0</div></div>
+    <div class="stat"><div class="lab">已掌握题目</div><div class="val" id="stat-mastered">0</div></div>
   </div>
 
   <!-- 坊门 -->
   <section class="view show" id="view-gate">
     <div class="gate-note" id="gate-note">案头无错题，且去书卷中历练</div>
+    <div class="pp-panel" id="ppPanel">
+      <div class="pp-head"><h3>题库进度</h3><span id="ppTotal"></span></div>
+      <div class="pp-grid" id="ppGrid"></div>
+    </div>
     <div class="mode-grid" style="margin-top:16px;">
       <div class="mode-card" data-act="mode" data-mode="piece">
         <div class="ribbon">分篇习练</div>
         <div class="mc-seal">篇</div>
-        <div class="desc">六卷任选其一<br>常识 · 词义 · 翻译<br>句读 · 听辨 · 选字<br>多题型混合出题</div>
+        <div class="desc">七卷任选其一<br>常识 · 词义 · 翻译<br>句读 · 听辨 · 选字<br>多题型混合出题</div>
       </div>
       <div class="mode-card" data-act="mode" data-mode="review">
         <div class="ribbon">错题二刷</div>
         <div class="mc-seal">订</div>
-        <div class="desc" id="review-desc">聚合六卷游戏错题<br>与本坊错题<br>隔 1/3/7 日回炉</div>
+        <div class="desc" id="review-desc">聚合七卷游戏错题<br>与本坊错题<br>隔 1/3/7 日回炉</div>
       </div>
       <div class="mode-card" data-act="mode" data-mode="mixed">
         <div class="ribbon">百题混练</div>
         <div class="mc-seal">混</div>
-        <div class="desc">六卷题库打乱<br>一轮十题随机抽<br>且试腹中万卷书</div>
+        <div class="desc">七卷题库打乱<br>一轮十题随机抽<br>且试腹中万卷书</div>
       </div>
     </div>
   </section>
@@ -636,7 +666,7 @@ h1,.section-head h2,.p-title,.c-title,.pc-name,.id-name,.b-name{color:var(--ink)
  *                        srs:{qid:{n:连对次数, st:阶段, due:下次可温时间, last:上次作答}}}
  * ============================================================ */
 
-/* ================= 六篇原文（逐字摘自各游戏 FULLTEXT） ================= */
+/* ================= 七篇原文（逐字摘自各游戏 FULLTEXT） ================= */
 /* ===== DATA-BEGIN ===== */
 const PIECES_FT = {
   xst: [
@@ -704,6 +734,15 @@ const PIECES_FT = {
     [ '庭下如积水空明，水中藻、荇交横，盖竹柏影也。' ],
     [ '何夜无月？何处无竹柏？但少闲人如吾两人者耳。' ]
   ],
+  dxx: [
+    [ '山川之美，古来共谈。' ],
+    [ '高峰入云，清流见底。',
+      '两岸石壁，五色交辉。' ],
+    [ '青林翠竹，四时俱备。' ],
+    [ '晓雾将歇，猿鸟乱鸣；夕日欲颓，沉鳞竞跃。' ],
+    [ '实是欲界之仙都。',
+      '自康乐以来，未复有能与其奇者。' ]
+  ],
   sx: [
     [ '自三峡七百里中，两岸连山，略无阙处。' ],
     [ '重岩叠嶂，隐天蔽日，自非亭午夜分，不见曦月。' ],
@@ -723,7 +762,8 @@ const PIECE_META = [
   { id:'lsm', name:'陋室铭',     who:'唐 · 刘禹锡' },
   { id:'als', name:'爱莲说',     who:'北宋 · 周敦颐' },
   { id:'cts', name:'记承天寺夜游', who:'北宋 · 苏轼' },
-  { id:'sx',  name:'三峡',       who:'北魏 · 郦道元' }
+  { id:'sx',  name:'三峡',       who:'北魏 · 郦道元' },
+  { id:'dxx', name:'答谢中书书', who:'南朝 · 陶弘景' }
 ];
 
 /* 题型：dict 选字填空（四选一） / punct 加句读（点选） / listen 听音辨句（四选一） */
@@ -1000,7 +1040,116 @@ const BANK = [
   { id:'dxx-c1', k:'comp', piece:'dxx', stem:'「晓雾将歇，猿鸟乱鸣；夕日欲颓，沉鳞竞跃」主要表现了什么？',
     opts:['晨昏景物变化中的蓬勃生机','山中清晨的寂静凄清','四季更替的自然规律','游人谈笑的欢愉场面'],
     right:'晨昏景物变化中的蓬勃生机',
-    why:'朝暮两幅画面，一鸣一跃，以动写静，尽显山川之奇。' }
+    why:'朝暮两幅画面，一鸣一跃，以动写静，尽显山川之奇。' },
+
+  /* —— 补充题库：实词、翻译、内容理解（按课内常见考法原创） —— */
+  { id:'xst-w3', k:'word', piece:'xst', stem:'「其岸势犬牙差互」中「犬牙」的用法是？',
+    opts:['名词作状语，像狗的牙齿那样','名词作动词，长出犬牙','形容词，凶恶的','比喻，指岸边石头像狗牙'],
+    right:'名词作状语，像狗的牙齿那样',
+    why:'「犬牙」修饰「差互」，名词作状语，形容溪岸像狗牙那样交错不齐。' },
+  { id:'xst-c2', k:'comp', piece:'xst', stem:'「潭中鱼可百许头，皆若空游无所依」的描写作用是？',
+    opts:['侧面烘托潭水清澈','正面描写鱼的数量之多','表现鱼的凶猛好斗','说明潭水很深不见底'],
+    right:'侧面烘托潭水清澈',
+    why:'写鱼「空游无所依」，看似写鱼，实则写水澄澈，是侧面描写。' },
+  { id:'xst-t2', k:'trans', piece:'xst', stem:'「以其境过清，不可久居，乃记之而去」的正确译文是？',
+    opts:['因为这里的环境过于凄清，不能久留，于是记下这景色就离开了。',
+          '因为他的处境太清苦，不能久住，就记下这件事走了。',
+          '认为这里太过清静，不可久居，才记下它离去。',
+          '因为环境清幽，可以久居，于是记下来后离开。'],
+    right:'因为这里的环境过于凄清，不能久留，于是记下这景色就离开了。',
+    why:'以：因为；清：凄清；乃：于是；去：离开。' },
+
+  { id:'thy-w3', k:'word', piece:'thy', stem:'「寻向所志」中「志」的意思是？',
+    opts:['标记','志向','记载','记住'], right:'标记',
+    why:'「志」在此作名词，指渔人先前所作的标记。' },
+  { id:'thy-c2', k:'comp', piece:'thy', stem:'作者虚构桃花源，主要表达了怎样的社会理想？',
+    opts:['对没有战乱、和平安宁生活的向往','对渔人奇遇的真实记录','对隐居生活的厌倦','对桃花美景的单纯赞美'],
+    right:'对没有战乱、和平安宁生活的向往',
+    why:'桃源无战乱、无赋税，民风淳朴，寄托了作者对理想社会的向往。' },
+  { id:'thy-t2', k:'trans', piece:'thy', stem:'「土地平旷，屋舍俨然，有良田、美池、桑竹之属」的正确译文是？',
+    opts:['土地平坦开阔，房屋整整齐齐，有肥沃的田地、美丽的池塘和桑树竹子之类。',
+          '土地平整空旷，房屋严肃整齐，有良好的田地、漂亮的池子和桑竹。',
+          '土地平坦宽广，屋舍俨然有序，有良田美池和桑竹等物。',
+          '土地平展空阔，房屋整齐，有良田、美池、桑竹这些。'],
+    right:'土地平坦开阔，房屋整整齐齐，有肥沃的田地、美丽的池塘和桑树竹子之类。',
+    why:'平旷：平坦开阔；俨然：整齐的样子；属：类。' },
+
+  { id:'lsm-w3', k:'word', piece:'lsm', stem:'「谈笑有鸿儒，往来无白丁」中「鸿儒」的意思是？',
+    opts:['博学的人','像大雁一样的儒生','隐居不仕的人','年轻的书生'],
+    right:'博学的人',
+    why:'鸿儒：博学的人；白丁：平民，这里指没有学问的人。' },
+  { id:'lsm-c2', k:'comp', piece:'lsm', stem:'结尾引用孔子「何陋之有」的作用是？',
+    opts:['以反问强调陋室不陋，呼应「惟吾德馨」','说明孔子曾经住过陋室','单纯引用名言来增加文采','总结全文的山水描写'],
+    right:'以反问强调陋室不陋，呼应「惟吾德馨」',
+    why:'宾语前置「有何陋」，反问收束，突出德馨则陋室不陋的主旨。' },
+  { id:'lsm-t2', k:'trans', piece:'lsm', stem:'「苔痕上阶绿，草色入帘青」的正确译文是？',
+    opts:['苔藓痕迹蔓延到台阶上，一片碧绿；草色映入竹帘，满眼青翠。',
+          '青苔长上台阶变成绿色，草色进入帘子变青。',
+          '台阶上长满绿苔，帘子外草色青青。',
+          '苔痕爬到台阶上，草色把帘子映青。'],
+    right:'苔藓痕迹蔓延到台阶上，一片碧绿；草色映入竹帘，满眼青翠。',
+    why:'「上」「入」写出苔痕、草色主动亲近陋室的情态，以景写陋室不陋。' },
+
+  { id:'als-w3', k:'word', piece:'als', stem:'「香远益清」中「益」的意思是？',
+    opts:['更加','利益','增加','有益'], right:'更加',
+    why:'益：更加。香气传得越远越清幽。' },
+  { id:'als-c2', k:'comp', piece:'als', stem:'作者以莲自比，表达了怎样的人生态度？',
+    opts:['洁身自好、不慕名利','追求荣华富贵','消极避世、不问世事','喜爱花草、寄情园林'],
+    right:'洁身自好、不慕名利',
+    why:'莲「出淤泥而不染」，正是君子洁身自好、不慕荣利的象征。' },
+  { id:'als-t2', k:'trans', piece:'als', stem:'「中通外直，不蔓不枝」的正确译文是？',
+    opts:['（莲茎）内部贯通，外部笔直，不横生藤蔓，不旁生枝茎。',
+          '中间通空，外面直挺，没有藤蔓和枝条。',
+          '里面通顺，外面正直，不蔓延也不分枝。',
+          '中空外直，不牵藤蔓，不长枝节。'],
+    right:'（莲茎）内部贯通，外部笔直，不横生藤蔓，不旁生枝茎。',
+    why:'以莲茎的形态比喻君子通达正直、不攀附不旁逸的品格。' },
+
+  { id:'cts-w3', k:'word', piece:'cts', stem:'「月色入户」中「户」的意思是？',
+    opts:['门','窗户','人家','户口'], right:'门',
+    why:'户：门。月色照进门内，引出作者夜游的兴致。' },
+  { id:'cts-c2', k:'comp', piece:'cts', stem:'结尾「闲人」一词包含作者怎样复杂的情感？',
+    opts:['贬谪的悲凉与自我排遣的旷达','无所事事的懒散与无聊','对张怀民的不满与责怪','辞官归隐的坚定决心'],
+    right:'贬谪的悲凉与自我排遣的旷达',
+    why:'「闲人」有自嘲，也有自得；既有贬谪的悲凉，又有赏月的旷达。' },
+  { id:'cts-t2', k:'trans', piece:'cts', stem:'「何夜无月？何处无竹柏？但少闲人如吾两人者耳」的正确译文是？',
+    opts:['哪一夜没有月光？哪里没有竹子和柏树？只是缺少像我们两个这样的闲人罢了。',
+          '哪个晚上没有月亮？什么地方没有竹柏？但是很少有像我们两人这样空闲的人。',
+          '何时没有月色？何地没有竹柏？只是少了我们两个闲人。',
+          '哪夜无月，何处无竹柏，只是我们两个闲人很少罢了。'],
+    right:'哪一夜没有月光？哪里没有竹子和柏树？只是缺少像我们两个这样的闲人罢了。',
+    why:'但：只是；耳：罢了。反问与感叹结合，收束全文。' },
+
+  { id:'sx-w3', k:'word', piece:'sx', stem:'「素湍绿潭，回清倒影」中「素」的意思是？',
+    opts:['白色的','朴素的','平素','素来'], right:'白色的',
+    why:'素：白色的。素湍指白色的急流。' },
+  { id:'sx-c2', k:'comp', piece:'sx', stem:'文章写三峡四季景物，先写夏水的原因是？',
+    opts:['夏水最盛、最具三峡特点，先声夺人','夏季景色最美，所以放在前面','完全按春夏秋冬的顺序','作者是夏季游览三峡'],
+    right:'夏水最盛、最具三峡特点，先声夺人',
+    why:'先写夏水襄陵、沿溯阻绝，突出三峡水势之险，再写春冬与秋。' },
+  { id:'sx-t2', k:'trans', piece:'sx', stem:'「清荣峻茂，良多趣味」的正确译文是？',
+    opts:['水清、树荣、山高、草盛，实在有很多趣味。',
+          '清澈繁荣、高峻茂密，确实很有趣。',
+          '清流、荣树、峻岭、茂草，趣味良多。',
+          '水清树茂，山高草盛，真是趣味无穷。'],
+    right:'水清、树荣、山高、草盛，实在有很多趣味。',
+    why:'清、荣、峻、茂分别对应水、树、山、草；良：实在、很。' },
+
+  { id:'dxx-w3', k:'word', piece:'dxx', stem:'「未复有能与其奇者」中「与」的意思是？',
+    opts:['参与，这里指欣赏、领悟','和、跟','给予','赞许'], right:'参与，这里指欣赏、领悟',
+    why:'与（yù）：参与，这里指置身其中欣赏、领略山川之美。' },
+  { id:'dxx-c2', k:'comp', piece:'dxx', stem:'本文在结构上的特点是？',
+    opts:['总—分—总：先总写山川之美，再分写朝暮，最后议论抒情','总—分：先总写，再分写四季','并列：分写山水两部分','递进：由景及人层层深入'],
+    right:'总—分—总：先总写山川之美，再分写朝暮，最后议论抒情',
+    why:'开篇「山川之美，古来共谈」总起，中间分写朝暮，结尾以「未复有能与其奇者」收束。' },
+  { id:'dxx-t2', k:'trans', piece:'dxx', stem:'「高峰入云，清流见底」的正确译文是？',
+    opts:['高高的山峰直插云霄，清澈的溪流可以看到水底。',
+          '高峰进入云中，清流看见底部。',
+          '山峰高耸入云，清水流到脚底。',
+          '高峰插入云端，清流清澈见底。'],
+    right:'高高的山峰直插云霄，清澈的溪流可以看到水底。',
+    why:'入：直插；见：看见。两句一高一低，写山高水清。' }
+
 ];
 /* ===== DATA-END ===== */
 
@@ -1404,11 +1553,44 @@ function pendingWrongIds() {
 }
 function renderStats() {
   const b = btf();
+  const byId = {};
+  BANK.forEach(function (q) { byId[qidOfQ(q)] = q; });
   const doneSet = {};
-  b.answered.forEach(function (id) { doneSet[id] = 1; });
-  const doneN = Object.keys(doneSet).length;
-  document.getElementById('stat-done').textContent = doneN;
-  document.getElementById('stat-wrong').textContent = pendingWrongIds().length;
+  b.answered.forEach(function (id) { if (byId[id]) doneSet[id] = 1; });
+  const doneIds = Object.keys(doneSet);
+  const doneN = doneIds.length;
+  const wm = collectWrongMap();
+  const masteredSet = {};
+  b.mastered.forEach(function (id) { masteredSet[id] = 1; });
+  const correctN = doneIds.filter(function (id) { return !wm[id] || masteredSet[id]; }).length;
+  const rate = doneN ? Math.round(correctN / doneN * 100) : 0;
+  const pendingN = pendingWrongIds().length;
+  const masteredN = Object.keys(masteredSet).filter(function (id) { return byId[id]; }).length;
+  const setVal = function (id, v) { const el = document.getElementById(id); if (el) el.textContent = v; };
+  setVal('stat-done', doneN);
+  setVal('stat-wrong', pendingN);
+  setVal('stat-rate', rate + '%');
+  setVal('stat-mastered', masteredN);
+  /* 分篇进度 */
+  const grid = document.getElementById('ppGrid');
+  const totalEl = document.getElementById('ppTotal');
+  if (totalEl) totalEl.textContent = '共 ' + BANK.length + ' 题 · 已答 ' + doneN;
+  if (grid) {
+    grid.innerHTML = '';
+    PIECE_META.forEach(function (meta) {
+      const total = BANK.filter(function (q) { return q.piece === meta.id; }).length;
+      const ids = Object.keys(byId).filter(function (id) { return byId[id].piece === meta.id; });
+      const answered = ids.filter(function (id) { return doneSet[id]; }).length;
+      const wrong = ids.filter(function (id) { return wm[id] && !masteredSet[id]; }).length;
+      const done = ids.filter(function (id) { return masteredSet[id]; }).length;
+      const item = document.createElement('div');
+      item.className = 'pp-item';
+      item.innerHTML = '<div class="pp-top"><b>' + meta.name + '</b><i>' + answered + '/' + total + '</i></div>' +
+        '<div class="pp-bar"><em style="width:' + (total ? answered / total * 100 : 0) + '%"></em></div>' +
+        '<div class="pp-meta"><span>错题 ' + wrong + '</span><span>掌握 ' + done + '</span></div>';
+      grid.appendChild(item);
+    });
+  }
   /* 错题二刷卡：今日可温 / 未到期 */
   const desc = document.getElementById('review-desc');
   if (desc) {
@@ -1521,36 +1703,53 @@ function renderQuestion() {
 
 /* —— 判定与反馈（做题屏；错题二刷另走 reviewJudge） —— */
 function handleJudge(ok, youText, q) {
+  clearAdvance();
   const paper = document.getElementById('q-paper');
   const fb = document.getElementById('q-feedback');
   fb.textContent = '';
   const id = qidOfQ(q);
   recAnswered(id);
+  const rightText = rightAnswerText(q);
   if (ok) {
     chime();
     trk('btf-answered', 1);
     srsHit(id);
     paper.classList.remove('good'); void paper.offsetWidth; paper.classList.add('good');
-    fb.appendChild(el('div', 'fb-ok', '中！墨韵生辉'));
     ROUND.right++;
-    scheduleAdvance(1100);
-    return;
+  } else {
+    recWrong({ qid: id, k: q.k, piece: q.piece, q: questionKey(q), you: youText, right: rightText, ts: Date.now() });
+    srsMiss(id);
+    trk('btf-answered', 0);
+    ROUND.wrong++;
+    ROUND.wrongs.push({ q: q, you: youText });
+    lowTone();
+    paper.classList.remove('bad'); void paper.offsetWidth; paper.classList.add('bad');
   }
-  /* 错题写本坊错题本 */
-  const rightText = rightAnswerText(q);
-  recWrong({ qid: id, k: q.k, piece: q.piece, q: questionKey(q), you: youText, right: rightText, ts: Date.now() });
-  srsMiss(id);
-  trk('btf-answered', 0);
-  ROUND.wrong++;
-  ROUND.wrongs.push({ q: q, you: youText });
-  lowTone();
-  paper.classList.remove('bad'); void paper.offsetWidth; paper.classList.add('bad');
-  fb.appendChild(el('div', 'fb-bad', '未中——'));
+  fb.appendChild(el('div', ok ? 'fb-ok' : 'fb-bad', ok ? '答对了' : '答错了'));
+  if (!ok && youText != null && String(youText).trim()) {
+    const you = el('div', 'fb-you');
+    you.textContent = '你的作答：' + String(youText);
+    fb.appendChild(you);
+  }
   const r = el('div', 'fb-right');
   r.appendChild(document.createTextNode('正解：'));
   r.appendChild(el('b', null, rightText));
   fb.appendChild(r);
-  scheduleAdvance(2500);
+  const whyText = q.why || q.hint || (q.k === 'punct'
+    ? '断句先通句意，再按主谓、动宾和并列结构停顿。'
+    : '对照原文与注释，结合上下文判断。');
+  const why = el('div', 'fb-why');
+  why.appendChild(el('b', null, '解析'));
+  why.appendChild(document.createTextNode(whyText));
+  fb.appendChild(why);
+  const next = el('button', 'btn fb-next', ROUND.idx + 1 >= ROUND.list.length ? '查看结算 →' : '下一题 →');
+  next.type = 'button';
+  next.addEventListener('click', goNext);
+  fb.appendChild(next);
+  const hint = document.getElementById('q-hint');
+  if (hint) hint.classList.remove('show');
+  setTimeout(function () { try { next.focus(); } catch (e) {} }, 30);
+  renderStats();
 }
 function rightAnswerText(q) {
   if (q.k === 'dict') return q.answers[0];
@@ -1703,7 +1902,6 @@ function mountOpts(q, face, ans, hint, isLocked, onPick) {
         if (node.textContent === right) node.classList.add('gold');
       });
       if (!ok) b.classList.remove('gold'), b.classList.add('wrong');
-      hint.classList.add('show');   /* 判后自动展开解析，便于就地讲评 */
       onPick(ok, s);
     });
     col.appendChild(b);
