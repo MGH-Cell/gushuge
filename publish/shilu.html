@@ -74,8 +74,7 @@ main{max-width:1180px;margin:auto;padding:22px 28px 70px}
 .eh-terr span{display:inline-flex;align-items:center;gap:7px}
 .eh-terr em{width:8px;height:8px;transform:rotate(45deg);border:1px solid rgba(60,40,20,.22);display:inline-block}
 .eh-terr .dim{color:#a3967f}
-.map-stage{position:relative;border-radius:3px;overflow:hidden;background:radial-gradient(ellipse at 50% 36%,#2f3d37 0%,#1c2723 55%,#0f1512 100%);border:1px solid rgba(55,42,28,.4);
-  box-shadow:inset 0 0 0 1px rgba(246,236,215,.12),0 10px 30px rgba(50,40,20,.15)}
+.map-stage{position:relative;overflow:hidden;background:transparent;border:0;box-shadow:none}
 .map-stage::before,.map-stage::after{display:none}
 .frame-marks{display:none}
 .frame-marks i{position:absolute;width:15px;height:15px;border-style:solid;border-color:rgba(246,236,215,.48)}
@@ -83,7 +82,8 @@ main{max-width:1180px;margin:auto;padding:22px 28px 70px}
 .frame-marks i:nth-child(2){right:-1px;top:-1px;border-width:1px 1px 0 0}
 .frame-marks i:nth-child(3){left:-1px;bottom:-1px;border-width:0 0 1px 1px}
 .frame-marks i:nth-child(4){right:-1px;bottom:-1px;border-width:0 1px 1px 0}
-#map3d{width:100%;height:min(78vh,860px);min-height:580px;display:block;cursor:grab;touch-action:none}
+#map3d{width:100%;height:min(72vh,760px);min-height:600px;display:block;cursor:grab;touch-action:none;
+  filter:drop-shadow(16px 22px 18px rgba(70,50,25,.28))}
 #map3d.dragging{cursor:grabbing}
 #markers{position:absolute;inset:0;pointer-events:none}
 .mk{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border:0;background:transparent;padding:0;pointer-events:none;display:grid;place-items:center;border-radius:50%}
@@ -96,12 +96,12 @@ main{max-width:1180px;margin:auto;padding:22px 28px 70px}
 .mk.on::before{transform:scale(1.6);box-shadow:0 0 0 1.5px #fff8e7,0 0 0 2.5px var(--gold),0 0 0 7px rgba(156,59,43,.2),0 5px 14px rgba(40,25,12,.55)}
 .mk:focus-visible{outline:1px solid rgba(255,248,231,.9);outline-offset:3px}
 .map-hint{position:absolute;left:26px;top:20px;z-index:4;padding:0;border:0;
-  background:none;color:rgba(250,243,228,.82);font-size:.66rem;letter-spacing:.12em;pointer-events:none;
-  text-shadow:0 1px 5px rgba(0,0,0,.65)}
-.view-reset{position:absolute;right:22px;top:22px;z-index:5;border:1px solid rgba(246,236,215,.28);background:rgba(22,37,33,.32);
-  backdrop-filter:blur(7px);color:rgba(250,243,228,.9);border-radius:1px;padding:6px 11px;font-family:var(--serif);font-size:.66rem;letter-spacing:.14em;cursor:pointer;
+  background:none;color:rgba(95,83,67,.82);font-size:.66rem;letter-spacing:.12em;pointer-events:none;
+  text-shadow:0 1px 0 rgba(255,250,238,.7)}
+.view-reset{position:absolute;right:22px;top:22px;z-index:5;border:1px solid rgba(176,141,84,.4);background:rgba(251,246,233,.82);
+  backdrop-filter:blur(7px);color:var(--ink-2);border-radius:1px;padding:6px 11px;font-family:var(--serif);font-size:.66rem;letter-spacing:.14em;cursor:pointer;
   transition:background .2s,border-color .2s,color .2s}
-.view-reset:hover{background:rgba(22,37,33,.5);border-color:rgba(205,183,143,.55);color:#fff9ea}
+.view-reset:hover{background:#fffaf0;border-color:var(--gold);color:var(--verm)}
 .map-seal{position:absolute;right:24px;bottom:24px;z-index:4;width:50px;height:50px;display:grid;place-items:center;
   background:linear-gradient(150deg,#a94735,#862a1f);color:#f8ecd6;font-family:var(--kai);font-size:1.42rem;line-height:1;
   border-radius:2px;transform:rotate(-4deg);pointer-events:none;opacity:.94;
@@ -109,9 +109,9 @@ main{max-width:1180px;margin:auto;padding:22px 28px 70px}
 .map-seal::after{content:'';position:absolute;inset:4px;border:1px solid rgba(248,236,214,.2)}
 .compass{position:absolute;left:56px;bottom:56px;width:44px;height:44px;z-index:4;pointer-events:none;opacity:.78;transform-origin:center;filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))}
 .compass svg{display:block;width:100%;height:100%}
-.compass circle{stroke:rgba(248,238,218,.5);fill:none;stroke-width:.9}
-.compass .needle{fill:rgba(248,238,218,.55)}
-.compass .dot{fill:#b24c36;stroke:none}
+.compass circle{stroke:rgba(95,83,67,.42);fill:none;stroke-width:.9}
+.compass .needle{fill:rgba(95,83,67,.62)}
+.compass .dot{fill:var(--verm);stroke:none}
 .gl-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#2f4a45;color:#f0e6d2;font-family:var(--serif);z-index:3;text-align:center;padding:30px}
 .gl-fallback b{font-weight:400;font-size:1.1rem;letter-spacing:.12em}
 .gl-fallback span{font-size:.75rem;color:#cbbfa8;line-height:1.75;max-width:360px}
@@ -172,6 +172,17 @@ main{max-width:1180px;margin:auto;padding:22px 28px 70px}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 header,.intro,.mapbox,.list{animation:rise .8s cubic-bezier(.22,.8,.3,1) both}
 .intro{animation-delay:.06s}.mapbox{animation-delay:.14s}.list{animation-delay:.24s}
+
+
+/* ===== 地图题签 ===== */
+.map-caption{display:flex;align-items:center;justify-content:center;gap:14px;margin:8px 0 0;pointer-events:none;opacity:.9}
+.map-caption .mc-cn{font-size:1.45rem;letter-spacing:.38em;color:rgba(95,83,67,.55);
+  border:1px solid rgba(176,141,84,.34);padding:1px 10px 2px;line-height:1.35}
+.map-caption .mc-en{font-size:.56rem;letter-spacing:.46em;color:var(--muted);padding-left:.2em}
+.map-caption .mc-seal{width:27px;height:27px;display:grid;place-items:center;border-radius:2px;
+  background:var(--verm);color:#fbeeda;font-family:var(--kai);font-size:.76rem;transform:rotate(-4deg);
+  box-shadow:inset 0 0 0 1.5px rgba(251,238,218,.3)}
+@media(max-width:640px){.map-caption .mc-cn{font-size:1.15rem;letter-spacing:.28em}.map-caption .mc-en{letter-spacing:.32em}}
 
 /* ===== 地图工具条 / 搜索 / 诗人行迹（借鉴历史地图产品的检索与行迹交互） ===== */
 .map-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:0 2px 12px}
@@ -251,7 +262,7 @@ header,.intro,.mapbox,.list{animation:rise .8s cubic-bezier(.22,.8,.3,1) both}
   .intro h1{font-size:1.2rem}
   .steps{width:100%;flex-wrap:wrap;gap:10px 18px}
   .mapbox{padding:14px 12px 12px}
-  #map3d{height:66vh;min-height:440px}
+  #map3d{height:min(56vh,460px);min-height:360px}
   .map-hint{font-size:.6rem;padding:6px 9px;top:16px;left:16px;letter-spacing:.06em}
   .view-reset{font-size:.6rem;padding:5px 8px;top:16px;right:16px}
   .map-seal{width:42px;height:42px;font-size:1.15rem;right:18px;bottom:18px}
@@ -317,6 +328,11 @@ header,.intro,.mapbox,.list{animation:rise .8s cubic-bezier(.22,.8,.3,1) both}
       <div class="map-seal" aria-hidden="true"><span id="eraSealChar">唐</span></div>
       <div class="compass" id="compass" aria-hidden="true"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="17.5"/><circle cx="22" cy="22" r="11.5"/><path class="needle" d="M22 5.5 L24.6 21.2 L22 19.6 L19.4 21.2 Z"/><circle class="dot" cx="22" cy="22" r="1.4"/></svg></div>
     </div>
+    <div class="map-caption" aria-hidden="true">
+      <span class="mc-cn">中 国</span>
+      <span class="mc-en">C H I N A</span>
+      <span class="mc-seal">图</span>
+    </div>
     <div class="route-legend" id="routelegend"></div>
   </section>
   <section class="list" aria-labelledby="listTitle">
@@ -326,7 +342,7 @@ header,.intro,.mapbox,.list{animation:rise .8s cubic-bezier(.22,.8,.3,1) both}
   <footer class="site-foot">
     <details class="map-about">
       <summary>数据与出处</summary>
-      <div class="about-body"><p>三维写实山河沙盘：底图为今中国地形，海岸线、河流与湖泊采用 <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> 公有领域数据，地形高程采用 Amazon/Mapzen Terrain Tiles（Terrarium），长城、运河为示意；历史疆域按朝代着色，非本期区域淡出，限于今国界以内，仅供诗路参照。朱红印记为文本直证地点，铜色印记为待考地点；相近地点合为一印，浮卡中按篇目与地点分列，点选后进入对应篇章。朝代顺序与疆域示意参考 <a href="http://www.txlzp.com/lishi/" target="_blank" rel="noopener">历史地图网</a>。</p><p>交互设计参考开源项目 <a href="https://github.com/DeanChensj/jiangshan-map" target="_blank" rel="noopener">江山时序 Chronicles of the Realm</a> 的公开产品思路（未复用其代码或数据）；本站底图、地形与诗文地点数据来源见上。</p></div>
+      <div class="about-body"><p>三维写实山河沙盘：底图为今中国地形，海岸线、河流与湖泊采用 <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> 公有领域数据，地形高程采用 Amazon/Mapzen Terrain Tiles（Terrarium），长城、运河为示意；历史疆域按朝代着色，非本期区域淡出，限于今国界以内，仅供诗路参照。朱红印记为文本直证地点，铜色印记为待考地点；相近地点合为一印，浮卡中按篇目与地点分列，点选后进入对应篇章。朝代顺序与疆域示意参考 <a href="http://www.txlzp.com/lishi/" target="_blank" rel="noopener">历史地图网</a>。</p><p>交互设计参考开源项目 <a href="https://github.com/DeanChensj/jiangshan-map" target="_blank" rel="noopener">江山时序</a> 的公开产品思路；地形设色参考 <a href="https://github.com/hopechen067/MapStage" target="_blank" rel="noopener">MapStage</a> 的古卷/设色底图（MIT）。两项目代码均未直接复用，本站底图、地形与诗文地点数据来源见上。</p></div>
     </details>
     <span class="foot-brand">古书阁 · 诗文地理</span>
   </footer>
@@ -600,17 +616,18 @@ function moisture(lon,lat){
   let m=.12+.9*gauss(lon,lat,113,27,13,9)+.5*gauss(lon,lat,126,46,5,4)+.45*gauss(lon,lat,101,26,4,4);
   return Math.min(1,m);
 }
+/* 设色参考 MapStage atlas：绿平原 → 黄褐高原 → 雪峰（MIT） */
 const STOPS=[
- [0,[206,195,154],[156,170,112]],
- [.08,[201,188,147],[153,168,110]],
- [.20,[184,166,128],[134,150,101]],
- [.36,[168,152,122],[122,134,102]],
- [.52,[159,144,120],[119,123,100]],
- [.68,[153,139,121],[123,119,105]],
- [.82,[165,153,137],[141,135,123]],
- [.93,[194,186,174],[186,180,170]],
- [1.03,[220,216,208],[216,212,204]],
- [1.12,[244,242,238],[244,242,238]]
+ [0,   [104,134,88], [112,160,94]],
+ [.033,[130,158,100],[148,182,108]],
+ [.083,[188,188,116],[204,198,128]],
+ [.167,[204,188,128],[218,200,140]],
+ [.333,[190,150,96], [200,160,106]],
+ [.5,  [158,112,74], [168,122,82]],
+ [.667,[132,100,78], [142,110,86]],
+ [.833,[160,148,140],[170,158,150]],
+ [.967,[226,224,220],[236,234,230]],
+ [1.083,[252,252,250],[255,255,255]]
 ];
 function terrainRGB(h,m,shade){
   let i=0;while(i<STOPS.length-2&&h>STOPS[i+1][0])i++;
@@ -620,14 +637,14 @@ function terrainRGB(h,m,shade){
   const r0=lo[1][0]+(hi[1][0]-lo[1][0])*t,g0=lo[1][1]+(hi[1][1]-lo[1][1])*t,b0=lo[1][2]+(hi[1][2]-lo[1][2])*t;
   const r1=lo[2][0]+(hi[2][0]-lo[2][0])*t,g1=lo[2][1]+(hi[2][1]-lo[2][1])*t,b1=lo[2][2]+(hi[2][2]-lo[2][2])*t;
   let r=(r0+(r1-r0)*mm)*shade,g=(g0+(g1-g0)*mm)*shade,b=(b0+(b1-b0)*mm)*shade;
-  if(h>.88){const t2=Math.min(1,(h-.88)/.14),ss=.82+.12*shade;r=r*(1-t2)+241*ss*t2;g=g*(1-t2)+240*ss*t2;b=b*(1-t2)+237*ss*t2}
+  if(h>.86){const t2=Math.min(1,(h-.86)/.13),ss=.86+.1*shade;r=r*(1-t2)+248*ss*t2;g=g*(1-t2)+246*ss*t2;b=b*(1-t2)+242*ss*t2}
   return [r,g,b];
 }
 function shadeOf(gx,gy){
   const k=.3,nx=-gx*k,ny=-gy*k,nz=1;
   const len=Math.hypot(nx,ny,nz);
   const d=(nx*-.42+ny*-.5+nz*.76)/len;
-  return Math.max(.8,Math.min(1.06,.64+.42*d));
+  return Math.max(.86,Math.min(1.08,.7+.38*d));
 }
 
 /* 手工补绘：淮河、运河、长城 */
@@ -733,9 +750,9 @@ function buildTexture(){
   for(let lon=75;lon<=135;lon+=5){tc.beginPath();tc.moveTo(X(lon),Y(18));tc.lineTo(X(lon),Y(54));tc.stroke()}
   for(let lat=20;lat<=50;lat+=5){tc.beginPath();tc.moveTo(X(73),Y(lat));tc.lineTo(X(135),Y(lat));tc.stroke()}
   // 海岸线
-  tc.strokeStyle='rgba(246,236,215,.6)';tc.lineWidth=5;tc.lineJoin='round';
+  tc.strokeStyle='rgba(132,184,202,.46)';tc.lineWidth=6;tc.lineJoin='round';
   tc.beginPath();polyPath(MAIN);ISL.forEach(polyPath);tc.stroke();
-  tc.strokeStyle='rgba(58,42,26,.85)';tc.lineWidth=1.7;
+  tc.strokeStyle='rgba(62,119,146,.92)';tc.lineWidth=1.35;
   tc.beginPath();polyPath(MAIN);ISL.forEach(polyPath);tc.stroke();
   // 河流
   for(const [rank,line] of RIVERS_LL){
@@ -747,7 +764,7 @@ function buildTexture(){
   }
   tc.strokeStyle='rgba(72,112,106,.7)';tc.lineWidth=1.6;tc.beginPath();llPath(RIVER_HUAI);tc.stroke();
   // 湖泊
-  tc.fillStyle='rgba(101,148,141,.95)';tc.strokeStyle='rgba(58,96,90,.9)';tc.lineWidth=1;
+  tc.fillStyle='rgba(118,169,178,.95)';tc.strokeStyle='rgba(62,119,146,.85)';tc.lineWidth=1;
   for(const ring of LAKES_LL){tc.beginPath();ring.forEach((p,i)=>{const x=X(p[0]),y=Y(p[1]);i?tc.lineTo(x,y):tc.moveTo(x,y)});tc.closePath();tc.fill();tc.stroke()}
   tc.beginPath();tc.ellipse(X(112.9),Y(29.35),TW/62*.9,TH/36*.65,0,0,Math.PI*2);tc.fill();tc.stroke();
   tc.beginPath();tc.ellipse(X(120.16),Y(30.24),TW/62*.13,TH/36*.09,0,0,Math.PI*2);tc.fill();tc.stroke();
@@ -1224,11 +1241,11 @@ function buildSeaTray(){
 }
 
 /* ---------- 投影 ---------- */
-function scaleNow(w,h){return Math.min(w*.48,h*.72)*zoom}
+function scaleNow(w,h){return Math.min(w*.52,h*.76)*zoom}
 function buildMVP(w,h){
   const s=scaleNow(w,h),cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),k=.8;
   _mvp[0]=2*s*cy/w; _mvp[4]=-2*s*sy/w; _mvp[8]=0; _mvp[12]=0;
-  _mvp[1]=2*s*sp*sy/h; _mvp[5]=2*s*sp*cy/h; _mvp[9]=2*s*cp/h; _mvp[13]=.02;
+  _mvp[1]=2*s*sp*sy/h; _mvp[5]=2*s*sp*cy/h; _mvp[9]=2*s*cp/h; _mvp[13]=.08;
   _mvp[2]=k*sy*cp; _mvp[6]=k*cy*cp; _mvp[10]=-k*sp; _mvp[14]=0;
   _mvp[3]=0; _mvp[7]=0; _mvp[11]=0; _mvp[15]=1;
 }
@@ -1237,11 +1254,12 @@ function projectPoint(u,v,z){
   const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
   const ex=(u-.5)*1.8,ny=(.5-v)*1.35;
   const rx=ex*cy-ny*sy,ry=ex*sy+ny*cy;
-  return [w/2+rx*s, h*.49-ry*sp*s-z*cp*s];
+  return [w/2+rx*s, h*.46-ry*sp*s-z*cp*s];
 }
 function markerZ(u,v){return heightSmoothAt(u,v)*HEIGHT+.006}
 
 const SHOW_TRAY=false;   /* 不显示木质沙盘外框 */
+const SHOW_SEA=false;    /* 沙盘改为纸面浮起的陆地，海面由海岸线表现 */
 function renderGL(){
   if(!glReady)return;
   const dpr=Math.max(1,Math.min(2,devicePixelRatio||1));
@@ -1269,7 +1287,8 @@ function renderGL(){
   gl.disable(gl.BLEND);
   }
 
-  // sea（边缘渐隐，去掉木框后不出现生硬矩形边）
+  // sea（纸面浮起模式下不绘制水面矩形）
+  if(SHOW_SEA){
   gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
   gl.useProgram(progSea.p);
   gl.bindBuffer(gl.ARRAY_BUFFER,geo.sea.pos);gl.enableVertexAttribArray(progSea.a.a_pos);gl.vertexAttribPointer(progSea.a.a_pos,3,gl.FLOAT,false,0,0);
@@ -1278,6 +1297,7 @@ function renderGL(){
   gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texAlbedo);gl.uniform1i(progSea.u.u_albedo,0);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,geo.sea.idx);gl.drawElements(gl.TRIANGLES,geo.sea.count,gl.UNSIGNED_SHORT,0);
   gl.disable(gl.BLEND);
+  }
 
   // terrain
   gl.useProgram(progTerrain.p);
