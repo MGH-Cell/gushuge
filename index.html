@@ -592,6 +592,9 @@ const WJ_INDEX=[
   }
   function sGo(p){
     try{localStorage.setItem('gushi_wj_target',p.id);}catch(e){}
+    if(document.body.classList.contains('viewing')&&frameView&&frameView.dataset.page==='wanjuan.html'){
+      try{contentFrame.contentWindow.__openPiece(p.id);return}catch(e){}
+    }
     goUrl('wanjuan.html');
   }
   function sHl(){
