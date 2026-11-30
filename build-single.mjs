@@ -49,6 +49,14 @@ for (const name of PAGES) {
       catch (e) { return m; }
     });
   }
+  // 视频课封面内嵌（单文件版）
+  if (name === 'videos') {
+    const artDir = path.join(ROOT, 'assets', 'videos');
+    html = html.replace(/assets\/videos\/([A-Za-z0-9_-]+\.jpg)/gi, (m, f) => {
+      try { return 'data:image/jpeg;base64,' + fs.readFileSync(path.join(artDir, f)).toString('base64'); }
+      catch (e) { return m; }
+    });
+  }
   // JS 跳转改走路由：location.href=expr;  ->  $g(expr);
   html = html.replace(/location\.href\s*=\s*([^;]+);/g, '$g($1);');
   // 注入引导脚本

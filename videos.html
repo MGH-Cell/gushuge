@@ -77,20 +77,26 @@ button{font-family:inherit}
 #vSearch .s-seal{color:var(--gold);font-family:var(--kai);font-size:.78rem;flex:none}
 
 /* ===== 视频卡片 ===== */
-.v-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.v-card{display:flex;gap:13px;align-items:flex-start;background:var(--paper-2);border:1px solid var(--line);border-radius:3px;
-  padding:14px 15px 13px;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
-.v-card:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 10px 24px rgba(70,50,25,.1)}
-.v-card .v-cover{width:52px;height:52px;flex:none;display:grid;place-items:center;border-radius:2px;background:var(--verm);
-  color:#fbeeda;font-family:var(--kai);font-size:1.45rem;transform:rotate(-3deg);
-  box-shadow:inset 0 0 0 2px rgba(251,238,218,.24)}
-.v-card .v-cover.off{background:#8a8070}
-.v-main{flex:1;min-width:0}
+.v-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.v-card{display:grid;grid-template-columns:184px minmax(0,1fr);background:var(--paper-2);border:1px solid var(--line);
+  border-radius:3px;overflow:hidden;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
+.v-card:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 10px 24px rgba(70,50,25,.11)}
+.v-thumb{position:relative;min-height:122px;background:#e7dcc5;overflow:hidden}
+.v-thumb-char{position:absolute;inset:0;display:grid;place-items:center;color:#fbeeda;background:var(--verm);
+  font-family:var(--kai);font-size:1.5rem}
+.v-thumb-img{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .45s ease}
+.v-card:hover .v-thumb-img{transform:scale(1.045)}
+.v-thumb::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,20,12,.04),rgba(30,20,12,.22))}
+.v-thumb-play{position:absolute;left:50%;top:50%;z-index:2;transform:translate(-50%,-50%);width:34px;height:34px;
+  display:grid;place-items:center;border-radius:50%;background:rgba(28,39,34,.72);border:1px solid rgba(248,238,218,.8);
+  color:#f8ecd6;font-size:.72rem;padding-left:2px;backdrop-filter:blur(3px)}
+.v-card:hover .v-thumb-play{background:var(--verm);border-color:#f8ecd6}
+.v-main{min-width:0;display:flex;flex-direction:column;padding:13px 15px 11px}
 .v-piece{font-size:.62rem;letter-spacing:.08em;color:var(--gold);margin-bottom:3px}
 .v-piece b{color:var(--verm);font-weight:400;font-size:.7rem}
-.v-title{font-size:.88rem;letter-spacing:.02em;line-height:1.5;color:#2b241d;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.v-title{font-size:.92rem;letter-spacing:.02em;line-height:1.5;color:#2b241d;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .v-meta{margin-top:5px;font-size:.64rem;color:var(--muted);line-height:1.6;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
-.v-foot{margin-top:8px;display:flex;align-items:center;gap:10px;font-size:.64rem}
+.v-foot{margin-top:auto;padding-top:8px;display:flex;align-items:center;gap:10px;font-size:.64rem}
 .v-play{color:var(--verm);letter-spacing:.05em}
 .v-text{margin-left:auto;color:var(--gold);border-bottom:1px solid transparent}
 .v-card:hover .v-text{border-bottom-color:var(--gold)}
@@ -248,7 +254,7 @@ button{font-family:inherit}
 
 <footer class="v-footer">
   <div class="v-brand"><span class="v-seal" aria-hidden="true">阁</span>古书阁 · 古诗文学习平台</div>
-  <p>视频来自哔哩哔哩公开内容，版权归原作者及平台所有。</p>
+  <p>视频与封面来自哔哩哔哩公开内容，版权归原作者及平台所有。</p>
   <a href="index.html">回首页</a>
 </footer>
 
@@ -265,7 +271,8 @@ const VIDEOS = [
     "title": "柳宗元《小石潭记》教学视频-第二届“中语杯”课堂教学大赛-向浩",
     "bvid": "BV1x54y147NR",
     "up": "陈毋单",
-    "note": "第二届“中语杯”课堂教学大赛实录，向浩老师公开课"
+    "note": "第二届“中语杯”课堂教学大赛实录，向浩老师公开课",
+    "cover": "assets/videos/BV1x54y147NR.jpg"
   },
   {
     "p": "桃花源记",
@@ -275,7 +282,8 @@ const VIDEOS = [
     "title": "《桃花源记》陶渊明 名师讲解央视出品",
     "bvid": "BV1Mc411H7ft",
     "up": "噼哩啪啦咚嘎啪",
-    "note": "央视出品名师讲解，22分钟逐段赏析"
+    "note": "央视出品名师讲解，22分钟逐段赏析",
+    "cover": "assets/videos/BV1Mc411H7ft.jpg"
   },
   {
     "p": "陋室铭",
@@ -285,7 +293,8 @@ const VIDEOS = [
     "title": "《陋室铭》刘禹锡 名师讲解央视出品",
     "bvid": "BV1Bk4y1e7nF",
     "up": "噼哩啪啦咚嘎啪",
-    "note": "央视出品名师讲解，约23分钟"
+    "note": "央视出品名师讲解，约23分钟",
+    "cover": "assets/videos/BV1Bk4y1e7nF.jpg"
   },
   {
     "p": "爱莲说",
@@ -295,7 +304,8 @@ const VIDEOS = [
     "title": "《爱莲说》周敦颐 名师讲解央视出品",
     "bvid": "BV1Vo4y1b7db",
     "up": "噼哩啪啦咚嘎啪",
-    "note": "央视出品名师讲解，约22分钟，7.8万播放"
+    "note": "央视出品名师讲解，约22分钟，7.8万播放",
+    "cover": "assets/videos/BV1Vo4y1b7db.jpg"
   },
   {
     "p": "记承天寺夜游",
@@ -305,7 +315,8 @@ const VIDEOS = [
     "title": "26(高清)王崧舟《记承天寺夜游(上)》名师优质公开课 教学实录",
     "bvid": "BV16z4y1q7HU",
     "up": "语文新课标公开课",
-    "note": "特级教师王崧舟名师公开课实录"
+    "note": "特级教师王崧舟名师公开课实录",
+    "cover": "assets/videos/BV16z4y1q7HU.jpg"
   },
   {
     "p": "三峡",
@@ -315,7 +326,8 @@ const VIDEOS = [
     "title": "【螺蛳语文】三峡-八年级上册-第9课",
     "bvid": "BV19b411T7Mv",
     "up": "螺蛳教育",
-    "note": "螺蛳教育动画讲解，课内同步精讲"
+    "note": "螺蛳教育动画讲解，课内同步精讲",
+    "cover": "assets/videos/BV19b411T7Mv.jpg"
   },
   {
     "p": "答谢中书书",
@@ -325,7 +337,8 @@ const VIDEOS = [
     "title": "【知识串讲】《古文-答谢中书书-陶弘景》部编人教版八年级语文上册 CETV",
     "bvid": "BV1zf4y1W7mk",
     "up": "语文学科",
-    "note": "中国教育电视台（CETV）教材同步知识串讲"
+    "note": "中国教育电视台（CETV）教材同步知识串讲",
+    "cover": "assets/videos/BV1zf4y1W7mk.jpg"
   },
   {
     "p": "岳阳楼记",
@@ -335,7 +348,8 @@ const VIDEOS = [
     "title": "《岳阳楼记》范仲淹 名师讲解央视出品",
     "bvid": "BV15a4y1P7SN",
     "up": "噼哩啪啦咚嘎啪",
-    "note": "央视出品名师讲解，30分钟，11万播放"
+    "note": "央视出品名师讲解，30分钟，11万播放",
+    "cover": "assets/videos/BV15a4y1P7SN.jpg"
   },
   {
     "p": "醉翁亭记",
@@ -345,7 +359,8 @@ const VIDEOS = [
     "title": "《醉翁亭记》欧阳修 名师讲解央视出品",
     "bvid": "BV1WV4y1o7Bt",
     "up": "噼哩啪啦咚嘎啪",
-    "note": "央视出品名师讲解，约23分钟"
+    "note": "央视出品名师讲解，约23分钟",
+    "cover": "assets/videos/BV1WV4y1o7Bt.jpg"
   },
   {
     "p": "赤壁赋",
@@ -355,7 +370,8 @@ const VIDEOS = [
     "title": "“在无尽的宇宙中，我们如何安放短暂的生命？”｜苏轼《赤壁赋》课堂实录",
     "bvid": "BV1jMnqzNEfv",
     "up": "教语文的萱萱萱ww",
-    "note": "121万播放课堂实录，哲理思辨式解读"
+    "note": "121万播放课堂实录，哲理思辨式解读",
+    "cover": "assets/videos/BV1jMnqzNEfv.jpg"
   },
   {
     "p": "出师表",
@@ -365,7 +381,8 @@ const VIDEOS = [
     "title": "人教版九年级下册第六单元《出师表》诸葛亮",
     "bvid": "BV1rg411z7CS",
     "up": "郝武英老师",
-    "note": "20多年教龄一线教师课内精讲"
+    "note": "20多年教龄一线教师课内精讲",
+    "cover": "assets/videos/BV1rg411z7CS.jpg"
   },
   {
     "p": "将进酒",
@@ -375,7 +392,8 @@ const VIDEOS = [
     "title": "【骆玉明公开课】5.2 李白《将进酒》｜古典诗词鉴赏",
     "bvid": "BV1eS4y1b7GW",
     "up": "骆玉明",
-    "note": "复旦大学骆玉明教授古典诗词公开课"
+    "note": "复旦大学骆玉明教授古典诗词公开课",
+    "cover": "assets/videos/BV1eS4y1b7GW.jpg"
   },
   {
     "p": "蜀道难",
@@ -385,7 +403,8 @@ const VIDEOS = [
     "title": "《蜀道难》李白 名师讲解央视出品",
     "bvid": "BV1Yc411H7rH",
     "up": "噼哩啪啦咚嘎啪",
-    "note": "央视出品名师讲解，约30分钟"
+    "note": "央视出品名师讲解，约30分钟",
+    "cover": "assets/videos/BV1Yc411H7rH.jpg"
   },
   {
     "p": "琵琶行",
@@ -395,7 +414,8 @@ const VIDEOS = [
     "title": "蒋勋谈琵琶行（一 & 二）",
     "bvid": "BV1vffSYXErm",
     "up": "勋说",
-    "note": "蒋勋先生讲解合集（上、下）"
+    "note": "蒋勋先生讲解合集（上、下）",
+    "cover": "assets/videos/BV1vffSYXErm.jpg"
   },
   {
     "p": "春江花月夜",
@@ -405,7 +425,8 @@ const VIDEOS = [
     "title": "【骆玉明公开课】5.1 张若虚《春江花月夜》｜古典诗词鉴赏",
     "bvid": "BV1yS4y1h7Nr",
     "up": "骆玉明",
-    "note": "复旦大学骆玉明教授公开课，60万播放"
+    "note": "复旦大学骆玉明教授公开课，60万播放",
+    "cover": "assets/videos/BV1yS4y1h7Nr.jpg"
   },
   {
     "p": "送东阳马生序",
@@ -415,7 +436,8 @@ const VIDEOS = [
     "title": "初三下语文 送东阳马生序2 宋濂",
     "bvid": "BV15A411Y7ye",
     "up": "初中名师大讲堂",
-    "note": "名师讲堂课内精讲（第2课时）"
+    "note": "名师讲堂课内精讲（第2课时）",
+    "cover": "assets/videos/BV15A411Y7ye.jpg"
   },
   {
     "p": "观沧海",
@@ -425,7 +447,8 @@ const VIDEOS = [
     "title": "《观沧海》曹操 名师讲解央视出品",
     "bvid": "BV1VL411e7SC",
     "up": "噼哩啪啦咚嘎啪",
-    "note": "央视出品名师讲解，约23分钟，10万播放"
+    "note": "央视出品名师讲解，约23分钟，10万播放",
+    "cover": "assets/videos/BV1VL411e7SC.jpg"
   },
   {
     "p": "望岳",
@@ -435,11 +458,10 @@ const VIDEOS = [
     "title": "02杜甫《望岳》（康震老师讲古诗词）",
     "bvid": "BV13741177PL",
     "up": "娜不奕样",
-    "note": "康震老师讲古诗词，配笔记讲解，6.6万播放"
+    "note": "康震老师讲古诗词，配笔记讲解，6.6万播放",
+    "cover": "assets/videos/BV13741177PL.jpg"
   }
-];
-
-const CATS = {
+];const CATS = {
   all: '全部',
   j: '精读七篇',
   w: '文言名篇',
@@ -504,8 +526,13 @@ function render() {
     card.setAttribute('role', 'button');
     card.setAttribute('tabindex', '0');
     card.setAttribute('aria-label', v.bvid ? ('播放《' + v.p + '》讲解视频') : ('《' + v.p + '》视频整理中'));
+    const cover = v.cover || '';
     card.innerHTML =
-      '<div class="v-cover' + (v.bvid ? '' : ' off') + '" aria-hidden="true">' + esc(v.p.charAt(0)) + '</div>' +
+      '<div class="v-thumb">' +
+        '<span class="v-thumb-char" aria-hidden="true">' + esc(v.p.charAt(0)) + '</span>' +
+        (cover ? '<div class="v-thumb-img" style="background-image:url(\'' + cover + '\')"></div>' : '') +
+        (v.bvid ? '<span class="v-thumb-play" aria-hidden="true">▶</span>' : '') +
+      '</div>' +
       '<div class="v-main">' +
         '<div class="v-piece">' + esc(v.p) + ' · <b>' + esc(v.who) + '</b></div>' +
         '<div class="v-title">' + esc(v.title) + '</div>' +

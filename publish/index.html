@@ -263,6 +263,28 @@ body.viewing #hall,body.viewing .site-footer{display:none}
 @media(max-width:1080px){.module-grid{grid-template-columns:repeat(2,1fr)!important}}
 @media(max-width:640px){.module-grid{grid-template-columns:1fr!important}}
 
+
+/* ===== 即将上线：紧凑横向卡片 ===== */
+.sealed-row{margin-top:22px;padding-top:16px;border-top:1px dashed var(--line);display:flex;gap:16px;align-items:stretch}
+.sealed-label{flex:none;padding-top:8px;font-size:.66rem;letter-spacing:.16em;color:var(--muted)}
+.sealed-label span{display:block;margin-top:4px;font-size:.62rem;color:var(--gold)}
+.sealed-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;flex:1;min-width:0}
+.sealed-grid .course-card{display:grid;grid-template-columns:112px minmax(0,1fr);overflow:hidden;opacity:.9}
+.sealed-grid .course-card:hover{transform:translateY(-2px);opacity:1}
+.sealed-grid .cover{height:100%;min-height:106px}
+.sealed-grid .cover-quote{display:none}
+.sealed-grid .card-body{padding:11px 14px 10px;display:flex;flex-direction:column;justify-content:center}
+.sealed-grid .card-title{font-size:.96rem}
+.sealed-grid .card-meta{font-size:.7rem}
+.sealed-grid .card-foot{margin-top:9px;padding-top:7px}
+.sealed-grid .card-tag{font-size:.6rem}
+.sealed-grid .card-cta{font-size:.66rem}
+@media(max-width:640px){
+  .sealed-row{flex-direction:column;gap:10px}
+  .sealed-grid{grid-template-columns:1fr}
+  .sealed-grid .course-card{grid-template-columns:100px minmax(0,1fr)}
+}
+
 a:focus-visible,button:focus-visible,.course-card:focus-visible,.module-card:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .course-card:active,.module-card:active{transform:translateY(-1px)}
 </style>
@@ -321,6 +343,10 @@ a:focus-visible,button:focus-visible,.course-card:focus-visible,.module-card:foc
       <div><div class="section-kicker">精读课程</div><h2>精选篇目</h2></div>
     </div>
     <div class="course-grid" id="rowReady"></div>
+    <div class="sealed-row">
+      <div class="sealed-label">即将上线<span>2 篇</span></div>
+      <div class="sealed-grid" id="rowSealed"></div>
+    </div>
   </section>
 
   <section class="section" id="modules">
@@ -421,6 +447,38 @@ SCROLLS.forEach((s,i)=>{
   wrap.className='rise';wrap.style.setProperty('--d',(.12+i*.05)+'s');
   wrap.appendChild(card);rowReady.appendChild(wrap);
 });
+const rowSealed=document.getElementById('rowSealed');
+if(rowSealed){
+  SCROLLS.forEach((s,idx)=>{
+    if(s.ready)return;
+    const card=document.createElement('article');
+    card.className='course-card sealed rise';
+    card.style.setProperty('--d','.16s');
+    card.tabIndex=0;card.setAttribute('role','link');
+    card.setAttribute('aria-label','《'+s.name+'》即将上线');
+    card.innerHTML=
+      '<div class="cover">'+
+        (s.art?'<div class="art" style="background-position:center '+(s.ay||'32%')+(s.af?';filter:'+s.af:'')+'"></div><div class="artveil"></div>':'')+
+        '<span class="cover-badge">即将上线</span>'+
+        '<span class="cover-quote">「'+s.quote+'」</span>'+
+      '</div>'+
+      '<div class="card-body">'+
+        '<div class="card-title">'+s.name+'</div>'+
+        '<div class="card-meta">'+s.who+'</div>'+
+        '<div class="card-foot"><span class="card-tag">敬请期待</span><span class="card-cta">即将上线</span></div>'+
+      '</div>';
+    if(s.art){
+      const im=new Image();
+      im.onload=()=>{const a=card.querySelector('.art');if(a){a.style.backgroundImage='url("'+s.art+'")';a.classList.add('on');}};
+      im.src=s.art;
+    }
+    s._el=card;
+    card.addEventListener('click',()=>activate(idx));
+    card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate(idx);}});
+    rowSealed.appendChild(card);
+  });
+}
+
 const browseAll=document.createElement('a');
 browseAll.className='course-card more-card rise';
 browseAll.href='wanjuan.html';
