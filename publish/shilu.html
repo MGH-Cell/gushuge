@@ -281,18 +281,6 @@ header,.intro,.mapbox,.list{animation:rise .8s cubic-bezier(.22,.8,.3,1) both}
   <span class="head-line" aria-hidden="true"></span>
 </header>
 <main>
-  <div class="intro">
-    <div class="intro-copy">
-      <div class="eyebrow">学习专题</div>
-      <h1>万里山河诗词沙盘</h1>
-      <p>按朝代查看诗文地点，点击地图印记阅读原文。</p>
-    </div>
-    <ol class="steps" aria-label="使用步骤">
-      <li><b>01</b><span>选择朝代</span></li>
-      <li><b>02</b><span>探索地图</span></li>
-      <li><b>03</b><span>阅读篇目</span></li>
-    </ol>
-  </div>
   <section class="mapbox" aria-label="可旋转的中国古代地理三维沙盘">
     <div class="map-toolbar">
       <span class="section-label">朝代</span>
@@ -302,7 +290,7 @@ header,.intro,.mapbox,.list{animation:rise .8s cubic-bezier(.22,.8,.3,1) both}
     <div class="map-actions">
       <div class="poem-search" id="poemSearch">
         <span class="ps-seal" aria-hidden="true">索</span>
-        <input id="psInput" type="text" placeholder="搜篇名 / 作者 / 地点，如：苏轼、黄州" autocomplete="off" aria-label="搜索诗文地点">
+        <input id="psInput" type="text" placeholder="搜篇名、作者、地点" autocomplete="off" aria-label="搜索诗文地点">
         <button class="ps-clear" id="psClear" type="button" aria-label="清空搜索">×</button>
         <div class="ps-drop" id="psDrop" role="listbox"></div>
       </div>
@@ -311,7 +299,7 @@ header,.intro,.mapbox,.list{animation:rise .8s cubic-bezier(.22,.8,.3,1) both}
       </div>
       <div class="map-btns">
         <button class="map-btn" id="eraPlay" type="button" aria-pressed="false">▶ 朝代漫游</button>
-        <button class="map-btn" id="shareBtn" type="button">分享画面</button>
+        <button class="map-btn" id="shareBtn" type="button">分享</button>
       </div>
     </div>
     <div class="journey-note" id="journeyNote"></div>
@@ -322,7 +310,7 @@ header,.intro,.mapbox,.list{animation:rise .8s cubic-bezier(.22,.8,.3,1) both}
       <div id="markers"></div>
       <div class="tip" id="tip" role="tooltip"></div>
       <div class="frame-marks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-      <div class="map-hint">拖动旋转 · 滚轮缩放 · / 搜索 · ← → 换朝 · 点击阅读</div>
+      <div class="map-hint">拖动旋转 · 滚轮缩放 · 点击印记阅读</div>
       <button type="button" class="view-reset" id="viewReset" aria-label="复位视角">复位视角</button>
       <div class="map-seal" aria-hidden="true"><span id="eraSealChar">唐</span></div>
       <div class="compass" id="compass" aria-hidden="true"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="17.5"/><circle cx="22" cy="22" r="11.5"/><path class="needle" d="M22 5.5 L24.6 21.2 L22 19.6 L19.4 21.2 Z"/><circle class="dot" cx="22" cy="22" r="1.4"/></svg></div>
@@ -335,7 +323,7 @@ header,.intro,.mapbox,.list{animation:rise .8s cubic-bezier(.22,.8,.3,1) both}
   </section>
   <footer class="site-foot">
     <details class="map-about">
-      <summary>地图与数据说明</summary>
+      <summary>数据与出处</summary>
       <div class="about-body"><p>三维写实山河沙盘：底图为今中国地形，海岸线、河流与湖泊采用 <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> 公有领域数据，地形高程采用 Amazon/Mapzen Terrain Tiles（Terrarium），长城、运河为示意；历史疆域按朝代着色，非本期区域淡出，限于今国界以内，仅供诗路参照。朱红印记为文本直证地点，铜色印记为待考地点；相近地点合为一印，浮卡中按篇目与地点分列，点选后进入对应篇章。朝代顺序与疆域示意参考 <a href="http://www.txlzp.com/lishi/" target="_blank" rel="noopener">历史地图网</a>。</p><p>交互设计参考开源项目 <a href="https://github.com/DeanChensj/jiangshan-map" target="_blank" rel="noopener">江山时序 Chronicles of the Realm</a> 的公开产品思路（未复用其代码或数据）；本站底图、地形与诗文地点数据来源见上。</p></div>
     </details>
     <span class="foot-brand">古书阁 · 诗文地理</span>
@@ -985,10 +973,7 @@ function setEra(key,persist,keepJourney){
   const noPos=eraList.filter(w=>w.lng==null&&w.lat==null);
   const posTag=noPos.length?'<span class="tag" title="无确定地点：'+esc(noPos.map(w=>w.title).join('、'))+'">'+noPos.length+' 篇无定址</span>':'';
   eraHead.innerHTML='<div class="eh-main"><b>'+era.name+'</b><span>'+era.years+'</span><i>'+uniq.length+' 篇</i>'+posTag+'</div>'
-    +'<p class="eh-desc">'+era.desc+'</p>'
-    +'<div class="eh-terr">'+sw
-    +(era.key==='song'?'<span class="dim">淡色为邻邦</span>':'')
-    +(era.key==='wei'?'<span class="dim">淮河—秦岭为界</span>':'')+'</div>';
+    +'<div class="eh-terr">'+sw+'</div>';
   buildMarkers(eraList);
   renderEntries(uniq);
   cancelAnimationFrame(eraAnim);
@@ -1584,7 +1569,7 @@ function buildJourney(){
   });
   journeyLayer.innerHTML='<path id="jPathCasing" class="j-casing"></path><path id="jPath" class="j-line" stroke="'+j.color+'"></path>';
   journeyNote.classList.add('on');
-  journeyNote.innerHTML='<b>'+esc(j.name)+'行迹</b><span>'+esc(j.years)+' · 示意路线 · '+journeyObjs.length+' 站 · '+esc(j.desc)+'</span><button type="button" id="jClear">清除</button>';
+  journeyNote.innerHTML='<b>'+esc(j.name)+'行迹</b><span>'+esc(j.years)+' · 示意路线 · '+journeyObjs.length+' 站</span><button type="button" id="jClear">清除</button>';
   const jc=document.getElementById('jClear');if(jc)jc.onclick=()=>clearJourney();
   document.querySelectorAll('.jp-chip').forEach(b=>b.classList.toggle('on',b.dataset.j===j.key));
   requestDraw();
