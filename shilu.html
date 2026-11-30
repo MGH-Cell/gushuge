@@ -174,6 +174,22 @@ header,.intro,.mapbox,.list{animation:rise .8s cubic-bezier(.22,.8,.3,1) both}
 .intro{animation-delay:.06s}.mapbox{animation-delay:.14s}.list{animation-delay:.24s}
 
 
+
+/* ===== 朝代历史地名 ===== */
+.era-labels{position:absolute;inset:0;z-index:3;pointer-events:none}
+.era-label{position:absolute;left:0;top:0;transform:translate(-50%,-100%);white-space:nowrap;
+  font-family:var(--serif);font-size:.9rem;letter-spacing:.06em;color:rgba(47,41,34,.94);
+  text-shadow:0 0 3px #fbf6e9,0 0 4px #fbf6e9,0 0 7px #fbf6e9,0 1px 0 #fbf6e9;opacity:0;transition:opacity .3s}
+.era-label.on{opacity:1}
+.era-label b{font-weight:400;font-size:.9rem;color:#3a2f24}
+.era-label small{display:none}
+.era-label::after{content:'';display:block;width:4px;height:4px;margin:3px auto 0;background:var(--gold);
+  transform:rotate(45deg);box-shadow:0 0 0 1px rgba(251,246,233,.8)}
+.era-label.minor b{font-size:.78rem;color:rgba(95,83,67,.66)}
+.era-label.minor small{color:rgba(138,122,96,.85)}
+.era-label.minor::after{background:rgba(138,122,96,.7)}
+@media(max-width:640px){.era-label{font-size:.68rem}.era-label b{font-size:.76rem}.era-label.minor{display:none}}
+
 /* ===== 地图题签 ===== */
 .map-caption{display:flex;align-items:center;justify-content:center;gap:14px;margin:8px 0 0;pointer-events:none;opacity:.9}
 .map-caption .mc-cn{font-size:1.45rem;letter-spacing:.38em;color:rgba(95,83,67,.55);
@@ -320,6 +336,7 @@ header,.intro,.mapbox,.list{animation:rise .8s cubic-bezier(.22,.8,.3,1) both}
       <canvas id="map3d" aria-label="拖动旋转中国立体沙盘，悬停印记查看诗文地点，点击进入篇章"></canvas>
       <svg class="journey-layer" id="journeyLayer" aria-hidden="true"></svg>
       <div class="journey-stops" id="journeyStops"></div>
+      <div class="era-labels" id="eraLabels" aria-hidden="true"></div>
       <div id="markers"></div>
       <div class="tip" id="tip" role="tooltip"></div>
       <div class="frame-marks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -342,7 +359,7 @@ header,.intro,.mapbox,.list{animation:rise .8s cubic-bezier(.22,.8,.3,1) both}
   <footer class="site-foot">
     <details class="map-about">
       <summary>数据与出处</summary>
-      <div class="about-body"><p>三维写实山河沙盘：底图为今中国地形，海岸线、河流与湖泊采用 <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> 公有领域数据，地形高程采用 Amazon/Mapzen Terrain Tiles（Terrarium），长城、运河为示意；历史疆域按朝代着色，非本期区域淡出，限于今国界以内，仅供诗路参照。朱红印记为文本直证地点，铜色印记为待考地点；相近地点合为一印，浮卡中按篇目与地点分列，点选后进入对应篇章。朝代顺序与疆域示意参考 <a href="http://www.txlzp.com/lishi/" target="_blank" rel="noopener">历史地图网</a>。</p><p>交互设计参考开源项目 <a href="https://github.com/DeanChensj/jiangshan-map" target="_blank" rel="noopener">江山时序</a> 的公开产品思路；地形设色参考 <a href="https://github.com/hopechen067/MapStage" target="_blank" rel="noopener">MapStage</a> 的古卷/设色底图（MIT）。两项目代码均未直接复用，本站底图、地形与诗文地点数据来源见上。</p></div>
+      <div class="about-body"><p>三维写实山河沙盘：底图为今中国地形，海岸线、河流与湖泊采用 <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> 公有领域数据，地形高程采用 Amazon/Mapzen Terrain Tiles（Terrarium），长城、运河为示意；历史疆域按朝代着色，非本期区域淡出，限于今国界以内，仅供诗路参照。朱红印记为文本直证地点，铜色印记为待考地点；相近地点合为一印，浮卡中按篇目与地点分列，点选后进入对应篇章。朝代顺序与疆域示意参考 <a href="http://www.txlzp.com/lishi/" target="_blank" rel="noopener">历史地图网</a>。</p><p>交互设计参考开源项目 <a href="https://github.com/DeanChensj/jiangshan-map" target="_blank" rel="noopener">江山时序</a> 的公开产品思路；地形设色参考 <a href="https://github.com/hopechen067/MapStage" target="_blank" rel="noopener">MapStage</a> 的古卷/设色底图（MIT）。两项目代码均未直接复用。地图上各朝城市名为主要都城/州府的历史地名示意，疆域为示意轮廓；底图、地形与诗文地点数据来源见上。</p></div>
     </details>
     <span class="foot-brand">古书阁 · 诗文地理</span>
   </footer>
@@ -543,6 +560,62 @@ const ERAS=[
    desc:'疆域最广，台湾入版图。姚鼐登泰山，写下岱顶的日出与风雪。',
    regions:[],all:true,note:'全图为清境示意'}
 ];
+/* 各朝主要都会 / 州府（历史地名示意；坐标取今地） */
+const ERA_LABELS = {
+  preqin: [
+    {n:'咸阳', s:'秦都', lng:108.70, lat:34.33, dx:-8,dy:-2},
+    {n:'郢', s:'楚都', lng:112.18, lat:30.35},
+    {n:'临淄', s:'齐都', lng:118.31, lat:36.85, dx:12,dy:0},
+    {n:'邯郸', s:'赵都', lng:114.49, lat:36.61, dx:14,dy:-2},
+    {n:'大梁', s:'魏都', lng:114.31, lat:34.80, dx:-10,dy:-4},
+    {n:'蓟', s:'燕都', lng:116.40, lat:39.90, dx:10,dy:0}
+  ],
+  wei: [
+    {n:'洛阳', s:'北魏都', lng:112.45, lat:34.62, dx:12,dy:0},
+    {n:'建康', s:'南朝都', lng:118.78, lat:32.06, dx:8,dy:4},
+    {n:'长安', s:'西魏·北周', lng:108.94, lat:34.27, dx:-14,dy:0},
+    {n:'邺城', s:'东魏·北齐', lng:114.35, lat:36.30, dx:14,dy:-2},
+    {n:'成都', s:'益州', lng:104.07, lat:30.67},
+    {n:'平城', s:'北魏旧都', lng:113.30, lat:40.10, dx:8,dy:0}
+  ],
+  tang: [
+    {n:'长安', s:'京师', lng:108.94, lat:34.27},
+    {n:'洛阳', s:'东都', lng:112.45, lat:34.62},
+    {n:'扬州', s:'淮南', lng:119.42, lat:32.39, dx:12,dy:0},
+    {n:'益州', s:'成都府', lng:104.07, lat:30.67, dx:0,dy:7},
+    {n:'凉州', s:'河西', lng:102.64, lat:37.93, dx:0,dy:-4},
+    {n:'安西都护府', s:'龟兹', lng:82.96, lat:41.72},
+    {n:'广州', s:'岭南', lng:113.26, lat:23.13, dx:0,dy:4}
+  ],
+  song: [
+    {n:'东京', s:'开封府', lng:114.31, lat:34.80, dx:-4,dy:-4},
+    {n:'临安', s:'杭州', lng:120.16, lat:30.25, dx:14,dy:8},
+    {n:'成都府', s:'益州', lng:104.07, lat:30.67},
+    {n:'泉州', s:'福建', lng:118.68, lat:24.87, dx:8,dy:4},
+    {n:'广州', s:'广南', lng:113.26, lat:23.13},
+    {n:'京口', s:'镇江', lng:119.45, lat:32.22, dx:14,dy:0},
+    {n:'辽上京', s:'临潢府', lng:119.40, lat:43.90, minor:true},
+    {n:'兴庆府', s:'西夏', lng:106.23, lat:38.49, minor:true},
+    {n:'大理', s:'大理国', lng:100.16, lat:25.60, minor:true}
+  ],
+  ming: [
+    {n:'北京', s:'京师', lng:116.40, lat:39.90, dx:-12,dy:-6},
+    {n:'南京', s:'应天府', lng:118.78, lat:32.06, dx:-16,dy:4},
+    {n:'苏州', s:'南直隶', lng:120.58, lat:31.30, dx:16,dy:-2},
+    {n:'杭州', s:'浙江', lng:120.16, lat:30.25, dx:20,dy:10},
+    {n:'广州', s:'广东', lng:113.26, lat:23.13},
+    {n:'西安', s:'陕西', lng:108.94, lat:34.27}
+  ],
+  qing: [
+    {n:'北京', s:'京师', lng:116.40, lat:39.90},
+    {n:'江宁', s:'南京', lng:118.78, lat:32.06, dx:-16,dy:2},
+    {n:'苏州', s:'江苏', lng:120.58, lat:31.30},
+    {n:'杭州', s:'浙江', lng:120.16, lat:30.25},
+    {n:'广州', s:'广东', lng:113.26, lat:23.13},
+    {n:'盛京', s:'沈阳', lng:123.43, lat:41.80, dx:10,dy:0},
+    {n:'兰州', s:'甘肃', lng:103.83, lat:36.06}
+  ]
+};
 function dynastyToEra(d){
   if(/先秦|夏|商|西周|东周|春秋|战国/.test(d))return 'preqin';
   if(/三国|晋|南朝|北朝|北魏|南北朝/.test(d))return 'wei';
@@ -939,6 +1012,30 @@ function buildMarkers(list){
     c.el=b;markersBox.appendChild(b);
   }
 }
+let eraLabelEls=[];
+function buildEraLabels(era){
+  const box=document.getElementById('eraLabels');
+  if(!box)return;
+  box.innerHTML='';
+  eraLabelEls=[];
+  (ERA_LABELS[era.key]||[]).forEach(function(item){
+    const el=document.createElement('div');
+    el.className='era-label'+(item.minor?' minor':'');
+    el.title=item.n+'（'+item.s+'）';
+    el.innerHTML='<b>'+esc(item.n)+'</b><small>'+esc(item.s)+'</small>';
+    box.appendChild(el);
+    eraLabelEls.push({el:el,u:NX(item.lng),v:NY(item.lat),dx:item.dx||0,dy:item.dy||0});
+  });
+}
+function updateEraLabels(){
+  const w=stage.clientWidth,h=stage.clientHeight;
+  for(const o of eraLabelEls){
+    const p=projectPoint(o.u,o.v,markerZ(o.u,o.v)+.004);
+    const x=p[0]+(o.dx||0),y=p[1]+(o.dy||0);
+    o.el.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) translate(-50%,-100%)';
+    o.el.classList.toggle('on',p[0]>-30&&p[0]<w+30&&y>16&&y<h-8);
+  }
+}
 function renderEntries(list){
   detailEntries.innerHTML='';
   list.forEach((w,i)=>{
@@ -994,6 +1091,7 @@ function setEra(key,persist,keepJourney){
   eraHead.innerHTML='<div class="eh-main"><b>'+era.name+'</b><span>'+era.years+'</span><i>'+uniq.length+' 篇</i>'+posTag+'</div>'
     +'<div class="eh-terr">'+sw+'</div>';
   buildMarkers(eraList);
+  buildEraLabels(era);
   renderEntries(uniq);
   cancelAnimationFrame(eraAnim);
   eraMix=0;
@@ -1333,6 +1431,7 @@ function renderGL(){
     if(c.el)c.el.style.transform='translate('+p[0].toFixed(1)+'px,'+p[1].toFixed(1)+'px)';
   }
   try{updateJourney()}catch(e){}
+  try{updateEraLabels()}catch(e){}
   if(compassEl){
     const p1=projectPoint(.5,.5,0),p2=projectPoint(.5,.49,0);
     const ang=Math.atan2(p2[1]-p1[1],p2[0]-p1[0]);
