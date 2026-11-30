@@ -1109,7 +1109,8 @@ void main(){
   vec3 L=normalize(vec3(-0.58,0.64,0.52));
   float spec=pow(max(dot(N,normalize(L+vec3(0.0,0.0,1.0))),0.0),36.0)*0.12;
   col+=vec3(spec);
-  gl_FragColor=vec4(col,1.0);
+  float fade=smoothstep(0.0,0.07,edge);
+  gl_FragColor=vec4(col,fade);
 }`;
 const TRAY_VS=`attribute vec3 a_pos;attribute vec3 a_nrm;attribute vec3 a_col;
 uniform mat4 u_mvp;uniform vec3 u_light;varying vec3 v_col;varying vec3 v_nrm;
@@ -1253,6 +1254,7 @@ function projectPoint(u,v,z){
 }
 function markerZ(u,v){return heightSmoothAt(u,v)*HEIGHT+.006}
 
+const SHOW_TRAY=false;   /* 不显示木质沙盘外框 */
 function renderGL(){
   if(!glReady)return;
   const dpr=Math.max(1,Math.min(2,devicePixelRatio||1));
@@ -1268,7 +1270,8 @@ function renderGL(){
   if(dirtyOverlay&&overlayCanvas){uploadTexture(texOverlay,overlayCanvas);dirtyOverlay=false}
   gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.disable(gl.BLEND);
 
-  // soft shadow under the tray
+  // soft shadow under the tray（外框已隐藏时不再绘制）
+  if(SHOW_TRAY){
   gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
   gl.useProgram(progTrayShadow.p);
   gl.bindBuffer(gl.ARRAY_BUFFER,geo.trayShadow.pos);gl.enableVertexAttribArray(progTrayShadow.a.a_pos);gl.vertexAttribPointer(progTrayShadow.a.a_pos,3,gl.FLOAT,false,0,0);
@@ -1277,14 +1280,17 @@ function renderGL(){
   gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texTrayShadow);gl.uniform1i(progTrayShadow.u.u_tex,0);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,geo.trayShadow.idx);gl.drawElements(gl.TRIANGLES,geo.trayShadow.count,gl.UNSIGNED_SHORT,0);
   gl.disable(gl.BLEND);
+  }
 
-  // sea
+  // sea（边缘渐隐，去掉木框后不出现生硬矩形边）
+  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
   gl.useProgram(progSea.p);
   gl.bindBuffer(gl.ARRAY_BUFFER,geo.sea.pos);gl.enableVertexAttribArray(progSea.a.a_pos);gl.vertexAttribPointer(progSea.a.a_pos,3,gl.FLOAT,false,0,0);
   gl.bindBuffer(gl.ARRAY_BUFFER,geo.sea.uv);gl.enableVertexAttribArray(progSea.a.a_uv);gl.vertexAttribPointer(progSea.a.a_uv,2,gl.FLOAT,false,0,0);
   gl.uniformMatrix4fv(progSea.u.u_mvp,false,_mvp);
   gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texAlbedo);gl.uniform1i(progSea.u.u_albedo,0);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,geo.sea.idx);gl.drawElements(gl.TRIANGLES,geo.sea.count,gl.UNSIGNED_SHORT,0);
+  gl.disable(gl.BLEND);
 
   // terrain
   gl.useProgram(progTerrain.p);
@@ -1300,7 +1306,8 @@ function renderGL(){
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,geo.terrain.idx);
   gl.drawElements(gl.TRIANGLES,geo.terrain.count,geo.terrain.type,0);
 
-  // tray (frontmost board frame)
+  // tray (frontmost board frame) —— SHOW_TRAY=false 时完全隐藏
+  if(SHOW_TRAY){
   gl.disable(gl.DEPTH_TEST);
   gl.useProgram(progTray.p);
   gl.bindBuffer(gl.ARRAY_BUFFER,geo.tray.pos);gl.enableVertexAttribArray(progTray.a.a_pos);gl.vertexAttribPointer(progTray.a.a_pos,3,gl.FLOAT,false,0,0);
@@ -1309,6 +1316,7 @@ function renderGL(){
   gl.uniformMatrix4fv(progTray.u.u_mvp,false,_mvp);gl.uniform3fv(progTray.u.u_light,lightDir);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,geo.tray.idx);gl.drawElements(gl.TRIANGLES,geo.tray.count,gl.UNSIGNED_SHORT,0);
   gl.enable(gl.DEPTH_TEST);
+  }
 
   // markers + compass
   for(const c of eraClusters){
