@@ -12,76 +12,113 @@
   button { cursor:pointer; font-family:inherit; }
   #topbar { max-width:1080px; margin:0 auto; display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding:20px 2px 6px; }
   .back { display:inline-flex; align-items:center; gap:6px; padding:7px 14px; border-radius:8px;
-    background:linear-gradient(180deg,#8a5a32,#6e4413); color:#fbeeda; font-size:.95rem; letter-spacing:.1rem;
-    border:1.5px solid #caa24e; box-shadow:0 2px 6px rgba(94,60,25,.3); }
+    background:linear-gradient(180deg,#9c3222,#7d2a1d); color:#fbeeda; font-size:.95rem; letter-spacing:.1rem;
+    border:1.5px solid #b08d57; box-shadow:0 2px 6px rgba(70,50,25,.3); }
   .back:hover { background:linear-gradient(180deg,#9a6a42,#7e5220); }
-  h1 { font-size:1.5rem; font-weight:normal; letter-spacing:.34rem; color:#432810; }
+  h1 { font-size:1.5rem; font-weight:normal; letter-spacing:.34rem; color:#2f2922; }
   h1 .seal { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px;
-    margin-left:10px; vertical-align:-6px; border-radius:6px; background:#a8412e; color:#fbeeda;
+    margin-left:10px; vertical-align:-6px; border-radius:6px; background:#9c3222; color:#fbeeda;
     font-size:1rem; transform:rotate(-4deg); box-shadow:inset 0 0 0 1.5px rgba(251,238,218,.45); }
-  .subtitle { font-size:.8rem; letter-spacing:.24rem; color:#8c7d63; margin-top:2px; }
+  .subtitle { font-size:.8rem; letter-spacing:.24rem; color:#8a7a60; margin-top:2px; }
   #dbtag { margin-left:auto; font-size:.8rem; color:#5a3c20; background:rgba(252,247,233,.94);
-    border:1px solid rgba(94,72,42,.35); border-radius:17px; padding:6px 14px; }
-  #dbtag b { color:#a8412e; }
+    border:1px solid rgba(176,141,84,.35); border-radius:17px; padding:6px 14px; }
+  #dbtag b { color:#9c3222; }
   #main { max-width:1080px; margin:16px auto 0; }
   .sec-h { font-size:1.05rem; letter-spacing:.22rem; color:#9c3222; margin:20px 2px 10px; }
-  .sec-h::before { content:'◆'; color:#caa24e; font-size:.72rem; margin-right:8px; vertical-align:2px; }
-  .sec-h small { font-size:.76rem; color:#8c7d63; letter-spacing:.08rem; margin-left:10px; }
-  .panel { background:linear-gradient(180deg,#fbf3dc,#f2e5c8); border:1px solid #a5793f; border-radius:10px;
+  .sec-h::before { content:'◆'; color:#b08d57; font-size:.72rem; margin-right:8px; vertical-align:2px; }
+  .sec-h small { font-size:.76rem; color:#8a7a60; letter-spacing:.08rem; margin-left:10px; }
+  .panel { background:linear-gradient(180deg,#fbf6e9,#f3ead8); border:1px solid #a5793f; border-radius:10px;
     box-shadow:0 3px 10px rgba(90,60,25,.13), inset 0 0 0 1px rgba(255,250,230,.5); padding:14px 16px; }
   .frow { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px; }
   .frow input { font-family:inherit; font-size:.92rem; padding:7px 11px; border-radius:8px;
-    border:1px solid rgba(94,72,42,.45); background:#fffdf2; color:#432810; outline:none; }
+    border:1px solid rgba(176,141,84,.45); background:#fffdf2; color:#2f2922; outline:none; }
   .frow input:focus { border-color:#9c3222; }
-  .btn { border:1.5px solid #9c3222; border-radius:8px; background:linear-gradient(180deg,#c44936,#9c3222);
+  .btn { border:1.5px solid #9c3222; border-radius:8px; background:linear-gradient(160deg,#9c3222,#7d2a1d);
     color:#fdeed6; font-size:.88rem; letter-spacing:.1rem; padding:6px 15px;
     box-shadow:0 2px 6px rgba(120,40,25,.28); }
   .btn:hover { background:linear-gradient(180deg,#d25744,#a83c2c); }
-  .btn.gold { border-color:#caa24e; background:linear-gradient(180deg,#e3b64d,#c4912e); color:#4a2e10; }
-  .btn.plain { border-color:rgba(94,72,42,.45); background:#f8f0dc; color:#5a3c20; box-shadow:none; }
+  .btn.gold { border-color:#b08d57; background:linear-gradient(180deg,#e3b64d,#b08d57); color:#4a2e10; }
+  .btn.plain { border-color:rgba(176,141,84,.45); background:#fbf6e9; color:#5a3c20; box-shadow:none; }
   .btn.plain:hover { background:#fffdf2; }
   .btn.mini { font-size:.78rem; padding:3px 10px; border-radius:6px; letter-spacing:.05rem; }
-  .btn.danger { border-color:#7c1f12; background:linear-gradient(180deg,#a8412e,#7c1f12); }
+  .btn.danger { border-color:#7c1f12; background:linear-gradient(180deg,#9c3222,#7c1f12); }
   .tblwrap { overflow-x:auto; }
   table { width:100%; border-collapse:collapse; min-width:820px; }
   th { background:rgba(138,90,50,.14); color:#5a3c20; font-size:.8rem; letter-spacing:.08rem;
     padding:8px 9px; text-align:left; white-space:nowrap; border-bottom:1.5px solid rgba(138,90,50,.4); }
-  td { font-size:.88rem; padding:7px 9px; border-bottom:1px dashed rgba(138,90,50,.22); color:#432810; white-space:nowrap; }
+  td { font-size:.88rem; padding:7px 9px; border-bottom:1px dashed rgba(138,90,50,.22); color:#2f2922; white-space:nowrap; }
   tr:last-child td { border-bottom:0; }
   tr:hover td { background:rgba(255,251,240,.75); }
   td.num { font-family:Consolas,monospace; }
-  .uid { color:#a8412e; font-weight:bold; }
+  .uid { color:#9c3222; font-weight:bold; }
   .muted { color:#9a8468; }
   .ok-badge, .ban-badge { font-size:.72rem; border-radius:8px; padding:1px 9px; letter-spacing:.06rem; }
   .ok-badge { color:#2e5c2e; background:rgba(80,150,80,.15); border:1px solid rgba(80,150,80,.5); }
-  .ban-badge { color:#fdeed6; background:linear-gradient(160deg,#c44936,#9c3222); border:1px solid #caa24e; }
+  .ban-badge { color:#fdeed6; background:linear-gradient(160deg,#9c3222,#7d2a1d); border:1px solid #b08d57; }
   .avatar-cell { width:40px; height:40px; border-radius:8px; border:1px solid rgba(138,90,50,.5);
     background:#f1e8d3; object-fit:cover; display:block; }
   .ava-ph { width:40px; height:40px; border-radius:8px; border:1px dashed rgba(138,90,50,.5);
     color:#a89678; font-size:.72rem; display:flex; align-items:center; justify-content:center; }
   td input.edit { font-family:inherit; font-size:.84rem; padding:4px 8px; border-radius:6px;
-    border:1px solid rgba(94,72,42,.4); background:#fffdf2; color:#432810; outline:none; width:130px; }
+    border:1px solid rgba(176,141,84,.4); background:#fffdf2; color:#2f2922; outline:none; width:130px; }
   td select.edit { font-family:inherit; font-size:.84rem; padding:4px 6px; border-radius:6px;
-    border:1px solid rgba(94,72,42,.4); background:#fffdf2; color:#432810; }
+    border:1px solid rgba(176,141,84,.4); background:#fffdf2; color:#2f2922; }
   .ops { display:flex; gap:6px; flex-wrap:wrap; }
   #toast { position:fixed; top:18px; left:50%; transform:translateX(-50%); z-index:99;
     background:rgba(62,48,30,.92); color:#f6ecd4; font-size:.9rem; letter-spacing:.08rem;
     padding:9px 22px; border-radius:20px; opacity:0; pointer-events:none; transition:opacity .25s; }
   #toast.show { opacity:1; }
   #toast.bad { background:rgba(124,31,18,.94); }
-  .empty { text-align:center; padding:26px; color:#8c7d63; letter-spacing:.14rem; font-size:.92rem; }
+  .empty { text-align:center; padding:26px; color:#8a7a60; letter-spacing:.14rem; font-size:.92rem; }
   footer { max-width:1080px; margin:26px auto 0; text-align:center; font-size:.76rem; color:#a89678; letter-spacing:.2rem; }
+
+/* ===== 古书阁统一视觉 ===== */
+:root{
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","SimSun","STSong",serif;
+  --kai:"KaiTi","STKaiti","楷体",serif;
+  --paper:#f4eddd;--paper-2:#fbf6e9;--ink:#2f2922;--ink-2:#5f5343;--muted:#8a7a60;
+  --line:#d6c5a3;--verm:#9c3222;--gold:#b08d57;
+}
+body{font-family:var(--serif)!important;color:var(--ink)!important;background-color:#f4eddd!important}
+.site-head{max-width:1180px;margin:auto;padding:24px 28px 0;display:flex;align-items:center;gap:16px}
+.site-head .back{flex:none;font-size:.8rem;letter-spacing:.14em;color:var(--muted)!important;padding:4px 0!important;
+  border:0!important;border-bottom:1px solid transparent!important;background:none!important;border-radius:0!important;
+  box-shadow:none!important;height:auto!important;display:inline-block}
+.site-head .back:hover{border-bottom-color:var(--gold)!important;color:var(--verm)!important;background:none!important}
+.site-head .brand{display:flex;align-items:center;gap:15px;margin-left:6px}
+.site-head .seal{width:42px;height:42px;flex:none;display:grid;place-items:center;text-align:center;line-height:1.02;
+  background:linear-gradient(150deg,#a94735,#892e22);color:#f8ecd6;font-family:var(--kai);font-size:.8rem;letter-spacing:.02em;
+  border-radius:3px;transform:rotate(-3deg);
+  box-shadow:inset 0 0 0 2px rgba(248,236,214,.28),inset 0 0 12px rgba(60,15,10,.34),0 4px 12px rgba(70,30,20,.16)}
+.site-head .title{font-size:1.9rem;letter-spacing:.3em;font-weight:400;color:var(--ink);line-height:1.05;margin:0}
+.site-head .subtitle{color:var(--muted);font-size:.7rem;letter-spacing:.22em;margin-top:6px}
+.site-head .head-line{flex:1;height:1px;margin-left:14px;background:linear-gradient(90deg,transparent,#d6c5a3 25%,#d6c5a3 75%,transparent)}
+.site-head .head-right{flex:none;margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.site-head #dbtag{margin-left:0;border-radius:2px;background:var(--paper-2);border-color:var(--line);color:var(--muted);font-size:.68rem}
+.site-head #dbtag b{color:var(--verm)}
+.site-head .tools{margin-left:0}
+.panel{border-radius:3px!important;border-color:var(--line)!important;box-shadow:0 10px 28px rgba(70,50,25,.08)!important}
+.frow input{border-radius:2px!important}
+.btn,#refreshBtn,#autoBtn{border-radius:2px!important;box-shadow:none!important}
+.sec-h::before{color:var(--gold)!important}
+@media(max-width:640px){
+  .site-head{flex-wrap:wrap;padding:20px 18px 0;gap:12px}
+  .site-head .title{font-size:1.5rem;letter-spacing:.22em}
+  .site-head .head-line{display:none}
+}
+
 </style>
 </head>
 <body>
-<div id="topbar">
-  <a class="back" href="index.html">← 回书阁</a>
-  <div>
-    <h1>书阁设置<span class="seal">设</span></h1>
-    <div class="subtitle">账户管理 · 分类管理 · 头像上传（直存 student 库）</div>
+<header class="site-head">
+  <a class="back" href="index.html">← 返回书阁</a>
+  <div class="brand">
+    <span class="seal" aria-hidden="true">设</span>
+    <div><div class="title">书阁设置</div><div class="subtitle">账户与分类管理</div></div>
   </div>
-  <div id="dbtag">数据库 <b>student</b> @ 127.0.0.1:3306</div>
-</div>
+  <span class="head-line" aria-hidden="true"></span>
+  <div class="head-right" id="dbtag">数据库 <b>student</b></div>
+</header>
 
 <div id="main">
   <div class="sec-h">账户管理 <small>users 表 · 添加 / 修改 / 删除 · 密码 PBKDF2 加密存储</small></div>

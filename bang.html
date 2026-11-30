@@ -9,12 +9,12 @@
   * { margin:0; padding:0; box-sizing:border-box; }
   body {
     min-height:100%;
-    background:
-      radial-gradient(ellipse at 50% -10%, #3a2a1a 0%, #221710 46%, #140d07 100%);
+    background-color:#f4eddd;
+    background-image:radial-gradient(ellipse at 50% -8%, #fbf5e7 0, transparent 62%),linear-gradient(180deg,#f6efe1 0%,#f3ebda 52%,#eee4cf 100%);
     background-attachment:fixed;
     font-family:"KaiTi","STKaiti","楷体",serif;
-    color:#3a2a18;
-    padding:26px 10px 40px;
+    color:#2f2922;
+    padding:0 10px 40px;
   }
 
   /* ===== 宣纸大堂 ===== */
@@ -22,15 +22,15 @@
     position:relative;
     width:min(920px,96vw);
     margin:0 auto;
-    background:linear-gradient(180deg,#f8f0dc,#ede0c0);
-    border:2px solid #8a5a32;
+    background:linear-gradient(180deg,#fbf6e9,#f3ead8);
+    border:2px solid #b08d57;
     border-radius:10px;
-    box-shadow:0 22px 70px rgba(0,0,0,.62), inset 0 0 0 1px rgba(138,90,50,.30), inset 0 0 42px rgba(166,124,62,.14);
+    box-shadow:0 22px 70px rgba(0,0,0,.62), inset 0 0 0 1px rgba(176,141,84,.30), inset 0 0 42px rgba(166,124,62,.14);
     padding:24px 30px 34px;
   }
   #app::before {
     content:''; position:absolute; inset:6px;
-    border:1px solid rgba(138,90,50,.32); border-radius:6px;
+    border:1px solid rgba(176,141,84,.32); border-radius:6px;
     pointer-events:none;
   }
 
@@ -41,10 +41,10 @@
     height:38px; padding:0 15px;
     display:flex; align-items:center; gap:6px;
     text-decoration:none;
-    color:#f3dca0; background:linear-gradient(180deg,#8a5a34,#6e4522);
-    border:1px solid #caa24e; border-radius:19px;
+    color:#f3dca0; background:linear-gradient(180deg,#9c3222,#7d2a1d);
+    border:1px solid #b08d57; border-radius:19px;
     font-family:inherit; font-size:.92rem; letter-spacing:.18rem;
-    box-shadow:0 2px 6px rgba(60,36,14,.45), inset 0 1px 0 rgba(255,236,180,.35);
+    box-shadow:0 2px 6px rgba(70,50,25,.45), inset 0 1px 0 rgba(255,236,180,.35);
     cursor:pointer; z-index:5;
   }
   .back-shelf:hover { background:linear-gradient(180deg,#9c6a3c,#7d502a); }
@@ -53,29 +53,29 @@
     height:38px; display:flex; align-items:center; gap:9px;
     color:#5a3c20; font-size:.9rem; letter-spacing:.1rem;
     background:linear-gradient(180deg,#f6ecd2,#e6d7b2);
-    border:1px solid #8a5a32; border-radius:19px;
-    padding:0 15px; box-shadow:0 2px 6px rgba(60,36,14,.3);
+    border:1px solid #b08d57; border-radius:19px;
+    padding:0 15px; box-shadow:0 2px 6px rgba(70,50,25,.3);
     z-index:5;
   }
-  .me-card b { color:#432810; }
+  .me-card b { color:#2f2922; }
   .me-card .score { color:#9a7420; }
   .title-wrap { text-align:center; padding:6px 0 2px; }
   h1 {
     display:inline-flex; align-items:center; gap:14px;
-    font-size:2.35rem; letter-spacing:.42rem; color:#432810;
+    font-size:2.35rem; letter-spacing:.42rem; color:#2f2922;
     font-weight:normal;
   }
   .seal {
     flex:0 0 auto;
     width:44px; height:44px; border-radius:5px;
-    background:linear-gradient(160deg,#c44936,#9c3222);
+    background:linear-gradient(160deg,#9c3222,#7d2a1d);
     color:#fdeed6; font-size:1.32rem; letter-spacing:0;
     display:inline-flex; align-items:center; justify-content:center;
     box-shadow:0 2px 7px rgba(120,40,25,.45), inset 0 0 0 2px rgba(253,238,214,.35);
     transform:rotate(-6deg);
   }
   .subtitle {
-    text-align:center; color:#8a6238; font-size:1rem; letter-spacing:.3rem;
+    text-align:center; color:#8a7a60; font-size:1rem; letter-spacing:.3rem;
     margin-top:9px;
   }
 
@@ -85,24 +85,24 @@
     margin:26px 0 12px; gap:10px; flex-wrap:wrap;
   }
   .section-head h2 {
-    font-size:1.3rem; font-weight:normal; letter-spacing:.3rem; color:#432810;
+    font-size:1.3rem; font-weight:normal; letter-spacing:.3rem; color:#2f2922;
   }
   .section-head h2::before {
-    content:'◆'; color:#caa24e; font-size:.8rem; margin-right:10px; vertical-align:2px;
+    content:'◆'; color:#b08d57; font-size:.8rem; margin-right:10px; vertical-align:2px;
   }
   .rule {
-    color:#8a6238; font-size:.84rem; letter-spacing:.06rem;
+    color:#8a7a60; font-size:.84rem; letter-spacing:.06rem;
   }
   table.board {
     width:100%; border-collapse:separate; border-spacing:0 6px;
   }
   table.board th {
-    font-weight:normal; color:#8a6238; font-size:.88rem; letter-spacing:.14rem;
+    font-weight:normal; color:#8a7a60; font-size:.88rem; letter-spacing:.14rem;
     padding:4px 10px; text-align:left;
-    border-bottom:1px solid rgba(138,90,50,.45);
+    border-bottom:1px solid rgba(176,141,84,.45);
   }
   table.board td {
-    background:linear-gradient(180deg,#fbf3dc,#efdfba);
+    background:linear-gradient(180deg,#fbf6e9,#efdfba);
     border-top:1px solid #c9a96a; border-bottom:1px solid #c9a96a;
     padding:9px 10px; font-size:1rem; letter-spacing:.05rem;
   }
@@ -110,22 +110,22 @@
   table.board tr td:last-child { border-right:1px solid #c9a96a; border-radius:0 8px 8px 0; }
   table.board tr.me td {
     background:linear-gradient(180deg,#fdf3d2,#f6e2ac);
-    border-color:#c4912e;
+    border-color:#b08d57;
     box-shadow:inset 0 0 0 1px rgba(202,162,78,.5);
   }
   .rank {
     display:inline-flex; align-items:center; justify-content:center;
     min-width:30px; height:30px; border-radius:15px;
-    color:#6e4522; font-size:1rem;
+    color:#5f5343; font-size:1rem;
   }
   .rank.r1 { background:linear-gradient(160deg,#f6dd96,#c89a3e); color:#4a2e10; font-weight:bold; box-shadow:0 1px 4px rgba(150,100,20,.4); }
   .rank.r2 { background:linear-gradient(160deg,#e8e2d8,#b0a696); color:#3d3428; font-weight:bold; }
   .rank.r3 { background:linear-gradient(160deg,#e0a97e,#a9693c); color:#4a2a12; font-weight:bold; }
-  .b-name { color:#432810; font-weight:bold; }
+  .b-name { color:#2f2922; font-weight:bold; }
   .b-score { color:#9c3222; font-size:1.14rem; font-weight:bold; }
   .dim { color:#a08158; font-size:.88rem; }
   .empty-note {
-    text-align:center; color:#8a6238; letter-spacing:.14rem;
+    text-align:center; color:#8a7a60; letter-spacing:.14rem;
     padding:26px 0 18px; line-height:2;
     background:rgba(202,162,78,.1); border:1px dashed rgba(154,116,32,.5);
     border-radius:8px;
@@ -135,21 +135,21 @@
   .timeline { margin-top:4px; position:relative; padding-left:24px; }
   .timeline::before {
     content:''; position:absolute; left:7px; top:6px; bottom:6px;
-    width:2px; background:linear-gradient(180deg,#c4912e,#8a5a32 70%,rgba(138,90,50,.15));
+    width:2px; background:linear-gradient(180deg,#b08d57,#b08d57 70%,rgba(176,141,84,.15));
     border-radius:2px;
   }
   .tl-item { position:relative; padding:6px 0 10px; }
   .tl-item::before {
     content:''; position:absolute; left:-22px; top:13px;
     width:9px; height:9px; border-radius:5px;
-    background:#c44936; box-shadow:0 0 0 2px rgba(253,238,214,.9), 0 0 0 3px rgba(156,50,34,.35);
+    background:#9c3222; box-shadow:0 0 0 2px rgba(253,238,214,.9), 0 0 0 3px rgba(156,50,34,.35);
   }
-  .tl-item.good::before { background:#c4912e; box-shadow:0 0 0 2px rgba(253,238,214,.9), 0 0 0 3px rgba(154,116,32,.35); }
+  .tl-item.good::before { background:#b08d57; box-shadow:0 0 0 2px rgba(253,238,214,.9), 0 0 0 3px rgba(154,116,32,.35); }
   .tl-item.bad::before { background:#8a8478; box-shadow:0 0 0 2px rgba(253,238,214,.9), 0 0 0 3px rgba(110,105,95,.3); }
   .tl-head { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
-  .tl-txt { font-size:1.02rem; color:#3a2a18; letter-spacing:.05rem; }
+  .tl-txt { font-size:1.02rem; color:#2f2922; letter-spacing:.05rem; }
   .tl-txt b { color:#9c3222; }
-  .tl-piece { color:#8a6238; font-size:.88rem; }
+  .tl-piece { color:#8a7a60; font-size:.88rem; }
   .tl-time { color:#a08158; font-size:.82rem; margin-left:auto; letter-spacing:.04rem; }
   .guest-note {
     text-align:center; color:#6b4a2a; letter-spacing:.14rem; line-height:2;
@@ -159,18 +159,63 @@
   .guest-note a {
     color:#9c3222; font-weight:bold; text-decoration:underline; text-underline-offset:3px; cursor:pointer;
   }
+
+/* ===== 古书阁统一视觉：纸色 · 朱砂 · 鎏金 · 宋体 ===== */
+:root{
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","SimSun","STSong",serif;
+  --kai:"KaiTi","STKaiti","楷体",serif;
+  --paper:#f4eddd;--paper-2:#fbf6e9;--paper-3:#efe5d0;
+  --ink:#2f2922;--ink-2:#5f5343;--muted:#8a7a60;
+  --line:#d6c5a3;--line-soft:#e5d8be;
+  --verm:#9c3222;--verm-2:#7d2a1d;--gold:#b08d57;
+}
+body{font-family:var(--serif)!important;color:var(--ink)!important}
+#app{background:linear-gradient(180deg,#fbf6e9,#f3ead8)!important;border:1px solid var(--line)!important;
+  border-radius:4px!important;box-shadow:0 18px 44px rgba(70,50,25,.12)!important}
+#app::before{display:none!important}
+h1,.section-head h2,.p-title,.c-title,.pc-name,.id-name,.b-name{color:var(--ink)!important}
+.subtitle,.c-who,.p-who,.headbar,.stat .lab{color:var(--muted)!important}
+.tab,.btn,.search input,.mode-card,.stat,.card,.piece-card,.person-card,.wg-card,.yin-card,
+.id-card,.radar-card,.btf-card,.me-card,.pcard,.gcard,.q-paper,.result-card,.fix-card{border-radius:3px!important}
+.tab,.btn,.search input{box-shadow:none!important}
+.site-head{max-width:1180px;margin:auto;padding:24px 28px 0;display:flex;align-items:center;gap:16px}
+.site-head .back{flex:none;font-size:.8rem;letter-spacing:.14em;color:var(--muted)!important;padding:4px 0!important;
+  border:0!important;border-bottom:1px solid transparent!important;background:none!important;border-radius:0!important;
+  box-shadow:none!important;height:auto!important;display:inline-block}
+.site-head .back:hover{border-bottom-color:var(--gold)!important;color:var(--verm)!important;background:none!important}
+.site-head .brand{display:flex;align-items:center;gap:15px;margin-left:6px}
+.site-head .seal{width:42px;height:42px;flex:none;display:grid;place-items:center;text-align:center;line-height:1.02;
+  background:linear-gradient(150deg,#a94735,#892e22);color:#f8ecd6;font-family:var(--kai);font-size:.8rem;letter-spacing:.02em;
+  border-radius:3px;transform:rotate(-3deg);
+  box-shadow:inset 0 0 0 2px rgba(248,236,214,.28),inset 0 0 12px rgba(60,15,10,.34),0 4px 12px rgba(70,30,20,.16)}
+.site-head .title{font-size:1.9rem;letter-spacing:.3em;font-weight:400;color:var(--ink);line-height:1.05;margin:0}
+.site-head .subtitle{color:var(--muted);font-size:.7rem;letter-spacing:.22em;margin-top:6px}
+.site-head .head-line{flex:1;height:1px;margin-left:14px;background:linear-gradient(90deg,transparent,#d6c5a3 25%,#d6c5a3 75%,transparent)}
+.site-head .head-right{flex:none;margin-left:auto}
+.site-head .head-right a{font-size:.7rem;letter-spacing:.08em;color:var(--verm);border-bottom:1px solid transparent}
+.site-head .head-right a:hover{border-bottom-color:var(--gold)}
+#who:empty{display:none}
+@media(max-width:640px){
+  .site-head{flex-wrap:wrap;padding:20px 18px 0;gap:12px}
+  .site-head .title{font-size:1.5rem;letter-spacing:.22em}
+  .site-head .subtitle{letter-spacing:.16em}
+  .site-head .head-line{display:none}
+}
+
 </style>
 </head>
 <body>
 <div id="app">
-  <div class="topbar">
-    <a class="back-shelf" href="index.html">← 书阁</a>
-    <div class="me-card" id="meCard" style="display:none"></div>
-    <div class="title-wrap">
-      <h1><span class="seal">榜</span>学分金榜</h1>
-      <div class="subtitle">勤学者上 · 与同窗共勉</div>
-    </div>
+<header class="site-head">
+  <a class="back" href="index.html">← 返回书阁</a>
+  <div class="brand">
+    <span class="seal" aria-hidden="true">榜</span>
+    <div><div class="title">学分金榜</div><div class="subtitle">勤学者上 · 与同窗共勉</div></div>
   </div>
+  <span class="head-line" aria-hidden="true"></span>
+  <div class="head-right"><a href="mine.html">我的书案 →</a></div>
+</header>
+<div class="me-card" id="meCard" style="display:none"></div>
 
   <div class="section-head">
     <h2>学分排行</h2>
