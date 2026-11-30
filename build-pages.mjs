@@ -37,7 +37,7 @@ index = index.replace(
   '学习进度保存在本设备；登录后可同步到云端。',
   '静态体验版：学习进度保存在本设备浏览器。'
 );
-index = index.replace('<a href="settings.html">设置</a>', '');
+index = index.replace(/<a href="settings\.html"[^>]*>设置<\/a>/, '');
 fs.writeFileSync(path.join(OUT, 'index.html'), index);
 
 // Cloudflare Pages 安全与缓存响应头

@@ -33,16 +33,16 @@ img{max-width:100%}
 /* ===== 顶栏 ===== */
 #topbar{position:sticky;top:0;z-index:40;background:rgba(247,240,226,.93);backdrop-filter:blur(10px);
   border-bottom:1px solid var(--line-soft);box-shadow:0 1px 0 rgba(255,255,255,.4)}
-.topbar-inner{max-width:1180px;margin:auto;display:flex;align-items:center;gap:26px;padding:13px 28px}
+.topbar-inner{max-width:1320px;margin:auto;display:flex;align-items:center;gap:18px;padding:12px 24px}
 .brand{display:flex;align-items:center;gap:11px;flex:none}
 .b-seal{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:4px;
   background:linear-gradient(150deg,#a83a29,#8a2c1f);color:#fbeeda;font-family:var(--kai);font-size:1rem;
   transform:rotate(-3deg);box-shadow:inset 0 0 0 2px rgba(251,238,218,.3),0 3px 8px rgba(80,30,20,.18)}
 .brand-text b{display:block;font-weight:400;font-size:1.12rem;letter-spacing:.22em;color:#2b241d;line-height:1}
 .brand-text small{display:block;font-size:.6rem;letter-spacing:.16em;color:var(--muted);margin-top:5px}
-.main-nav{display:flex;align-items:center;gap:2px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.main-nav{display:flex;align-items:center;gap:0;flex:1;min-width:0;overflow:visible}
 .main-nav::-webkit-scrollbar{display:none}
-.main-nav a{padding:8px 11px;border-bottom:2px solid transparent;font-size:.76rem;letter-spacing:.1em;color:var(--ink-2);white-space:nowrap}
+.main-nav a{padding:9px 9px;border-bottom:2px solid transparent;font-size:.78rem;letter-spacing:.06em;color:var(--ink-2);white-space:nowrap;cursor:pointer}
 .main-nav a:hover{color:var(--verm)}
 .main-nav a.on{color:var(--verm);border-bottom-color:var(--verm)}
 .top-actions{display:flex;align-items:center;gap:12px;flex:none}
@@ -50,8 +50,8 @@ img{max-width:100%}
 .s-seal{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:3px;
   background:var(--verm);color:#fbeeda;font-family:var(--kai);font-size:.82rem;
   transform:rotate(-3deg);box-shadow:inset 0 0 0 1.5px rgba(251,238,218,.3)}
-#sInput{width:clamp(150px,17vw,220px);height:34px;border:1px solid var(--line);border-radius:2px;
-  background:var(--paper-2);padding:0 11px;font-family:var(--serif);font-size:.76rem;letter-spacing:.03em;color:var(--ink);outline:none}
+#sInput{width:clamp(126px,13vw,188px);height:34px;border:1px solid var(--line);border-radius:2px;
+  background:var(--paper-2);padding:0 11px;font-family:var(--serif);font-size:.78rem;letter-spacing:.03em;color:var(--ink);outline:none}
 #sInput::placeholder{color:#a5946f}
 #sInput:focus{border-color:var(--verm);box-shadow:0 0 0 3px rgba(156,50,34,.08)}
 #sDrop{position:absolute;top:calc(100% + 8px);right:0;width:min(340px,86vw);max-height:300px;overflow-y:auto;z-index:60;display:none;
@@ -63,16 +63,16 @@ img{max-width:100%}
 .s-m{color:var(--muted);font-size:.68rem;letter-spacing:.02em;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .s-gm{flex:none;font-size:.58rem;letter-spacing:.04em;color:#fbeeda;background:var(--verm);border-radius:1px;padding:1px 5px}
 .s-none{padding:11px 14px;color:var(--muted);font-size:.76rem;letter-spacing:.04em}
-#userbar{display:flex;align-items:center;gap:9px;font-size:.7rem;color:var(--ink-2);white-space:nowrap}
+#userbar{display:flex;align-items:center;gap:7px;font-size:.7rem;color:var(--ink-2);white-space:nowrap}
 .ub-avatar{width:29px;height:29px;flex:none;display:grid;place-items:center;border-radius:3px;background:var(--verm);
   color:#fbeeda;font-family:var(--kai);font-size:.9rem;box-shadow:inset 0 0 0 1.5px rgba(251,238,218,.3)}
 .ub-avatar.guest{background:#8a8070}
 .ub-name{color:var(--ink);font-size:.74rem;max-width:86px;overflow:hidden;text-overflow:ellipsis}
-.ub-meta{color:var(--muted);font-size:.68rem}
+.ub-meta{color:var(--muted);font-size:.7rem}
 .ub-meta b{color:var(--verm);font-weight:400;font-size:.78rem}
-.ub-link{padding:5px 5px;font-size:.68rem;color:var(--ink-2);border-bottom:1px solid transparent;cursor:pointer}
+.ub-link{padding:5px 4px;font-size:.72rem;color:var(--ink-2);border-bottom:1px solid transparent;cursor:pointer}
 .ub-link:hover{color:var(--verm);border-bottom-color:var(--gold)}
-.ub-login{background:var(--verm);color:#fbeeda;padding:7px 11px;border-radius:2px;font-size:.68rem;letter-spacing:.04em;cursor:pointer}
+.ub-login{background:var(--verm);color:#fbeeda;padding:7px 12px;border-radius:2px;font-size:.72rem;letter-spacing:.04em;cursor:pointer}
 .ub-login:hover{background:var(--verm-2)}
 
 /* ===== 首页 Hero ===== */
@@ -134,7 +134,7 @@ img{max-width:100%}
 .more-seal{width:40px;height:40px;display:grid;place-items:center;border-radius:2px;background:var(--verm);color:#fbeeda;
   font-family:var(--kai);font-size:1.15rem;transform:rotate(-3deg);box-shadow:inset 0 0 0 2px rgba(251,238,218,.24);margin-bottom:3px}
 .course-card.more-card b{font-weight:400;font-size:.98rem;letter-spacing:.1em;color:#2b241d}
-.course-card.more-card small{font-family:var(--kai);font-size:.72rem;line-height:1.7;color:var(--muted)}
+.course-card.more-card small{font-family:var(--kai);font-size:.78rem;line-height:1.7;color:var(--muted)}
 .more-cta{margin-top:5px;font-size:.68rem;letter-spacing:.06em;color:var(--verm)}
 .sealed-row{margin-top:24px;padding-top:16px;border-top:1px dashed var(--line);display:flex;gap:20px;align-items:flex-start}
 .sealed-label{flex:none;padding-top:8px;font-size:.64rem;letter-spacing:.14em;color:var(--muted)}
@@ -230,23 +230,58 @@ img{max-width:100%}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+
+/* ===== 常驻导航 + 内嵌学习页 ===== */
+body.viewing{overflow:hidden}
+body.viewing #hall,body.viewing .site-footer{display:none}
+#frameView{display:none;position:relative;background:var(--paper);height:calc(100vh - 62px)}
+#frameView.on{display:block}
+#contentFrame{display:block;width:100%;height:100%;border:0;background:var(--paper)}
+#frameLoading{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;gap:10px;
+  background:var(--paper);color:var(--muted);font-family:var(--kai);font-size:.82rem;letter-spacing:.2em;
+  opacity:0;pointer-events:none;transition:opacity .2s}
+#frameLoading.on{opacity:1;pointer-events:auto}
+#frameLoading::before{content:'阁';width:32px;height:32px;display:grid;place-items:center;border-radius:3px;
+  background:var(--verm);color:#fbeeda;font-family:var(--kai);font-size:.95rem;transform:rotate(-4deg)}
+@media(max-width:1340px){.brand-text small{display:none}.main-nav a{padding:8px 7px}}
+@media(max-width:1120px){.brand-text small{display:none}.main-nav a{font-size:.7rem;padding:8px 6px}#sInput{width:132px}}
+@media(max-width:960px){#frameView{height:calc(100vh - 108px)}}
+
+/* 阅读与工具区：放大辅助文字，减少零碎说明 */
+.section-note{font-size:.78rem!important}
+.section-kicker{font-size:.64rem!important;letter-spacing:.24em!important}
+.course-card .card-meta{font-size:.74rem!important}
+.course-card .card-tag{font-size:.64rem!important}
+.course-card .card-cta{font-size:.72rem!important}
+.module-grid{grid-template-columns:repeat(4,1fr)!important;gap:14px!important}
+.module-card{padding:18px 16px 16px!important;gap:12px!important}
+.module-seal{width:40px!important;height:40px!important;font-size:1.1rem!important}
+.module-body b{font-size:1rem!important;letter-spacing:.06em!important}
+.module-body small{font-size:.78rem!important;line-height:1.65!important;color:var(--muted)!important}
+.module-tag{font-size:.6rem!important}
+.site-footer{font-size:.72rem!important}
+@media(max-width:1080px){.module-grid{grid-template-columns:repeat(2,1fr)!important}}
+@media(max-width:640px){.module-grid{grid-template-columns:1fr!important}}
+
+a:focus-visible,button:focus-visible,.course-card:focus-visible,.module-card:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.course-card:active,.module-card:active{transform:translateY(-1px)}
 </style>
 </head>
 <body>
 <header id="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="index.html" aria-label="古书阁首页">
+    <a class="brand" href="#home" data-view="home" aria-label="古书阁首页">
       <span class="b-seal">阁</span>
       <span class="brand-text"><b>古书阁</b><small>古诗文学习平台</small></span>
     </a>
     <nav class="main-nav" aria-label="主导航">
-      <a href="#jingdu" class="on">精读</a>
-      <a href="baitifang.html">题库</a>
-      <a href="wenjian.html">文鉴</a>
-      <a href="wanjuan.html">万卷楼</a>
-      <a href="shilu.html">山河诗路</a>
-      <a href="videos.html">视频课</a>
-      <a href="shequ.html">论学社</a>
+      <a href="#home" class="on" data-view="home">精读</a>
+      <a href="baitifang.html" data-view="baitifang.html">题库</a>
+      <a href="wenjian.html" data-view="wenjian.html">文鉴</a>
+      <a href="wanjuan.html" data-view="wanjuan.html">万卷楼</a>
+      <a href="shilu.html" data-view="shilu.html">山河诗路</a>
+      <a href="videos.html" data-view="videos.html">视频课</a>
+      <a href="shequ.html" data-view="shequ.html">论学社</a>
     </nav>
     <div class="top-actions">
       <div id="srch" role="search">
@@ -267,7 +302,7 @@ img{max-width:100%}
       <p>从精选篇目开始，逐句注译、互动闯关、题库练习；再进入 235 篇万卷楼全库与山河诗路三维地图。</p>
       <div class="hero-actions">
         <button type="button" class="btn-primary" id="heroStart">开始精读</button>
-        <a class="btn-ghost" href="wanjuan.html">浏览篇目库</a>
+        <a class="btn-ghost" href="wanjuan.html" data-view="wanjuan.html">浏览篇目库</a>
       </div>
       <div class="hero-stats">
         <div><b id="heroNum">0</b><span>已读篇目</span></div>
@@ -284,29 +319,28 @@ img{max-width:100%}
   <section class="section" id="jingdu">
     <div class="section-head rise" style="--d:.08s">
       <div><div class="section-kicker">精读课程</div><h2>精选篇目</h2></div>
-      <p class="section-note">互动精读 · 逐句注译 · 闯关式学习</p>
     </div>
     <div class="course-grid" id="rowReady"></div>
-    <div class="sealed-row">
-      <div class="sealed-label">即将上线<span>2 篇</span></div>
-      <div class="sealed-grid" id="rowSealed"></div>
-    </div>
   </section>
 
   <section class="section" id="modules">
     <div class="section-head rise" style="--d:.12s">
       <div><div class="section-kicker">学习工具</div><h2>继续学习</h2></div>
-      <p class="section-note">练习 · 查阅 · 地图 · 社区</p>
     </div>
     <div class="module-grid" id="moduleGrid"></div>
   </section>
 </main>
 
+<div id="frameView" aria-live="polite">
+  <div id="frameLoading">展 卷 中</div>
+  <iframe id="contentFrame" title="古书阁学习页面"></iframe>
+</div>
+
 <footer class="site-footer">
   <div class="foot-brand"><span class="foot-seal">阁</span><b>古书阁</b><span>古诗文学习平台</span></div>
   <p>学习进度保存在本设备；登录后可同步到云端。</p>
   <nav class="foot-nav" aria-label="页脚导航">
-    <a href="wanjuan.html">万卷楼</a><a href="shilu.html">山河诗路</a><a href="videos.html">视频课</a><a href="shequ.html">论学社</a><a href="settings.html">设置</a>
+    <a href="wanjuan.html" data-view="wanjuan.html">万卷楼</a><a href="shilu.html" data-view="shilu.html">山河诗路</a><a href="videos.html" data-view="videos.html">视频课</a><a href="shequ.html" data-view="shequ.html">论学社</a><a href="settings.html" data-view="settings.html">设置</a>
   </nav>
 </footer>
 
@@ -357,23 +391,23 @@ SCROLLS.forEach(s=>{
 
 /* ================= 首页课程卡与学习模块 ================= */
 const rowReady=document.getElementById('rowReady');
-const rowSealed=document.getElementById('rowSealed');
 SCROLLS.forEach((s,i)=>{
+  if(!s.ready)return;
   const card=document.createElement('article');
-  card.className='course-card'+(s.ready?'':' sealed')+(s.done?' done':'');
+  card.className='course-card'+(s.done?' done':'');
   card.tabIndex=0;card.setAttribute('role','link');
-  card.setAttribute('aria-label',s.name+'，'+s.who+(s.ready?(s.done?'，已完成':'，开始精读'):'，即将上线'));
+  card.setAttribute('aria-label',s.name+'，'+s.who+(s.done?'，已完成':'，开始精读'));
   card.innerHTML=
     '<div class="cover">'+
       (s.art?'<div class="art" style="background-position:center '+(s.ay||'32%')+(s.af?';filter:'+s.af:'')+'"></div><div class="artveil"></div>':'')+
-      '<span class="cover-badge">'+(s.ready?(s.perfect?'满分':(s.done?'已完成':'待学习')):'即将上线')+'</span>'+
+      '<span class="cover-badge">'+(s.perfect?'满分':(s.done?'已完成':'待学习'))+'</span>'+
       '<span class="cover-quote">「'+s.quote+'」</span>'+
     '</div>'+
     '<div class="card-body">'+
       '<div class="card-title">'+s.name+'</div>'+
       '<div class="card-meta">'+s.who+'</div>'+
-      '<div class="card-foot"><span class="card-tag">'+(s.ready?'互动精读':'敬请期待')+'</span>'+
-      '<span class="card-cta">'+(s.ready?(s.done?'继续学习 →':'开始精读 →'):'即将上线')+'</span></div>'+
+      '<div class="card-foot"><span class="card-tag">互动精读</span>'+
+      '<span class="card-cta">'+(s.done?'继续学习 →':'开始精读 →')+'</span></div>'+
     '</div>';
   if(s.art){
     const im=new Image();
@@ -383,20 +417,9 @@ SCROLLS.forEach((s,i)=>{
   s._el=card;
   card.addEventListener('click',()=>activate(i));
   card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate(i);}});
-  if(s.ready){
-    const wrap=document.createElement('div');
-    wrap.className='rise';wrap.style.setProperty('--d',(.12+i*.05)+'s');
-    wrap.appendChild(card);rowReady.appendChild(wrap);
-  }else{
-    card.classList.add('rise');card.style.setProperty('--d','.45s');
-    rowSealed.appendChild(card);
-  }
-  if(i===SCROLLS.length-1){
-    const more=document.createElement('div');
-    more.className='sealed-more rise';more.style.setProperty('--d','.55s');
-    more.innerHTML='<b>更多篇目整理中</b><small>逐篇校注 · 陆续上线</small>';
-    rowSealed.appendChild(more);
-  }
+  const wrap=document.createElement('div');
+  wrap.className='rise';wrap.style.setProperty('--d',(.12+i*.05)+'s');
+  wrap.appendChild(card);rowReady.appendChild(wrap);
 });
 const browseAll=document.createElement('a');
 browseAll.className='course-card more-card rise';
@@ -431,17 +454,18 @@ function toast(msg){
 
 /* ================= 学习模块 ================= */
 const WALLS=[
-  {ch:'楼',tag:'篇库',name:'万卷楼',desc:'235 篇古诗文全文、注释与翻译，随时查阅。',url:'wanjuan.html'},
-  {ch:'堂',tag:'注译',name:'文鉴堂',desc:'逐句注译、白话对照与语法考点。',url:'wenjian.html'},
-  {ch:'坊',tag:'练习',name:'百题坊',desc:'词义、翻译、句读与听辨练习，错题可重练。',url:'baitifang.html'},
-  {ch:'图',tag:'地图',name:'山河诗路',desc:'在三维地图上探索诗文地点与朝代疆域。',url:'shilu.html'},
-  {ch:'鉴',tag:'拓展',name:'文脉图鉴',desc:'按时代与主题梳理古诗文知识脉络。',url:'wenmai.html'},
-  {ch:'课',tag:'视频',name:'视频课',desc:'按篇目精选的名师讲解视频，页内播放，边看边学。',url:'videos.html',wide:true},
-  {ch:'社',tag:'社区',name:'论学社',desc:'提问、讨论与同伴互助的学习社区。',url:'shequ.html'}
+  {ch:'楼',tag:'篇库',name:'万卷楼',desc:'235 篇原文、注释与翻译',url:'wanjuan.html'},
+  {ch:'堂',tag:'注译',name:'文鉴堂',desc:'逐句注译与语法考点',url:'wenjian.html'},
+  {ch:'坊',tag:'练习',name:'百题坊',desc:'词义、翻译与句读练习',url:'baitifang.html'},
+  {ch:'图',tag:'地图',name:'山河诗路',desc:'三维地图看诗文地点',url:'shilu.html'},
+  {ch:'鉴',tag:'拓展',name:'文脉图鉴',desc:'作者、意象与时代脉络',url:'wenmai.html'},
+  {ch:'课',tag:'视频',name:'视频课',desc:'名师讲解，边看边学',url:'videos.html'},
+  {ch:'社',tag:'社区',name:'论学社',desc:'提问与同窗讨论',url:'shequ.html'},
+  {ch:'案',tag:'进度',name:'我的书案',desc:'学习足迹与学情',url:'mine.html'}
 ];
 const moduleGrid=document.getElementById('moduleGrid');
 WALLS.forEach(p=>{
-  const a=document.createElement('a');a.className='module-card'+(p.wide?' wide':'');a.href=p.url;
+  const a=document.createElement('a');a.className='module-card';a.href=p.url;a.dataset.view=p.url;
   a.innerHTML='<span class="module-seal">'+p.ch+'</span>'+
     '<span class="module-body"><span class="module-tag">'+p.tag+'</span><b>'+p.name+'</b><small>'+p.desc+'</small></span>'+
     '<span class="module-arrow" aria-hidden="true">→</span>';
@@ -587,21 +611,112 @@ const WJ_INDEX=[
 })();
 
 const fadeEl=document.getElementById('fade');
-function goUrl(url){
-  if(fadeEl)fadeEl.classList.add('show');
-  setTimeout(()=>{ location.href=url; },380);
+
+/* ================= 常驻顶栏 · 页内切换学习界面 ================= */
+const frameView=document.getElementById('frameView');
+const contentFrame=document.getElementById('contentFrame');
+const frameLoading=document.getElementById('frameLoading');
+const topbar=document.getElementById('topbar');
+let homeScroll=0;
+const GAME_PAGES=['xiaoshitan.html','taohuayuan.html','loushiming.html','ailianshuo.html','chengtiansi.html','sanxia.html','dazhongshushu.html'];
+const VIEW_LABEL={'wanjuan.html':'万卷楼','wenjian.html':'文鉴堂','baitifang.html':'百题坊','wenmai.html':'文脉图鉴','shilu.html':'山河诗路','videos.html':'视频课','shequ.html':'论学社','mine.html':'我的书案','bang.html':'学分金榜','settings.html':'书阁设置','users.html':'阁员名册'};
+
+function syncFrameHeight(){
+  if(!frameView)return;
+  const h=topbar?topbar.offsetHeight:62;
+  frameView.style.height=Math.max(320,window.innerHeight-h)+'px';
 }
+function setNav(view){
+  const key=view==='home'?'home':(GAME_PAGES.indexOf(view)>=0?'home':view);
+  document.querySelectorAll('.main-nav a').forEach(a=>{
+    a.classList.toggle('on',a.dataset.view===key);
+    a.setAttribute('aria-current',a.dataset.view===key?'page':'false');
+  });
+}
+function showHome(push){
+  if(!frameView)return;
+  document.body.classList.remove('viewing');
+  frameView.classList.remove('on');
+  frameLoading.classList.remove('on');
+  try{contentFrame.removeAttribute('src');contentFrame.dataset.src='';frameView.dataset.page=''}catch(e){}
+  setNav('home');
+  if(push!==false){try{history.pushState({page:'home'},'','#home')}catch(e){}}
+  window.scrollTo({top:homeScroll,behavior:'smooth'});
+}
+function openView(url,push){
+  if(!document.body.classList.contains('viewing'))homeScroll=window.scrollY;
+  if(!url||url==='home'||url==='#home'){showHome(push);return;}
+  if(window.$g){window.$g(url);return;}
+  const page=String(url).split('/').pop().split('?')[0];
+  if(page==='index.html'){showHome(push);return;}
+  if(frameView.dataset.page!==page){
+    frameView.dataset.page=page;
+    frameLoading.classList.add('on');
+    contentFrame.src=page+'?embed=1';
+    contentFrame.dataset.src=page;
+  }
+  document.body.classList.add('viewing');
+  frameView.classList.add('on');
+  syncFrameHeight();
+  setNav(page);
+  if(push!==false){try{history.pushState({page},'','#/'+page.replace(/\.html$/,''))}catch(e){}}
+  window.scrollTo(0,0);
+}
+function goUrl(url){ if(!url)return; openView(url); }
 function activate(i){
   const s=SCROLLS[i];
   if(!s)return;
-  if(s.ready){
-    goUrl(s.url);
-  }else{
-    toast('《'+s.name+'》正在精校中，即将上线');
-    const c=s._el;
-    if(c){c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');setTimeout(()=>c.classList.remove('shake'),420);}
-  }
+  if(s.ready){ openView(s.url); }
+  else toast('《'+s.name+'》正在精校中，即将上线');
 }
+
+/* 顶栏 / 页脚 / 品牌统一改为页内切换（模块卡由各自 click 处理） */
+document.addEventListener('click',e=>{
+  const a=e.target.closest&&e.target.closest('[data-view]');
+  if(!a||a.closest('#moduleGrid'))return;
+  e.preventDefault();
+  const v=a.dataset.view;
+  if(v==='home')showHome();
+  else openView(v);
+});
+window.addEventListener('popstate',()=>{
+  const m=(location.hash||'').match(/^#\/([a-z0-9_-]+)/i);
+  if(m)openView(m[1]+'.html',false);else showHome(false);
+});
+window.addEventListener('resize',syncFrameHeight);
+
+/* 内嵌页：隐藏重复页眉/页脚，并把“返回书阁”交还外层 */
+if(contentFrame){
+  contentFrame.addEventListener('load',()=>{
+    if(!contentFrame.getAttribute('src'))return;
+    frameLoading.classList.remove('on');
+    try{
+      const d=contentFrame.contentDocument;
+      if(!d)return;
+      const path=(contentFrame.contentWindow.location.pathname||'').split('/').pop();
+      if(path==='index.html'){ showHome(); return; }
+      if(path){ frameView.dataset.page=path; setNav(path); try{history.replaceState({page:path},'','#/'+path.replace(/\.html$/,''))}catch(e){} }
+      if(d.querySelector('.site-head, body > header')){
+        const st=d.createElement('style');
+        st.textContent='.site-head,body>header{display:none!important}body{padding-top:18px!important;min-height:100vh!important}#app{margin-top:0!important}footer{display:none!important}';
+        (d.head||d.documentElement).appendChild(st);
+      }
+      d.addEventListener('click',ev=>{
+        const a=ev.target.closest&&ev.target.closest('a[href]');
+        if(!a)return;
+        const h=a.getAttribute('href')||'';
+        if(h==='index.html'||h==='./index.html'||h==='/index.html'){
+          ev.preventDefault();ev.stopPropagation();
+          try{parent.postMessage({gushiHome:1},'*')}catch(e){}
+        }
+      },true);
+      contentFrame.contentWindow.scrollTo(0,0);
+    }catch(e){}
+  });
+}
+window.addEventListener('message',e=>{
+  if(e.data&&e.data.gushiHome)showHome();
+});
 
 /* ================= 视差（已移除，背景保持静态简约） ================= */
 
@@ -747,8 +862,8 @@ function activate(i){
         '<a class="ub-link" id="ub-mine">学习记录</a>'+
         '<a class="ub-link" id="ub-bang">排行榜</a>'+
         '<a class="ub-link" id="ub-out">退出</a>';
-      document.getElementById('ub-mine').onclick=()=>{ location.href='mine.html'; };
-      document.getElementById('ub-bang').onclick=()=>{ location.href='bang.html'; };
+      document.getElementById('ub-mine').onclick=()=>{ openView('mine.html'); };
+      document.getElementById('ub-bang').onclick=()=>{ openView('bang.html'); };
       document.getElementById('ub-out').onclick=async()=>{
         let t=null;try{ t=localStorage.getItem(TKEY); }catch(e){}
         if(t){
@@ -953,6 +1068,11 @@ function activate(i){
     openAuth();
     document.body.classList.toggle('no-api',!(await apiAlive()));
   })();
+})();
+(function(){
+  const m=(location.hash||'').match(/^#\/([a-z0-9_-]+)/i);
+  if(m)openView(m[1]+'.html',false);
+  else if((location.hash||'')==='#home')showHome(false);
 })();
 </script>
 </body>
