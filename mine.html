@@ -462,6 +462,7 @@ function renderIdCard(st, u, score, online){
       '</div>'+
       '<div class="id-actions">'+
         '<a class="btn" href="bang.html">去看金榜</a>'+
+        (window.IS_TEACHER?'<a class="btn btn-ghost" href="teacher.html">教师端</a>':'')+
         '<a class="btn btn-ghost" id="logoutBtn" href="javascript:void(0)">退出落款</a>'+
       '</div>';
     document.getElementById('logoutBtn').onclick=async()=>{
@@ -490,7 +491,7 @@ function renderIdCard(st, u, score, online){
 function renderStats(st){
   const box=document.getElementById('stats');
   const cells=[
-    ['已读卷', st.done+' / 6', ''],
+    ['已读卷', st.done+' / 7', ''],
     ['完美卷', st.perfect, 'gold'],
     ['意象入藏', (st.yinN||0)+' / 6', 'gold'],
     ['点亮句读', st.lit, ''],
@@ -763,6 +764,7 @@ async function loadHistory(u){
     const res=await fetch('/api/me?token='+encodeURIComponent(t));
     const data=await res.json();
     if(data.ok){
+      window.IS_TEACHER=!!data.teacher;
       renderIdCard(st,data.u,data.score,true);
       loadHistory(data.u);
     }else{

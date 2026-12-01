@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>教师端 · 古书阁</title>
+<meta name="description" content="古书阁教师端：查看学生古诗文学习进度、错题与最近学习情况。">
+<style>
+:root{
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","SimSun","STSong",serif;
+  --kai:"KaiTi","STKaiti","楷体",serif;
+  --paper:#f4eddd;--paper-2:#fbf6e9;--ink:#2f2922;--ink-2:#5f5343;--muted:#8a7a60;
+  --line:#d6c5a3;--line-soft:#e5d8be;--verm:#9c3222;--gold:#b08d57;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:var(--serif);color:var(--ink);
+  background-color:#f4eddd;
+  background-image:radial-gradient(ellipse at 50% -8%,#fbf5e7 0,transparent 62%),linear-gradient(180deg,#f6efe1 0%,#f3ebda 52%,#eee4cf 100%);
+  padding:0 10px 60px}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+main{max-width:1180px;margin:auto;padding:14px 8px 30px}
+.site-head{max-width:1180px;margin:auto;padding:24px 28px 0;display:flex;align-items:center;gap:16px}
+.site-head .back{flex:none;font-size:.8rem;letter-spacing:.14em;color:var(--muted);padding:4px 0;border-bottom:1px solid transparent}
+.site-head .back:hover{border-bottom-color:var(--gold);color:var(--verm)}
+.site-head .brand{display:flex;align-items:center;gap:15px;margin-left:6px}
+.site-head .seal{width:42px;height:42px;flex:none;display:grid;place-items:center;text-align:center;line-height:1.02;
+  background:linear-gradient(150deg,#a94735,#892e22);color:#f8ecd6;font-family:var(--kai);font-size:.8rem;
+  border-radius:3px;transform:rotate(-3deg);
+  box-shadow:inset 0 0 0 2px rgba(248,236,214,.28),inset 0 0 12px rgba(60,15,10,.34),0 4px 12px rgba(70,30,20,.16)}
+.site-head .title{font-size:1.9rem;letter-spacing:.3em;font-weight:400;color:var(--ink);line-height:1.05}
+.site-head .subtitle{color:var(--muted);font-size:.7rem;letter-spacing:.22em;margin-top:6px}
+.site-head .head-line{flex:1;height:1px;margin-left:14px;background:linear-gradient(90deg,transparent,#d6c5a3 25%,#d6c5a3 75%,transparent)}
+.site-head .head-right{flex:none;margin-left:auto;display:flex;align-items:center;gap:10px;font-size:.7rem;color:var(--muted)}
+.site-head .head-right b{color:var(--verm);font-weight:400}
+
+/* 概览卡 */
+.sum-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:18px 0 16px}
+.sum-card{background:var(--paper-2);border:1px solid var(--line);border-radius:3px;padding:13px 15px}
+.sum-card .lab{font-size:.64rem;letter-spacing:.14em;color:var(--muted)}
+.sum-card .val{font-size:1.5rem;color:var(--verm);line-height:1.3;font-weight:400}
+.sum-card .val.gold{color:#9a7420}
+
+/* 工具条 */
+.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.toolbar h2{font-weight:400;font-size:1.05rem;letter-spacing:.16em;margin:0}
+.toolbar .n{font-size:.66rem;color:var(--gold);letter-spacing:.1em}
+.toolbar input{border:1px solid var(--line);border-radius:2px;background:var(--paper-2);padding:7px 11px;
+  font-family:inherit;font-size:.76rem;color:var(--ink);outline:none;width:170px}
+.toolbar input:focus{border-color:var(--verm)}
+.toolbar .right{margin-left:auto;display:flex;gap:8px;align-items:center}
+.btn{border:1px solid var(--line);background:var(--paper-2);color:var(--ink-2);border-radius:2px;
+  padding:7px 14px;font-size:.7rem;letter-spacing:.08em;transition:all .18s}
+.btn:hover{border-color:var(--gold);color:var(--verm)}
+.btn.primary{background:var(--verm);border-color:var(--verm);color:#fbeeda}
+.btn.primary:hover{background:#7d2a1d;color:#fff}
+
+/* 学生卡 */
+.stu-grid{display:grid;gap:12px}
+.stu-card{background:var(--paper-2);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.stu-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 15px;cursor:pointer}
+.stu-head:hover{background:rgba(176,141,84,.05)}
+.stu-ava{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:3px;background:var(--verm);
+  color:#fbeeda;font-family:var(--kai);font-size:1rem}
+.stu-name{font-size:.95rem;letter-spacing:.04em}
+.stu-tags{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tag{font-size:.62rem;letter-spacing:.05em;border:1px solid var(--line);border-radius:1px;padding:2px 7px;color:var(--muted)}
+.tag.verm{color:var(--verm);border-color:rgba(156,50,34,.35)}
+.tag.gold{color:#9a7420;border-color:rgba(176,141,84,.5)}
+.stu-right{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:.68rem;color:var(--muted);flex-wrap:wrap}
+.stu-right b{color:var(--ink);font-weight:400;font-size:.82rem}
+.stu-time{font-size:.64rem}
+.stu-caret{color:var(--gold);transition:transform .2s;font-size:.8rem}
+.stu-card.open .stu-caret{transform:rotate(90deg)}
+.stu-body{display:none;border-top:1px solid var(--line-soft);padding:13px 15px 15px}
+.stu-card.open .stu-body{display:block}
+
+/* 篇目进度 */
+.pieces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.piece{background:#fffdf3;border:1px solid var(--line-soft);border-radius:2px;padding:9px 11px}
+.piece-top{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.piece-top b{font-weight:400;font-size:.76rem;letter-spacing:.03em}
+.piece-top i{font-style:normal;font-size:.62rem;color:var(--muted)}
+.piece-bar{height:4px;margin:7px 0 5px;background:rgba(176,141,84,.18);border-radius:2px;overflow:hidden}
+.piece-bar em{display:block;height:100%;background:var(--verm);border-radius:2px}
+.piece-bar em.perfect{background:#9a7420}
+.piece-meta{font-size:.6rem;color:var(--muted);display:flex;justify-content:space-between}
+
+/* 最近错题 */
+.wrongs{margin-top:12px}
+.wrongs h4{font-weight:400;font-size:.72rem;letter-spacing:.14em;color:var(--ink-2);margin:0 0 8px}
+.wrong-list{display:grid;gap:6px}
+.wrong{display:flex;gap:10px;align-items:flex-start;font-size:.72rem;line-height:1.6;background:#fffdf3;
+  border:1px dashed var(--line-soft);border-radius:2px;padding:7px 10px}
+.wrong .wp{flex:none;color:var(--gold);font-size:.62rem;padding-top:1px}
+.wrong .wq{color:var(--ink-2)}
+.wrong .wq b{color:var(--verm);font-weight:400}
+.wrong .wq small{color:var(--muted)}
+.empty{padding:34px 0;text-align:center;color:var(--muted);font-family:var(--kai);font-size:.86rem;letter-spacing:.08em}
+
+/* 未登录 */
+.gate{max-width:520px;margin:60px auto;background:var(--paper-2);border:1px solid var(--line);border-radius:4px;
+  padding:32px 30px;text-align:center;box-shadow:0 18px 44px rgba(70,50,25,.1)}
+.gate .gseal{width:46px;height:46px;margin:0 auto 12px;display:grid;place-items:center;border-radius:4px;
+  background:var(--verm);color:#fbeeda;font-family:var(--kai);font-size:1.3rem;transform:rotate(-4deg)}
+.gate h2{font-weight:400;font-size:1.2rem;letter-spacing:.14em;margin:0 0 8px}
+.gate p{font-family:var(--kai);font-size:.82rem;color:var(--muted);line-height:1.9;margin:0 0 18px}
+@media(max-width:960px){.sum-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.pieces{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){
+  .site-head{flex-wrap:wrap;padding:20px 18px 0;gap:12px}
+  .site-head .title{font-size:1.5rem;letter-spacing:.22em}
+  .site-head .head-line{display:none}
+  .sum-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pieces{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="site-head">
+  <a class="back" href="index.html">← 返回书阁</a>
+  <div class="brand">
+    <span class="seal" aria-hidden="true">师</span>
+    <div><div class="title">教师端</div><div class="subtitle">学生学情一览</div></div>
+  </div>
+  <span class="head-line" aria-hidden="true"></span>
+  <div class="head-right" id="who">读取中…</div>
+</header>
+
+<main>
+  <div class="gate" id="gate" style="display:none">
+    <div class="gseal">师</div>
+    <h2>仅师者可览</h2>
+    <p id="gate-msg">请先在首页登录师者账号，再回到此页查看学生学情。</p>
+    <a class="btn primary" href="index.html">回首页登录</a>
+  </div>
+
+  <div id="board" style="display:none">
+    <div class="sum-grid" id="sumGrid"></div>
+    <div class="toolbar">
+      <h2>学生学情</h2>
+      <span class="n" id="stuCount"></span>
+      <input id="q" type="text" placeholder="搜索学生" autocomplete="off">
+      <div class="right">
+        <span class="stu-time" id="updatedAt"></span>
+        <button class="btn" id="refreshBtn" type="button">刷新</button>
+      </div>
+    </div>
+    <div class="stu-grid" id="stuGrid"></div>
+  </div>
+</main>
+
+<script>
+'use strict';
+const PIECE_NAME={xst:'小石潭记',thy:'桃花源记',lsm:'陋室铭',als:'爱莲说',cts:'记承天寺夜游',sx:'三峡',dxx:'答谢中书书'};
+const PIECE_ORDER=['xst','thy','lsm','als','cts','sx','dxx'];
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmtT(ms){
+  if(!ms)return '—';
+  const d=new Date(ms),p=n=>(n<10?'0':'')+n;
+  const now=new Date();
+  const same=now.toDateString()===d.toDateString();
+  return same?'今天 '+p(d.getHours())+':'+p(d.getMinutes()):(d.getMonth()+1)+'月'+d.getDate()+'日';
+}
+function getToken(){try{return localStorage.getItem('gushi_token')||''}catch(e){return ''}}
+let ALL=[];
+
+function showGate(msg){
+  document.getElementById('board').style.display='none';
+  document.getElementById('gate').style.display='block';
+  document.getElementById('gate-msg').textContent=msg||'请先在首页登录师者账号，再回到此页查看学生学情。';
+  document.getElementById('who').textContent='';
+}
+function sumCard(lab,val,cls){
+  return '<div class="sum-card"><div class="lab">'+lab+'</div><div class="val'+(cls?' '+cls:'')+'">'+val+'</div></div>';
+}
+function render(){
+  const q=(document.getElementById('q').value||'').trim();
+  const list=ALL.filter(s=>!q||(s.u+' '+s.score).indexOf(q)>=0);
+  document.getElementById('stuCount').textContent=list.length+' 人';
+  const grid=document.getElementById('stuGrid');
+  grid.innerHTML='';
+  if(!list.length){grid.innerHTML='<div class="empty">暂无学生数据</div>';return}
+  list.forEach(s=>{
+    const card=document.createElement('div');
+    card.className='stu-card';
+    const pieces=PIECE_ORDER.map(pid=>{
+      const p=(s.pieces||{})[pid]||{};
+      const w=p.done?100:(p.lit?Math.min(100,Math.round(p.lit/8*100)):0);
+      return '<div class="piece">'+
+        '<div class="piece-top"><b>'+PIECE_NAME[pid]+'</b><i>'+(p.done?(p.perfect?'满分':'已读'):(p.lit?p.lit+' 句':''))+'</i></div>'+
+        '<div class="piece-bar"><em class="'+(p.perfect?'perfect':'')+'" style="width:'+w+'%"></em></div>'+
+        '<div class="piece-meta"><span>闯关 '+(p.attempts||0)+' 次</span><span>错 '+(p.wrong||0)+'</span></div>'+
+      '</div>';
+    }).join('');
+    const wrongs=(s.recentWrong||[]).map(w=>
+      '<div class="wrong"><span class="wp">'+esc(PIECE_NAME[w.piece]||w.piece||'—')+'</span>'+
+      '<span class="wq">'+esc(w.q)+'<br><small>答：'+esc(w.you||'空')+'</small> <b>正解：'+esc(w.right||'')+'</b></span></div>'
+    ).join('');
+    card.innerHTML=
+      '<div class="stu-head" role="button" tabindex="0">'+
+        '<span class="stu-ava">'+esc(s.u.charAt(0))+'</span>'+
+        '<span class="stu-name">'+esc(s.u)+'</span>'+
+        '<span class="stu-tags">'+
+          '<span class="tag gold">'+s.score+' 学分</span>'+
+          '<span class="tag verm">'+s.done+' 篇已读</span>'+
+          '<span class="tag">正确率 '+s.rate+'%</span>'+
+          '<span class="tag">待订正 '+s.pending+'</span>'+
+        '</span>'+
+        '<span class="stu-right"><span><b>'+(s.answered||0)+'</b> 题</span><span>最近 '+fmtT(s.last)+'</span><span class="stu-caret">▶</span></span>'+
+      '</div>'+
+      '<div class="stu-body">'+
+        '<div class="pieces">'+pieces+'</div>'+
+        (wrongs?'<div class="wrongs"><h4>最近错题</h4><div class="wrong-list">'+wrongs+'</div></div>':'<div class="wrongs"><h4>最近错题</h4><div class="empty" style="padding:12px">暂无疑难</div></div>')+
+      '</div>';
+    const head=card.querySelector('.stu-head');
+    head.addEventListener('click',()=>card.classList.toggle('open'));
+    head.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();card.classList.toggle('open')}});
+    grid.appendChild(card);
+  });
+  document.getElementById('updatedAt').textContent='更新于 '+fmtT(Date.now());
+}
+async function load(){
+  const t=getToken();
+  if(!t){showGate('尚未登录，请先在首页登录师者账号。');return}
+  let me=null;
+  try{
+    const r=await fetch('/api/me?token='+encodeURIComponent(t),{cache:'no-store'});
+    me=await r.json();
+  }catch(e){}
+  if(!me||!me.ok){showGate('会话已失效，请回首页重新登录。');return}
+  document.getElementById('who').innerHTML='师者 · <b>'+esc(me.u)+'</b> · '+me.score+' 学分';
+  if(!me.teacher){showGate('当前账号不是师者，无法查看学生学情。');return}
+  try{
+    const r=await fetch('/api/teacher/students?token='+encodeURIComponent(t),{cache:'no-store'});
+    const d=await r.json();
+    if(!d.ok){showGate(d.err||'读取学情失败。');return}
+    ALL=d.rows||[];
+    const sm=d.summary||{};
+    document.getElementById('board').style.display='block';
+    document.getElementById('gate').style.display='none';
+    document.getElementById('sumGrid').innerHTML=
+      sumCard('学生',sm.students!=null?sm.students:ALL.length)+
+      sumCard('学习中',sm.learning||0)+
+      sumCard('24 小时活跃',sm.active24||0)+
+      sumCard('待订正错题',sm.pending||0,'gold')+
+      sumCard('完卷数',sm.done||0);
+    render();
+  }catch(e){
+    showGate('无法连接服务（127.0.0.1:5500），请先启动 server.py。');
+  }
+}
+document.getElementById('q').addEventListener('input',render);
+document.getElementById('refreshBtn').addEventListener('click',load);
+load();
+</script>
+</body>
+</html>

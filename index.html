@@ -925,6 +925,11 @@ window.addEventListener('message',e=>{
         '<a class="ub-link" id="ub-out">退出</a>';
       document.getElementById('ub-mine').onclick=()=>{ openView('mine.html'); };
       document.getElementById('ub-bang').onclick=()=>{ openView('bang.html'); };
+      try{if(localStorage.getItem('gushi_is_teacher')==='1'){
+        const a=document.createElement('a');a.className='ub-link';a.id='ub-teacher';a.textContent='教师端';
+        a.onclick=()=>{ openView('teacher.html'); };
+        bar.insertBefore(a,document.getElementById('ub-out'));
+      }}catch(e){}
       document.getElementById('ub-out').onclick=async()=>{
         let t=null;try{ t=localStorage.getItem(TKEY); }catch(e){}
         if(t){
@@ -1055,7 +1060,10 @@ window.addEventListener('message',e=>{
     try{
       const t=localStorage.getItem(TKEY);
       const md=await (await fetch('/api/me?token='+encodeURIComponent(t),{cache:'no-store'})).json();
-      if(md.ok) renderBar(u,md.score);
+      if(md.ok){
+        try{localStorage.setItem('gushi_is_teacher',md.teacher?'1':'0')}catch(e){}
+        renderBar(u,md.score);
+      }
     }catch(e){}
   }
 
@@ -1100,6 +1108,7 @@ window.addEventListener('message',e=>{
         const res=await fetch('/api/me?token='+encodeURIComponent(t));
         const data=await res.json();
         if(data.ok){
+          try{localStorage.setItem('gushi_is_teacher',data.teacher?'1':'0')}catch(e){}
           const owner=localStorage.getItem(OKEY)||'';
           const before=local();
           if(owner!==data.u){

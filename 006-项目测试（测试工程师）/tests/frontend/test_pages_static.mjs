@@ -1,7 +1,7 @@
 /**
  * 页面静态质量测试
  *
- * 作用：不启动浏览器，直接检查 18 个页面 HTML 的结构性缺陷。
+ * 作用：不启动浏览器，直接检查 19 个页面 HTML 的结构性缺陷。
  * 覆盖：页面完整性、标题、内联脚本语法、id 重复、静态资源引用是否存在
  * 对应计划：01-前端项目测试计划 L1「静态与构建检查」
  */
@@ -17,12 +17,12 @@ const ROOT = path.resolve(HERE, '../../../');
 const PAGES = [
   'index', 'xiaoshitan', 'taohuayuan', 'loushiming', 'ailianshuo', 'chengtiansi',
   'sanxia', 'dazhongshushu', 'baitifang', 'wenjian', 'wenmai', 'wanjuan',
-  'shequ', 'mine', 'bang', 'users', 'settings', 'videos',
+  'shequ', 'mine', 'bang', 'users', 'settings', 'videos', 'teacher',
 ];
 
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 
-test('18 个页面文件均存在', () => {
+test('19 个页面文件均存在', () => {
   for (const name of PAGES) {
     assert.ok(fs.existsSync(path.join(ROOT, name + '.html')), `缺少页面：${name}.html`);
   }

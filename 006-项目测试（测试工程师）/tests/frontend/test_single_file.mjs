@@ -17,7 +17,7 @@ const ROOT = path.resolve(HERE, '../../../');
 const EXPECT = [
   'index', 'xiaoshitan', 'taohuayuan', 'loushiming', 'ailianshuo', 'chengtiansi',
   'sanxia', 'dazhongshushu', 'baitifang', 'wenjian', 'wenmai', 'wanjuan',
-  'shequ', 'mine', 'bang', 'users', 'settings', 'shilu', 'videos',
+  'shequ', 'mine', 'bang', 'users', 'settings', 'shilu', 'videos', 'teacher',
 ];
 
 const buildSrc = fs.readFileSync(path.join(ROOT, 'build-single.mjs'), 'utf8');

@@ -402,7 +402,10 @@ class Handler(SimpleHTTPRequestHandler):
             return self.send_json({'ok': 0, 'err': '未登录'})
         blob = self._progress_blob(u)
         score, det = calc_score(blob or {})
-        return self.send_json({'ok': 1, 'u': u, 'score': score, 'det': det})
+        with LOCK:
+            db = load_db()
+        teacher = u in self._teachers(db)
+        return self.send_json({'ok': 1, 'u': u, 'score': score, 'det': det, 'teacher': teacher})
 
     def api_track(self, body):
         if not body:
@@ -493,6 +496,83 @@ class Handler(SimpleHTTPRequestHandler):
         evs = list(db.get('events', {}).get(u) or [])
         evs.reverse()
         return self.send_json({'ok': 1, 'u': u, 'rows': evs})
+
+    def api_teacher_students(self):
+        """教师端学情总览：仅返回学生（排除师者）的篇目进度、百题错题与最近活动，不含密码。"""
+        if not self._require_teacher():
+            return
+        with LOCK:
+            db = load_db()
+            teachers = self._teachers(db)
+            users = dict(db.get('users', {}))
+            blobs = dict(db.get('blobs', {}))
+            events = dict(db.get('events', {}))
+        now = time.time() * 1000
+        rows = []
+        for name, rec in users.items():
+            if name in teachers:
+                continue
+            blob = blobs.get(name) or {}
+            if not isinstance(blob, dict):
+                blob = {}
+            score, det = calc_score(blob)
+            p = blob.get('p') if isinstance(blob.get('p'), dict) else {}
+            pieces = {}
+            recent = []
+            for pid, o in p.items():
+                if not isinstance(o, dict):
+                    continue
+                done = bool(o.get('done') or o.get('clear'))
+                ex = o.get('exam') if isinstance(o.get('exam'), dict) else {}
+                pieces[pid] = {
+                    'done': done,
+                    'perfect': bool(done and ex.get('perfect')),
+                    'lit': len(o.get('lit') or []),
+                    'attempts': int(ex.get('attempts') or 0),
+                    'wrong': len(ex.get('wrong') or []),
+                }
+                for w in (ex.get('wrong') or [])[-2:]:
+                    if isinstance(w, dict):
+                        recent.append({'piece': pid, 'q': str(w.get('q') or ''),
+                                       'you': str(w.get('you') or ''), 'right': str(w.get('right') or ''),
+                                       'ts': int(w.get('ts') or 0), 'from': 'game'})
+            btf = blob.get('btf') if isinstance(blob.get('btf'), dict) else {}
+            answered = len(set(btf.get('answered') or []))
+            mastered = set(btf.get('mastered') or [])
+            wrong_map = {}
+            for w in (btf.get('wrong') or []):
+                if isinstance(w, dict) and w.get('qid'):
+                    wrong_map[str(w['qid'])] = w
+            pending = len([qid for qid in wrong_map if qid not in mastered])
+            correct = max(0, answered - pending)
+            rate = round(correct / answered * 100, 1) if answered else 0
+            for wid, w in list(wrong_map.items())[-4:]:
+                recent.append({'piece': str(w.get('piece') or ''), 'q': str(w.get('q') or ''),
+                               'you': str(w.get('you') or ''), 'right': str(w.get('right') or ''),
+                               'ts': int(w.get('ts') or 0), 'from': 'btf'})
+            recent.sort(key=lambda x: x.get('ts') or 0, reverse=True)
+            evs = events.get(name) or []
+            last = 0
+            if evs and isinstance(evs[-1], dict):
+                last = int(evs[-1].get('t') or 0)
+            if not last:
+                last = int(float(rec.get('ts') or 0) * 1000)
+            rows.append({
+                'u': name, 'score': score,
+                'done': det.get('done', 0), 'perfect': det.get('perfect', 0),
+                'answered': answered, 'pending': pending, 'mastered': len([q for q in mastered if q]),
+                'rate': rate, 'last': last,
+                'pieces': pieces, 'recentWrong': recent[:8],
+            })
+        rows.sort(key=lambda r: (-(r['last'] or 0), -r['score']))
+        summary = {
+            'students': len(rows),
+            'learning': sum(1 for r in rows if r['answered'] or r['done']),
+            'active24': sum(1 for r in rows if r['last'] >= now - 86400000),
+            'pending': sum(r['pending'] for r in rows),
+            'done': sum(r['done'] for r in rows),
+        }
+        return self.send_json({'ok': 1, 'rows': rows, 'summary': summary})
 
     # ---- 社区 API ----
     def _teachers(self, db):
@@ -714,6 +794,8 @@ class Handler(SimpleHTTPRequestHandler):
             return self.api_quiz_stats()
         if path == '/api/db/users':
             return self.api_db_users()
+        if path == '/api/teacher/students':
+            return self.api_teacher_students()
         if path == '/api/avatar':
             return self.api_avatar(self.path.split('?')[1] if '?' in self.path else '')
         if path == '/api/admin/categories':
